@@ -113,6 +113,14 @@ MONTHLY = [
     (12, "automation", "Automation care", 100, 200, "", "Your automations monitored and fixed, plus 1 new automation.", ["63", "71"]),
 ]
 
+# Monthly plans page: the monthly services grouped by the job they do (title, line under it, monthly IDs)
+PLAN_GOALS = [
+    ("Stay easy to find", "Your website kept up to date and your Google profile kept active.", [1, 3, 2, 8]),
+    ("Keep customers hearing from you", "Posts, videos and emails that go out every month. Social lite and standard are two sizes of the same plan.", [4, 5, 6, 7]),
+    ("Know your numbers", "Books done every month, and someone to explain what they mean.", [10, 11]),
+    ("Get hours back", "Admin and automations handled, so the busywork isn't yours.", [9, 12]),
+]
+
 # (id, name, low, high, separate low, separate high, monthly?, parts, pitch)
 BUNDLES = [
     (2, "Get Found", 400, 750, 450, 900, False, ["1", "23", "25"],

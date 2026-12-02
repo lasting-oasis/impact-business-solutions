@@ -79,6 +79,82 @@ button,input,textarea{font:inherit;color:inherit}
 .head :focus-visible{outline-color:var(--paper)}
 @media(min-width:54rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
 
+/* Monthly plans: a wall calendar's bill day, plans as boxed ads grouped by the job they do,
+   and a till slip that fills as plans are added. */
+.pl-top{padding-block:2.25rem}
+.pl-top-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem 1.25rem;align-items:center}
+@media(min-width:44rem){.pl-top-in{gap:3rem}}
+.calblock{position:relative;display:grid;justify-items:center;width:9.5rem;margin:.6rem 0 .5rem .25rem;padding:0 0 .85rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);color:var(--ink);box-shadow:.5rem .5rem 0 var(--ink);transform:rotate(-3deg)}
+.cb-rings{position:absolute;top:-.8rem;left:1.4rem;right:1.4rem;display:flex;justify-content:space-between}
+.cb-rings i{width:.65rem;height:1.45rem;border:3px solid var(--ink);border-radius:99rem;background:var(--paper)}
+.cb-month{justify-self:stretch;padding:.75rem .5rem .45rem;border-radius:.25rem .25rem 0 0;background:var(--ink);color:var(--paper);font-size:.9375rem;font-weight:700;text-align:center}
+.cb-day{margin-top:.35rem;font-size:6.75rem;line-height:.82;color:var(--pen)}
+.cb-note{margin-top:.2rem;font-size:.8125rem;font-weight:700}
+/* On a phone the calendar sits beside the first term and the other two run full width below. */
+.pl-terms{display:contents}
+.pl-terms li+li{grid-column:1/-1}
+@media(max-width:43.99rem){.calblock{width:7.25rem}.cb-day{font-size:4.75rem}.pl-terms li:first-child{padding-top:0;border-top:0}}
+@media(min-width:44rem){.pl-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}.pl-terms li+li{grid-column:auto}}
+.pl-terms li{display:grid;align-content:start;gap:.35rem;padding-top:.75rem;border-top:2px dotted rgba(255,255,255,.65)}
+.pl-terms b{font-size:1.625rem;line-height:.95}
+.pl-terms span{font-size:.9375rem;font-weight:500;text-wrap:pretty}
+.pl-body{display:grid;gap:2.5rem;padding-block:2.25rem 3.5rem}
+@media(min-width:64rem){.pl-body{grid-template-columns:minmax(0,1fr) 22rem;column-gap:2.5rem;align-items:start}.pl-side{position:sticky;top:var(--stick)}}
+.goal+.goal{margin-top:2.5rem}
+.goal-head{display:grid;gap:.35rem;margin-bottom:1rem}
+.goal-head h2{font-size:clamp(2rem,6vw,2.625rem);line-height:.92;letter-spacing:-.015em}
+.goal-head p{max-width:36rem;font-weight:500;text-wrap:pretty}
+.plans{display:grid;gap:.875rem}
+@media(min-width:44rem){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:.6rem .75rem;align-items:start;padding:1rem 1rem 1.05rem;border:3px solid var(--ink);background:var(--sheet);transition:box-shadow .18s ease,border-color .18s ease}
+.plan .id{align-self:center}
+.plan-pr{justify-self:end;align-self:center;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan-pr small{display:block;margin-top:.1rem;font-family:var(--text);font-stretch:100%;font-size:.75rem;font-weight:600}
+.plan h3{grid-column:1/-1;font-size:1.875rem;line-height:.92;letter-spacing:-.01em}
+.plan-get{grid-column:1/-1;font-size:.9375rem;line-height:1.42;text-wrap:pretty}
+.plan-also{grid-column:1/-1;font-size:.8125rem;line-height:1.45;color:var(--ink-soft)}
+.plan-also a{color:var(--pen);font-weight:600}
+.plan-act{grid-column:1/-1;margin-top:.15rem}
+.plan:has([aria-pressed="true"]),.set:has([aria-pressed="true"]){border-color:var(--pen);box-shadow:.45rem .45rem 0 var(--pen)}
+.slip{position:relative;padding:1.25rem 1.15rem 1.6rem;background:var(--sheet);
+  filter:drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(.4rem .4rem 0 var(--ink))}
+.slip::after{content:"";position:absolute;left:0;right:0;top:100%;height:.6rem;
+  background:conic-gradient(from -45deg at 50% 100%,var(--sheet) 90deg,transparent 0) 0 0/1.2rem 100% repeat-x}
+.slip-head{display:grid;gap:.25rem;padding-bottom:.8rem;border-bottom:3px dashed var(--ink)}
+.slip-head h2{font-size:2.5rem;line-height:.88;letter-spacing:-.015em}
+.slip-sub{font-size:.875rem;font-weight:700;color:var(--pen)}
+.slip-empty{padding:1.4rem 0 .6rem;font-weight:500;color:var(--ink-soft)}
+.slip-rows li{display:grid;grid-template-columns:auto minmax(0,1fr) auto 2rem;align-items:center;gap:.5rem;padding:.6rem 0;border-bottom:2px dotted var(--ink)}
+.slip-rows .id.m,.slip-rows .id.b{padding-inline:.45rem;font-size:.875rem}
+.slip-rows .nm{font-weight:700;line-height:1.2}
+.slip-rows .nm small{display:block;margin-top:.1rem;font-size:.75rem;font-weight:500;color:var(--ink-soft)}
+.slip-rows .nm small b{color:var(--pen);font-weight:700}
+.slip-rows .pr{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.125rem;line-height:1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slip-rows .pr small{display:block;margin-top:.15rem;font-family:var(--text);font-stretch:100%;font-size:.6875rem;font-weight:600;color:var(--pen)}
+.slip-rows .new{animation:stamp .5s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes stamp{0%{opacity:0;transform:translateY(-.4rem) rotate(-3deg) scale(1.08);background:var(--paper)}55%{opacity:1;background:var(--paper)}100%{transform:none;background:transparent}}
+.slip-tot{display:grid;gap:.55rem;margin-top:1rem}
+.slip-tot div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem}
+.slip-tot dt{font-weight:600}
+.slip-tot dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;font-variant-numeric:tabular-nums}
+.slip-tot dd small{font-family:var(--text);font-stretch:100%;font-size:.8125rem;font-weight:600}
+.slip-tot .yr,.slip-tot .cut{padding-top:.5rem;border-top:2px dotted var(--ink)}
+.slip-tot .yr dd{font-size:1.375rem}
+.slip-tot .cut dd{font-size:1.25rem;color:var(--pen)}
+.slip-acts{display:grid;gap:.5rem;margin-top:1.1rem}
+.slip .small{margin-top:.75rem}
+.slip .small a{color:var(--pen);font-weight:700}
+.sets{display:grid;gap:1rem}
+@media(min-width:44rem){.sets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.set{display:grid;align-content:start;gap:.75rem;padding:1.15rem;border:3px solid var(--ink);background:var(--paper);transition:box-shadow .18s ease,border-color .18s ease}
+.set .id{justify-self:start}
+.set h3{font-size:2.5rem;line-height:.88;letter-spacing:-.015em}
+.set .pitch{font-size:.9375rem;line-height:1.42;text-wrap:pretty}
+.set-parts{display:flex;flex-wrap:wrap;gap:.4rem}
+.set-parts li{display:flex;align-items:center;gap:.35rem;padding:.2rem .65rem .2rem .25rem;border:2px solid var(--ink);border-radius:99rem;background:var(--sheet);font-size:.8125rem;font-weight:700}
+.set-parts .id.m{padding:.2rem .45rem;font-size:.75rem}
+@media(prefers-reduced-motion:reduce){.slip-rows .new{animation:none}.plan,.set{transition:none}}
+
 /* Bands */
 .band{padding-block:3rem}
 .band.sheet{background:var(--sheet)}
@@ -555,6 +631,7 @@ a.nm:hover{text-decoration:underline}
     <nav class="nav" aria-label="Main">
       <a href="#services" data-nav="services">Services</a>
       <a href="#bundles" data-nav="bundles">Bundles</a>
+      <a href="#plans" data-nav="plans">Monthly plans</a>
       <a href="#how-it-works" data-nav="how-it-works">How it works</a>
       <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
     </nav>
@@ -569,6 +646,7 @@ a.nm:hover{text-decoration:underline}
     <a href="#home" data-nav="home">Home</a>
     <a href="#services" data-nav="services">Services</a>
     <a href="#bundles" data-nav="bundles">Bundles</a>
+    <a href="#plans" data-nav="plans">Monthly plans</a>
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
     <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
     <a href="#book" data-nav="book">Book a call</a>
@@ -1835,7 +1913,7 @@ a.nm:hover{text-decoration:underline}
       </li>
       </ul>
     </section>
-    <p class="after">Buying several? <a href="#bundles">Bundles</a> take 10–20% off.</p>
+    <p class="after">Want something looked after every month? See <a href="#plans">Monthly plans</a>. Buying several? <a href="#bundles">Bundles</a> take 10–20% off.</p>
   </div>
 </section>
 
@@ -1939,6 +2017,191 @@ a.nm:hover{text-decoration:underline}
         <p class="cost"><strong><small>About</small> $7,000–$17,100</strong><span class="saved">Save 10–20%</span><span class="sep">Bought separately: $8,750–$19,000 if all 71 apply</span></p>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- Monthly plans -->
+<section class="view" id="plans" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">Monthly plans</h1>
+      <p>We keep it running so you don’t have to. 12 plans, each a set amount of work done for you every month. Add the ones you want and watch your month add up.</p>
+    </div>
+  </div>
+  <div class="band pen pl-top">
+    <div class="wrap pl-top-in">
+      <div class="calblock" aria-hidden="true">
+        <span class="cb-rings"><i></i><i></i></span>
+        <span class="cb-month" id="cb-month">Every month</span>
+        <span class="cb-day d">1</span>
+        <span class="cb-note">Bill day</span>
+      </div>
+      <ul class="pl-terms">
+        <li><b class="d">Billed on the 1st</b><span>Prices here are starter ranges. Your written quote gives the exact price.</span></li>
+        <li><b class="d">30 days’ notice to stop</b><span>Cancel any plan with 30 days’ notice.</span></li>
+        <li><b class="d">Set hours every month</b><span>Work beyond a plan’s hours is quoted as a one-time service.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap pl-body">
+    <div class="pl-main">
+    <section class="goal" aria-labelledby="goal-1">
+      <div class="goal-head"><h2 class="d" id="goal-1">Stay easy to find</h2><p>Your website kept up to date and your Google profile kept active.</p></div>
+      <ul class="plans">
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M1</span>
+          <p class="plan-pr">$50–$150<small>a month</small></p>
+          <h3 class="d">Website care</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>Updates, backups, security, an uptime check and 1 hour of edits.</p>
+          <p class="plan-also">Builds on <a href="#s1">1 Website development</a> and <a href="#s10">10 SSL, backups and updates</a>. Costs less in <a href="#b6">B6 Monthly Growth</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M1" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Website care</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M3</span>
+          <p class="plan-pr">$100–$200<small>a month</small></p>
+          <h3 class="d">Google visibility</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>4 profile posts, review responses, a photo refresh and a ranking check.</p>
+          <p class="plan-also">Builds on <a href="#s23">23 Google Business Profile optimization</a>. Costs less in <a href="#b6">B6 Monthly Growth</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M3" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Google visibility</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M2</span>
+          <p class="plan-pr">$200–$400<small>a month</small></p>
+          <h3 class="d">SEO blog posts</h3>
+          <p class="plan-get"><b>No articles or blog?</b> <span class="vh">Every month: </span>4 posts a month of 600–1,000 words, with images.</p>
+          <p class="plan-also">Builds on <a href="#s1">1 Website development</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M2" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: SEO blog posts</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M8</span>
+          <p class="plan-pr">$75–$150<small>a month</small></p>
+          <h3 class="d">Performance report</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>One page covering your site, Google, social and leads, plus a 15-minute call.</p>
+          <p class="plan-also">Builds on <a href="#s9">9 Analytics setup</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M8" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Performance report</span></button></p>
+        </li>
+      </ul>
+    </section>
+    <section class="goal" aria-labelledby="goal-2">
+      <div class="goal-head"><h2 class="d" id="goal-2">Keep customers hearing from you</h2><p>Posts, videos and emails that go out every month. Social lite and standard are two sizes of the same plan.</p></div>
+      <ul class="plans">
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M4</span>
+          <p class="plan-pr">$150–$300<small>a month</small></p>
+          <h3 class="d">Social media lite</h3>
+          <p class="plan-get"><b>Inconsistent posting?</b> <span class="vh">Every month: </span>12 posts, scheduling and basic engagement.</p>
+          <p class="plan-also">Builds on <a href="#s27">27 Social profile setup</a>. Costs less in <a href="#b6">B6 Monthly Growth</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M4" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Social media lite</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M5</span>
+          <p class="plan-pr">$300–$600<small>a month</small></p>
+          <h3 class="d">Social media standard</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>20 posts, 2 short videos, engagement and a monthly report.</p>
+          <p class="plan-also">Builds on <a href="#s27">27 Social profile setup</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M5" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Social media standard</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M6</span>
+          <p class="plan-pr">$200–$500<small>a month</small></p>
+          <h3 class="d">Short-form video editing</h3>
+          <p class="plan-get"><b>No video content?</b> <span class="vh">Every month: </span>8–12 edited clips a month from your raw footage.</p>
+          <p class="plan-also">Builds on <a href="#s22">22 Phone-based photo and video shoot</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M6" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Short-form video editing</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M7</span>
+          <p class="plan-pr">$100–$250<small>a month</small></p>
+          <h3 class="d">Email marketing</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>2 campaigns, list cleanup and a report.</p>
+          <p class="plan-also">Builds on <a href="#s28">28 Email marketing setup</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M7" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Email marketing</span></button></p>
+        </li>
+      </ul>
+    </section>
+    <section class="goal" aria-labelledby="goal-3">
+      <div class="goal-head"><h2 class="d" id="goal-3">Know your numbers</h2><p>Books done every month, and someone to explain what they mean.</p></div>
+      <ul class="plans">
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M10</span>
+          <p class="plan-pr">$150–$400<small>a month</small></p>
+          <h3 class="d">Bookkeeping</h3>
+          <p class="plan-get"><b>No idea where the money goes?</b> <span class="vh">Every month: </span>Books categorized and reconciled, with a P&amp;L and balance sheet.</p>
+          <p class="plan-also">Builds on <a href="#s53">53 Bookkeeping cleanup</a>. Costs less in <a href="#b7">B7 Back Office</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M10" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Bookkeeping</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M11</span>
+          <p class="plan-pr">$75–$150<small>a month</small></p>
+          <h3 class="d">Financial review call</h3>
+          <p class="plan-get"><b>Reports never read?</b> <span class="vh">Every month: </span>A 30-minute call and a one-page summary with 3 actions.</p>
+          <p class="plan-also">Builds on <a href="#m10">M10 Bookkeeping</a>. Costs less in <a href="#b7">B7 Back Office</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M11" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Financial review call</span></button></p>
+        </li>
+      </ul>
+    </section>
+    <section class="goal" aria-labelledby="goal-4">
+      <div class="goal-head"><h2 class="d" id="goal-4">Get hours back</h2><p>Admin and automations handled, so the busywork isn’t yours.</p></div>
+      <ul class="plans">
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M9</span>
+          <p class="plan-pr">$250–$400<small>a month</small></p>
+          <h3 class="d">Admin block</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>10 hours of admin tasks.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M9" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Admin block</span></button></p>
+        </li>
+        <li class="plan">
+          <span class="id m"><span class="vh">Monthly service </span>M12</span>
+          <p class="plan-pr">$100–$200<small>a month</small></p>
+          <h3 class="d">Automation care</h3>
+          <p class="plan-get"><span class="vh">Every month: </span>Your automations monitored and fixed, plus 1 new automation.</p>
+          <p class="plan-also">Builds on <a href="#s63">63 Workflow automation</a> and <a href="#s71">71 Document automation</a>.</p>
+          <p class="plan-act"><button class="pick" type="button" data-pick="M12" data-on="In my month" data-off="Add to my month" aria-pressed="false"><span>Add to my month</span><span class="vh">: Automation care</span></button></p>
+        </li>
+      </ul>
+    </section>
+    </div>
+    <aside class="pl-side" aria-labelledby="slip-h">
+      <div class="slip">
+        <div class="slip-head">
+          <h2 class="d" id="slip-h">Your month</h2>
+          <p class="slip-sub" id="slip-sub">What we’d look after for you</p>
+        </div>
+        <p class="slip-empty" id="slip-empty">Nothing handed off yet. Add a plan and it lands here.</p>
+        <ul class="slip-rows" id="slip-rows"></ul>
+        <dl class="slip-tot" id="slip-tot" hidden></dl>
+        <p class="small" id="slip-one" hidden></p>
+        <div class="slip-acts" id="slip-acts" hidden>
+          <a class="btn" href="#book">Book a call about my month</a>
+          <a class="btn alt" href="#my-list">See my whole list</a>
+        </div>
+        <p class="small slip-fine">Starter ranges in US dollars, billed on the 1st.</p>
+        <p class="vh" id="slip-say" role="status"></p>
+      </div>
+    </aside>
+  </div>
+  <div class="band sheet">
+    <div class="wrap">
+      <div class="band-head"><h2 class="d">Save with a set</h2><p>Plans that work best together, for 10–20% less each month.</p></div>
+      <ul class="sets">
+        <li class="set">
+          <span class="id b"><span class="vh">Bundle </span>B6</span>
+          <h3 class="d">Monthly Growth</h3>
+          <p class="pitch">Website care, Google visibility and Social media lite for one monthly price, to keep you visible all year.</p>
+          <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M1</span> Website care</li><li><span class="id m">M3</span> Google visibility</li><li><span class="id m">M4</span> Social media lite</li></ul>
+          <p class="cost"><strong>$250–$550<small> a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Separately: $300–$650 a month</span></p>
+          <p class="plan-act"><button class="pick" type="button" data-bundle="b6" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Monthly Growth</span></button></p>
+        </li>
+        <li class="set">
+          <span class="id b"><span class="vh">Bundle </span>B7</span>
+          <h3 class="d">Back Office</h3>
+          <p class="pitch">Bookkeeping plus the Financial review call, so each month the numbers are done and someone explains what to do with them.</p>
+          <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M10</span> Bookkeeping</li><li><span class="id m">M11</span> Financial review call</li></ul>
+          <p class="cost"><strong>$200–$450<small> a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Separately: $225–$550 a month</span></p>
+          <p class="plan-act"><button class="pick" type="button" data-bundle="b7" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Back Office</span></button></p>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -2340,12 +2603,12 @@ a.nm:hover{text-decoration:underline}
     all('[data-pick]').forEach(function(b){
       var on=onList(b.getAttribute('data-pick'));
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?'On my list':'Add to my list';
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add to my list');
     });
     all('[data-bundle]').forEach(function(b){
       var on=bundleById(b.getAttribute('data-bundle')).parts.every(onList);
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?'On my list':'Add all to my list';
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add all to my list');
     });
     all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
     $('bar-n').textContent=count+' on my list';
@@ -2381,6 +2644,46 @@ a.nm:hover{text-decoration:underline}
     $('ml-copy-note').hidden=true;
     $('ml-copy-text').hidden=true;
     drawBookList(p);
+    drawSlip(p);
+  }
+  /* ---------- Monthly plans: the "Your month" slip, drawn from the same list ---------- */
+  var slipSeen=null;
+  var nextFirst=(function(){var d=new Date();return new Date(d.getFullYear(),d.getMonth()+(d.getDate()===1?0:1),1);})();
+  var monthName=nextFirst.toLocaleString('en-US',{month:'long'});
+  if($('cb-month')){$('cb-month').textContent=monthName;$('slip-sub').textContent='What we’d look after, starting '+monthName+' 1';}
+  function drawSlip(p){
+    var rowsEl=$('slip-rows');
+    if(!rowsEl){return;}
+    var mb=p.applied.filter(function(b){return b.monthly;});
+    var mr=p.rest.filter(function(k){return svc[k].monthly;});
+    var now={},html='',fresh=[];
+    function isNew(k){now[k]=1;if(slipSeen&&!slipSeen[k]){fresh.push(k);return ' class="new"';}return '';}
+    mb.forEach(function(b){
+      html+='<li'+isNew(b.tag)+'>'+idHtml(b.tag)+'<span class="nm">'+esc(b.name)+' set<small>'+
+        b.parts.map(function(k){return esc(svc[k].name);}).join(', ')+'. <b>Instead of '+range(b.slo,b.shi)+'</b></small></span>'+
+        '<span class="pr">'+range(b.lo,b.hi)+'</span><span></span></li>';
+    });
+    mr.forEach(function(k){
+      var s=svc[k];
+      html+='<li'+isNew(k)+'>'+idHtml(k)+'<span class="nm">'+esc(s.name)+'</span><span class="pr">'+range(s.lo,s.hi)+'</span>'+
+        '<button class="rm" type="button" data-drop="'+k+'" aria-label="Remove '+esc(s.name)+'"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></li>';
+    });
+    rowsEl.innerHTML=html;
+    var any=mb.length+mr.length>0,t=p.t;
+    $('slip-empty').hidden=any;
+    $('slip-tot').hidden=!any;
+    $('slip-acts').hidden=!any;
+    if(any){
+      var tot='<div><dt>Each month</dt><dd>'+range(t.mon[0],t.mon[1])+'</dd></div>';
+      if(t.cutMon[1]){tot+='<div class="cut"><dt>Set savings, taken off</dt><dd>'+range(t.cutMon[0],t.cutMon[1])+'</dd></div>';}
+      tot+='<div class="yr"><dt>Over a year</dt><dd>'+range(t.mon[0]*12,t.mon[1]*12)+'</dd></div>';
+      $('slip-tot').innerHTML=tot;
+    }
+    var ones=list.filter(function(k){return !svc[k].monthly;}).length;
+    $('slip-one').hidden=!ones;
+    if(ones){$('slip-one').innerHTML='Your list also has '+ones+(ones===1?' one-time service':' one-time services')+'. <a href="#my-list">See it all</a>';}
+    if(slipSeen&&fresh.length){$('slip-say').textContent='Added to your month. Each month: '+range(t.mon[0],t.mon[1])+'.';}
+    slipSeen=now;
   }
   function setList(keys,bump){
     list=keys.filter(function(k,i){return svc[k]&&keys.indexOf(k)===i;}).sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});

@@ -286,6 +286,66 @@ def mini_li(b):
     )
 
 
+# ---------- Monthly plans ----------
+
+def plan_card(n):
+    _, area, name, lo, hi, problem, get, builds = MON[n]
+    notes = []
+    if builds:
+        notes.append("Builds on " + join([ref(k) for k in builds]) + ".")
+    if f"M{n}" in in_bundle:
+        notes.append("Costs less in " + join([bref(b) for b in in_bundle[f"M{n}"]]) + ".")
+    notes_html = f'\n          <p class="plan-also">{" ".join(notes)}</p>' if notes else ""
+    lead = f"<b>{esc(problem)}</b> " if problem else ""
+    return (
+        f'        <li class="plan">\n'
+        f'          <span class="id m"><span class="vh">Monthly service </span>M{n}</span>\n'
+        f'          <p class="plan-pr">{span(lo, hi)}<small>a month</small></p>\n'
+        f'          <h3 class="d">{esc(name)}</h3>\n'
+        f'          <p class="plan-get">{lead}<span class="vh">Every month: </span>{esc(get)}</p>{notes_html}\n'
+        f'          <p class="plan-act"><button class="pick" type="button" data-pick="M{n}" data-on="In my month" '
+        f'data-off="Add to my month" aria-pressed="false"><span>Add to my month</span>'
+        f'<span class="vh">: {esc(short(name))}</span></button></p>\n'
+        f"        </li>"
+    )
+
+
+def plan_groups():
+    out = []
+    for i, (title, line, ids) in enumerate(D.PLAN_GOALS, 1):
+        out.append(
+            f'    <section class="goal" aria-labelledby="goal-{i}">\n'
+            f'      <div class="goal-head"><h2 class="d" id="goal-{i}">{esc(title)}</h2><p>{esc(line)}</p></div>\n'
+            f'      <ul class="plans">\n' + "\n".join(plan_card(n) for n in ids) + "\n      </ul>\n"
+            f"    </section>"
+        )
+    return "\n".join(out)
+
+
+def plan_sets():
+    out = []
+    for n, name, lo, hi, slo, shi, monthly, parts, pitch in D.BUNDLES:
+        if not monthly:
+            continue
+        chips = "".join(f'<li><span class="id m">{k}</span> {esc(short(part_name(k)))}</li>' for k in parts)
+        out.append(
+            f'        <li class="set">\n'
+            f'          <span class="id b"><span class="vh">Bundle </span>B{n}</span>\n'
+            f'          <h3 class="d">{esc(name)}</h3>\n'
+            f'          <p class="pitch">{esc(pitch)}</p>\n'
+            f'          <ul class="set-parts" aria-label="Included plans">{chips}</ul>\n'
+            f'          <p class="cost"><strong>{span(lo, hi)}<small> a month</small></strong>'
+            f'<span class="saved">{saved(lo, hi, slo, shi, True)}</span>'
+            f'<span class="sep">Separately: {span(slo, shi)} a month</span></p>\n'
+            f'          <p class="plan-act"><button class="pick" type="button" data-bundle="b{n}" data-on="In my month" '
+            f'data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span>'
+            f'<span class="vh">: {esc(short(name))}</span></button></p>\n'
+            f"        </li>"
+        )
+    assert len(out) == 2
+    return "\n".join(out)
+
+
 # ---------- Home ----------
 
 def area_tile(aid, aname, intro):
@@ -405,6 +465,8 @@ def check():
     every = [str(s[0]) for s in D.ONE_TIME] + [f"M{m[0]}" for m in D.MONTHLY]
     assert all(BRING.get(k) for k in every), [k for k in every if not BRING.get(k)]
     assert set(BRING) <= set(every), set(BRING) - set(every)
+    grouped = [n for g in D.PLAN_GOALS for n in g[2]]
+    assert sorted(grouped) == list(range(1, 13)), "every monthly service in exactly one plan group"
     return lo, hi
 
 
@@ -425,8 +487,8 @@ def verify(page):
     assert not (idset & reserved) and not any(i.startswith("comment-") for i in idset)
     for i in idset:
         assert re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", i), f"id {i!r}"
-    assert page.count("data-view") - page.count("[data-view]") == 6, "six pages"
-    for view in ("home", "services", "bundles", "how-it-works", "my-list", "book"):
+    assert page.count("data-view") - page.count("[data-view]") == 7, "seven pages"
+    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "book"):
         assert re.search(rf'<section class="view[^"]*" id="{view}" data-view>', page), view
     assert len(re.findall(r'<li class="listing"', page)) == len(D.ONE_TIME) + len(D.MONTHLY)
     assert len(re.findall(r'<li class="ad', page)) == len(D.BUNDLES) + 1
@@ -507,6 +569,9 @@ def build(out_dir, local_font=None, local_three=None):
         "{{TABS}}": "\n".join(tabs),
         "{{AREAS}}": "\n\n".join(areas),
         "{{MONTHLY}}": monthly,
+        "{{PLANS}}": plan_groups(),
+        "{{PLAN_SETS}}": plan_sets(),
+        "{{N_PLANS}}": str(len(D.MONTHLY)),
         "{{ADS}}": "\n".join(ads),
         "{{THREE}}": three,
         "{{HERO}}": (HERE / "hero.js").read_text(encoding="utf-8").rstrip(),
