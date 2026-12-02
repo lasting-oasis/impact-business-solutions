@@ -114,7 +114,7 @@ MONTHLY = [
 ]
 
 # The order relay (a Cloudflare Worker). Empty until it is deployed; the order form stays hidden while empty.
-RELAY_URL = ""
+RELAY_URL = "https://ibs-relay.blueoceanlegacies.workers.dev"
 
 # Monthly plans page: the monthly services grouped by the job they do (title, line under it, monthly IDs)
 PLAN_GOALS = [
