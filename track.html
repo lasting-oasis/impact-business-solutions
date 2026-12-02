@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<title>Your order · Impact Business Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;display=swap">
+<style>
+:root{--paper:#FFDB1F;--ink:#000;--ink-soft:#3F3700;--sheet:#FFF;--pen:#1838B4;--bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;--text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--gutter:1.25rem}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em}
+button,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+[hidden]{display:none!important}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.wrap{max-width:62rem;margin-inline:auto;padding-inline:var(--gutter)}
+.head{background:var(--ink);color:var(--paper)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.5rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+.brand svg{width:2rem;height:2rem}
+.brand b{font-size:1.5rem;line-height:.85}
+.head a.back{font-weight:600;font-size:.9375rem}
+.head :focus-visible{outline-color:var(--paper)}
+main{padding-block:2rem 4rem}
+.hello h1{font-size:clamp(2.5rem,9vw,4.75rem);line-height:.9;letter-spacing:-.02em;text-wrap:balance}
+.hello p{margin-top:.6rem;font-size:1.0625rem;font-weight:500}
+.hello .oid{font-variant-numeric:tabular-nums}
+
+/* The tracker: six stops on one line. Done stops are filled ink, the current one is pen blue and pulses. */
+.track{margin-top:2rem;padding:1.5rem 1.25rem 1.25rem;border:3px solid var(--ink);background:var(--sheet);box-shadow:.5rem .5rem 0 var(--ink)}
+.now{display:grid;gap:.3rem;margin-bottom:1.5rem}
+.now b{font-size:clamp(2rem,7vw,3.25rem);line-height:.9;color:var(--pen)}
+.now span{font-size:1.0625rem;font-weight:500;max-width:40rem}
+.stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stops::before{content:"";position:absolute;top:1.05rem;left:8.33%;right:8.33%;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)}
+.stops .fill{position:absolute;top:1.05rem;left:8.33%;height:6px;background:var(--ink);transition:width .6s ease}
+.stop{position:relative;display:grid;justify-items:center;gap:.5rem;text-align:center}
+.dot{display:grid;place-items:center;width:2.4rem;height:2.4rem;border:3px solid var(--ink);border-radius:50%;background:var(--sheet);font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.125rem;z-index:1}
+.stop.done .dot{background:var(--ink);color:var(--paper)}
+.stop.cur .dot{background:var(--pen);border-color:var(--pen);color:var(--sheet);box-shadow:0 0 0 0 rgba(24,56,180,.55);animation:pulse 1.8s infinite}
+.stop small{font-size:.8125rem;font-weight:700;line-height:1.15}
+.stop.todo small{color:var(--ink-soft);font-weight:600}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(24,56,180,.55)}70%{box-shadow:0 0 0 .9rem rgba(24,56,180,0)}100%{box-shadow:0 0 0 0 rgba(24,56,180,0)}}
+@media(max-width:39.99rem){
+  .stops{grid-template-columns:1fr;gap:.9rem}
+  .stops::before,.stops .fill{top:1rem;bottom:1rem;left:1.05rem;right:auto;width:6px;height:auto}
+  .stops::before{background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 12px)}
+  .stops .fill{transition:height .6s ease}
+  .stop{grid-template-columns:auto 1fr;justify-items:start;align-items:center;text-align:left;gap:.8rem}
+  .stop small{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.stop.cur .dot{animation:none}.stops .fill{transition:none}}
+
+.sec{margin-top:2.5rem}
+.sec h2{font-size:clamp(1.875rem,6vw,2.5rem);line-height:.92;margin-bottom:.9rem}
+.card{padding:1.1rem;border:3px solid var(--ink);background:var(--sheet)}
+.cards{display:grid;gap:1rem}
+.review{border-color:var(--pen);box-shadow:.45rem .45rem 0 var(--pen)}
+.review h3,.dl h3{font-size:1.5rem;line-height:1}
+.review .meta{margin-top:.3rem;font-size:.875rem;font-weight:600;color:var(--ink-soft)}
+.review img{display:block;max-width:100%;max-height:28rem;margin-top:.9rem;border:2px solid var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--paper);font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:var(--paper)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.chg{display:grid;gap:.5rem;margin-top:.9rem}
+.chg label{font-weight:700;font-size:.9375rem}
+textarea{width:100%;min-height:6rem;padding:.6rem .8rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);font-size:1rem;resize:vertical}
+.state{display:inline-block;margin-top:.8rem;padding:.25rem .7rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.875rem;font-weight:700}
+.state.wait{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}
+.msg{margin-top:.7rem;font-weight:700}
+.msg.bad{color:var(--bad)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+.jobs{display:grid;gap:.6rem}
+.job{display:grid;gap:.4rem;padding:.8rem 1rem;border:2px solid var(--ink);background:var(--sheet)}
+.job b{font-weight:700}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mini i{height:.55rem;border:2px solid var(--ink);border-radius:99rem}
+.mini i.on{background:var(--ink)}.mini i.cur{background:var(--pen);border-color:var(--pen)}
+.job small{font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+.tl{display:grid;gap:0;border-left:3px solid var(--ink);margin-left:.4rem}
+.tl li{position:relative;padding:.1rem 0 1rem 1.2rem}
+.tl li::before{content:"";position:absolute;left:-.6rem;top:.35rem;width:.9rem;height:.9rem;border:3px solid var(--ink);border-radius:50%;background:var(--paper)}
+.tl li:first-child::before{background:var(--pen);border-color:var(--pen)}
+.tl time{display:block;font-size:.8125rem;font-weight:700;color:var(--ink-soft)}
+.note{margin-top:2.5rem;font-size:.9375rem;font-weight:500;max-width:40rem}
+.panel{padding:1.25rem;border:3px solid var(--ink);background:var(--sheet);max-width:40rem}
+.panel h1{font-size:2.5rem;line-height:.95}
+.panel p{margin-top:.6rem}
+.upd{margin-top:.75rem;font-size:.8125rem;font-weight:600;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="currentColor"/></svg><b class="d">Impact</b></a>
+  <a class="back" href="index.html">Impact Business Solutions</a>
+</div></header>
+<main class="wrap" id="app" data-relay="" aria-live="polite">
+  <div class="panel" id="loading"><p>Loading your order…</p></div>
+  <div class="panel" id="oops" hidden><h1 class="d">We can’t find that order</h1><p id="oops-why">Check that you opened the full tracker link from your order confirmation.</p></div>
+  <div id="order" hidden>
+    <div class="hello">
+      <h1 class="d" id="hi"></h1>
+      <p>Order <b class="oid" id="oid"></b> · placed <span id="placed"></span></p>
+    </div>
+    <section class="track" aria-labelledby="now-h">
+      <div class="now"><b class="d" id="now-h"></b><span id="now-p"></span></div>
+      <ol class="stops" id="stops"></ol>
+      <p class="upd" id="upd"></p>
+    </section>
+    <section class="sec" id="rev-sec" hidden><h2 class="d">Ready for your review</h2><div class="cards" id="rev"></div></section>
+    <section class="sec" id="dl-sec" hidden><h2 class="d">Your files</h2><div class="cards" id="dls"></div></section>
+    <section class="sec" id="jobs-sec" hidden><h2 class="d">Each part of your order</h2><div class="jobs" id="jobs"></div></section>
+    <section class="sec"><h2 class="d">What’s happened</h2><ol class="tl" id="tl"></ol></section>
+    <p class="note">Questions? Reply to any email from us, or mention your order number <b class="oid" id="oid2"></b>. This page updates by itself.</p>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var app=document.getElementById('app'),RELAY=(app.getAttribute('data-relay')||'').replace(/\/$/,'');
+  var q=new URLSearchParams(location.search),ID=(q.get('o')||'').toUpperCase(),T=q.get('t')||'';
+  var EXPLAIN=["We have your list. We’ll reach out to set up a short call.",
+    "Your written quote is on its way. It’s good for 14 days.",
+    "Thanks for the deposit. Your work is being scheduled.",
+    "We’re working on it now.",
+    "Something is ready for you to look at below.",
+    "All done. Your files are below."];
+  var STOPS=["Order received","Quote sent","Deposit in","In the works","Your review","Delivered"];
+  var last='';
+  function $(i){return document.getElementById(i);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});}
+  function day(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+  function abs(u){return u&&u.charAt(0)==='/'?RELAY+u:u;}
+  function safeLink(u){return /^https?:\/\//i.test(u||'')?u:'';}
+  function fail(why){$('loading').hidden=true;$('order').hidden=true;$('oops').hidden=false;if(why){$('oops-why').textContent=why;}}
+
+  function draw(v){
+    $('loading').hidden=true;$('oops').hidden=true;$('order').hidden=false;
+    $('hi').textContent='Hi '+(v.first||'there')+', here’s your order';
+    $('oid').textContent=$('oid2').textContent=v.id;$('placed').textContent=day(v.created);
+    var st=Math.max(0,Math.min(5,v.stage|0)),waiting=(v.proofs||[]).filter(function(p){return p.latest&&p.status==='waiting';});
+    $('now-h').textContent=STOPS[st];
+    $('now-p').textContent=st===4&&!waiting.length?'We’re making the changes you asked for. The next version will appear below.':EXPLAIN[st];
+    var html='<li class="fill" id="fill" aria-hidden="true"></li>';
+    STOPS.forEach(function(name,i){
+      var cls=i<st?'done':i===st?(st===5?'done':'cur'):'todo';
+      html+='<li class="stop '+cls+'"'+(i===st?' aria-current="step"':'')+'><span class="dot" aria-hidden="true">'+(i<st||st===5&&i===5?'✓':i+1)+'</span><small>'+name+
+        '<span class="vh">'+(i<st?' (done)':i===st?' (now)':'')+'</span></small></li>';
+    });
+    $('stops').innerHTML=html;
+    var pct=(st/5)*83.34+'%';
+    if(matchMedia('(max-width:39.99rem)').matches){$('fill').style.height='calc('+(st/5)+' * (100% - 2rem))';}else{$('fill').style.width=pct;}
+    $('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.';
+
+    var rev=(v.proofs||[]).filter(function(p){return p.latest&&p.status!=='replaced'&&!(st===5&&p.status==='approved');});
+    $('rev-sec').hidden=!rev.length;
+    $('rev').innerHTML=rev.map(function(p){
+      var f=abs(p.file),link=safeLink(p.link),img=/\.(png|jpe?g|gif|webp)$/i.test(p.file||'');
+      var open=f?'<a class="btn alt" href="'+esc(f)+'" target="_blank" rel="noopener">Open the file</a>':link?'<a class="btn alt" href="'+esc(link)+'" target="_blank" rel="noopener">Open the preview</a>':'';
+      var state=p.status==='approved'?'<span class="state">You approved this version</span>':p.status==='changes'?'<span class="state">You asked for changes. We’re on it.</span>':'';
+      var ask=p.status==='waiting'?'<div class="acts"><button class="btn" type="button" data-ok="'+p.job+':'+p.v+'">Approve this version</button>'+
+        '<button class="btn alt" type="button" data-chg="'+p.job+':'+p.v+'" aria-expanded="false">Ask for changes</button>'+open+'</div>'+
+        '<div class="chg" id="chg-'+p.job+'-'+p.v+'" hidden><label for="chgt-'+p.job+'-'+p.v+'">What should change?</label>'+
+        '<textarea id="chgt-'+p.job+'-'+p.v+'" maxlength="1500"></textarea><div class="acts"><button class="btn" type="button" data-send="'+p.job+':'+p.v+'">Send my changes</button></div></div>':
+        (open?'<div class="acts">'+open+'</div>':'');
+      return '<article class="card review"><h3 class="d">'+esc(p.label)+'</h3><p class="meta">Version '+p.v+'</p>'+
+        (img&&f?'<img src="'+esc(f)+'" alt="Version '+p.v+' of '+esc(p.label)+'">':'')+state+ask+'<p class="msg" id="msg-'+p.job+'-'+p.v+'" hidden></p></article>';
+    }).join('');
+
+    var dl=v.delivery||[];
+    $('dl-sec').hidden=!dl.length;
+    $('dls').innerHTML=dl.map(function(d){
+      var f=abs(d.file),link=safeLink(d.link);
+      return '<div class="card dl"><div><h3 class="d">'+esc(d.label)+'</h3><p class="meta">Delivered '+esc(when(d.at))+'</p></div><div class="acts">'+
+        (f?'<a class="btn" href="'+esc(f)+'" download>Download</a>':'')+(link?'<a class="btn alt" href="'+esc(link)+'" target="_blank" rel="noopener">Open</a>':'')+'</div></div>';
+    }).join('');
+
+    var jobs=v.jobs||[];
+    $('jobs-sec').hidden=jobs.length<2;
+    $('jobs').innerHTML=jobs.map(function(j){
+      var bars='';for(var i=0;i<6;i++){bars+='<i class="'+(i<j.stage||j.stage===5?'on':i===j.stage?'cur':'')+'"></i>';}
+      return '<div class="job"><b>'+esc(j.label)+'</b><span class="mini" aria-hidden="true">'+bars+'</span><small>'+STOPS[j.stage]+'</small></div>';
+    }).join('');
+
+    $('tl').innerHTML=(v.events||[]).slice().reverse().map(function(e){
+      return '<li><time>'+esc(when(e.at))+'</time>'+esc(e.text)+'</li>';
+    }).join('');
+  }
+
+  function load(){
+    if(!RELAY||!/^IBS-[A-Z0-9]{6}$/.test(ID)||!T){fail();return;}
+    fetch(RELAY+'/api/track/'+encodeURIComponent(ID)+'?t='+encodeURIComponent(T),{cache:'no-store'})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
+      .then(function(res){
+        if(!res.ok){fail(res.b&&res.b.error);return;}
+        var key=JSON.stringify(res.b);
+        if(key!==last){last=key;draw(res.b);}
+        else{$('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.';}
+      })
+      .catch(function(){if(!last){fail('We couldn’t reach the tracker just now. Try again in a minute.');}});
+  }
+
+  function decide(job,v,kind,note){
+    var msg=$('msg-'+job+'-'+v);
+    return fetch(RELAY+'/api/decide/'+encodeURIComponent(ID),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({t:T,job:+job,v:+v,kind:kind,note:note||''})})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
+      .then(function(res){
+        if(!res.ok||!res.b.ok){msg.textContent=(res.b&&res.b.error)||'That didn’t go through. Please try again.';msg.className='msg bad';msg.hidden=false;return;}
+        last=JSON.stringify(res.b.view);draw(res.b.view);
+      })
+      .catch(function(){msg.textContent='That didn’t go through. Check your connection and try again.';msg.className='msg bad';msg.hidden=false;});
+  }
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');if(!b){return;}
+    var k;
+    if((k=b.getAttribute('data-ok'))){b.disabled=true;var p=k.split(':');decide(p[0],p[1],'approve').then(function(){b.disabled=false;});}
+    else if((k=b.getAttribute('data-chg'))){var p2=k.split(':'),box=$('chg-'+p2[0]+'-'+p2[1]),open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){$('chgt-'+p2[0]+'-'+p2[1]).focus();}}
+    else if((k=b.getAttribute('data-send'))){var p3=k.split(':'),t=$('chgt-'+p3[0]+'-'+p3[1]).value.trim();
+      if(!t){var m=$('msg-'+p3[0]+'-'+p3[1]);m.textContent='Tell us what should change.';m.className='msg bad';m.hidden=false;return;}
+      b.disabled=true;decide(p3[0],p3[1],'change',t).then(function(){b.disabled=false;});}
+  });
+
+  load();
+  setInterval(function(){if(!document.hidden){load();}},30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){load();}});
+})();
+</script>
+<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+</body>
+</html>

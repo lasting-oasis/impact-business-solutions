@@ -113,6 +113,9 @@ MONTHLY = [
     (12, "automation", "Automation care", 100, 200, "", "Your automations monitored and fixed, plus 1 new automation.", ["63", "71"]),
 ]
 
+# The order relay (a Cloudflare Worker). Empty until it is deployed; the order form stays hidden while empty.
+RELAY_URL = ""
+
 # Monthly plans page: the monthly services grouped by the job they do (title, line under it, monthly IDs)
 PLAN_GOALS = [
     ("Stay easy to find", "Your website kept up to date and your Google profile kept active.", [1, 3, 2, 8]),

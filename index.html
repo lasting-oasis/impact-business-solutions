@@ -431,6 +431,18 @@ button.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .done dd{font-weight:500;overflow-wrap:anywhere}
 .done-actions{display:flex;flex-wrap:wrap;gap:.6rem}
 .done textarea{font-size:.875rem}
+.od-form{grid-column:1/-1;gap:1rem}
+.od-head p{max-width:44rem;margin-top:.4rem;font-weight:500}
+.od-fields{display:grid;gap:.25rem 1rem}
+@media(min-width:44rem){.od-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.od-wide{grid-column:1/-1}}
+.od-f{display:grid;gap:.35rem}
+.od-f label{margin-top:.4rem}
+.od-form .btn{margin-top:0}
+.od-form .btn[disabled]{opacity:.6;cursor:progress}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.od-done{margin-top:1rem;border-color:var(--pen);box-shadow:.45rem .45rem 0 var(--pen)}
+.od-last{margin-top:1rem;font-weight:600}
+.od-last a{color:var(--pen);font-weight:700}
 
 /* Listing actions and details */
 .acts{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.2rem}
@@ -2286,7 +2298,43 @@ a.nm:hover{text-decoration:underline}
         <p class="small" id="ml-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
         <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="My list"></textarea>
       </div>
+      <form class="panel bk-form od-form" id="od-form" data-relay="" novalidate hidden>
+        <div class="od-head">
+          <h2 class="d step-h">Place this order</h2>
+          <p>No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
+        </div>
+        <div class="od-fields">
+          <div class="od-f"><label for="od-name">Your name</label>
+          <input class="inp" id="od-name" type="text" autocomplete="name" maxlength="80" aria-describedby="od-name-err">
+          <p class="err" id="od-name-err" hidden>Enter your name.</p></div>
+          <div class="od-f"><label for="od-biz">Business name <span>(optional)</span></label>
+          <input class="inp" id="od-biz" type="text" autocomplete="organization" maxlength="120"></div>
+          <div class="od-f"><label for="od-email">Email</label>
+          <input class="inp" id="od-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="od-email-err">
+          <p class="err" id="od-email-err" hidden>Enter an email address, such as name@example.com.</p></div>
+          <div class="od-f"><label for="od-phone">Phone <span>(optional)</span></label>
+          <input class="inp" id="od-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+          <div class="od-f od-wide"><label for="od-note">Anything we should know? <span>(optional)</span></label>
+          <textarea class="inp" id="od-note" rows="3" maxlength="1500"></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="od-web">Leave this empty</label><input id="od-web" type="text" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="od-err" role="alert" hidden></p>
+        <button class="btn" id="od-go" type="submit">Place the order</button>
+      </form>
     </div>
+    <div class="panel done od-done" id="od-done" hidden>
+      <span class="saved">Order placed</span>
+      <h2 class="d" id="od-done-h" tabindex="-1">Order <span id="od-id"></span> is in</h2>
+      <p class="when">We’ll be in touch at <span id="od-mail"></span> to set up a quick call, then send a written quote.</p>
+      <p>Follow every step on your tracker: when the quote goes out, when work starts, versions to approve, and your finished files to download.</p>
+      <div class="done-actions">
+        <a class="btn" id="od-track" href="#">Open my order tracker</a>
+        <button class="btn alt" id="od-copy" type="button">Copy the tracker link</button>
+      </div>
+      <p class="small">Bookmark the tracker. Anyone with the link can see this order’s progress, so share it only with people you trust.</p>
+      <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
+    </div>
+    <p class="od-last" id="od-last" hidden></p>
   </div>
 </section>
 
@@ -2370,6 +2418,7 @@ a.nm:hover{text-decoration:underline}
         <li><a href="#home">Home</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#bundles">Bundles</a></li>
+        <li><a href="#plans">Monthly plans</a></li>
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#my-list">My list</a></li>
         <li><a href="#book">Book a call</a></li>
@@ -2645,6 +2694,8 @@ a.nm:hover{text-decoration:underline}
     $('ml-copy-text').hidden=true;
     drawBookList(p);
     drawSlip(p);
+    if(odForm){drawOrder();}
+    if(n){$('od-done').hidden=true;}
   }
   /* ---------- Monthly plans: the "Your month" slip, drawn from the same list ---------- */
   var slipSeen=null;
@@ -2685,6 +2736,52 @@ a.nm:hover{text-decoration:underline}
     if(slipSeen&&fresh.length){$('slip-say').textContent='Added to your month. Each month: '+range(t.mon[0],t.mon[1])+'.';}
     slipSeen=now;
   }
+  /* ---------- Place an order: sent to the relay; the reply carries the tracker link ---------- */
+  var odForm=$('od-form'),RELAY=(odForm.getAttribute('data-relay')||'').replace(/\/$/,''),LAST_KEY='ibs-last-order';
+  function lastOrder(){try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null');}catch(e){return null;}}
+  function trackLink(o){return new URL('track.html?o='+encodeURIComponent(o.id)+'&t='+encodeURIComponent(o.token),location.href).href;}
+  function drawOrder(){
+    odForm.hidden=!RELAY||!list.length;
+    var last=lastOrder(),el=$('od-last');
+    el.hidden=!(last&&last.id);
+    if(last&&last.id){el.innerHTML='Your last order, '+esc(last.id)+': <a href="'+esc(trackLink(last))+'">open its tracker</a>';}
+  }
+  function odField(inp,err,bad){inp.setAttribute('aria-invalid',String(bad));$(err).hidden=!bad;return !bad;}
+  odForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=$('od-name'),mail=$('od-email'),okName=odField(name,'od-name-err',!name.value.trim());
+    var okMail=odField(mail,'od-email-err',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim()));
+    if(!okName||!okMail){(okName?mail:name).focus();return;}
+    var go=$('od-go'),err=$('od-err');
+    go.disabled=true;go.textContent='Sending…';err.hidden=true;
+    fetch(RELAY+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:name.value.trim(),business:$('od-biz').value.trim(),email:mail.value.trim(),phone:$('od-phone').value.trim(),
+      note:$('od-note').value.trim(),website:$('od-web').value,items:list.slice()})})
+    .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
+    .then(function(res){
+      if(!res.ok||!res.b.ok){throw new Error(res.b&&res.b.error||'');}
+      var o={id:res.b.id,token:res.b.token};
+      try{localStorage.setItem(LAST_KEY,JSON.stringify(o));}catch(x){}
+      $('od-id').textContent=o.id;$('od-mail').textContent=mail.value.trim();
+      $('od-track').href=trackLink(o);$('od-copy-text').value=trackLink(o);
+      odForm.reset();
+      setList([]);
+      $('ml-empty').hidden=true;$('od-done').hidden=false;$('od-last').hidden=true;
+      try{$('od-done-h').focus();}catch(x){}
+    })
+    .catch(function(x){
+      err.textContent=(x&&x.message)||'We couldn’t send the order. Check your connection and try again, or book a call.';
+      err.hidden=false;
+    })
+    .then(function(){go.disabled=false;go.textContent='Place the order';});
+  });
+  ['od-name','od-email'].forEach(function(i){$(i).addEventListener('input',function(){
+    if($(i).getAttribute('aria-invalid')==='true'){
+      var ok=i==='od-name'?!!this.value.trim():/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(this.value.trim());
+      if(ok){odField(this,i+'-err',false);}
+    }
+  });});
+  $('od-copy').addEventListener('click',function(){copyOut($('od-copy-text').value,this,$('od-copy-text'),$('od-copy-text'));});
   function setList(keys,bump){
     list=keys.filter(function(k,i){return svc[k]&&keys.indexOf(k)===i;}).sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
     try{localStorage.setItem(LIST_KEY,JSON.stringify(list));}catch(e){}

@@ -572,6 +572,7 @@ def build(out_dir, local_font=None, local_three=None):
         "{{PLANS}}": plan_groups(),
         "{{PLAN_SETS}}": plan_sets(),
         "{{N_PLANS}}": str(len(D.MONTHLY)),
+        "{{RELAY_URL}}": attr(D.RELAY_URL),
         "{{ADS}}": "\n".join(ads),
         "{{THREE}}": three,
         "{{HERO}}": (HERE / "hero.js").read_text(encoding="utf-8").rstrip(),
@@ -587,6 +588,10 @@ def build(out_dir, local_font=None, local_three=None):
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
+    track = (HERE / "track.html").read_text(encoding="utf-8")
+    track = track.replace("{{FONTS}}", fonts).replace("{{RELAY_URL}}", attr(D.RELAY_URL))
+    assert "{{" not in track
+    (out / "track.html").write_text(track, encoding="utf-8")
     print(
         f"{out / 'index.html'}: {len(page):,} bytes; {len(D.ONE_TIME)} one-time, {len(D.MONTHLY)} monthly, "
         f"{n_bundles} bundles, {len(HAYS)} listings; one-time total {span(lo, hi)}; "
