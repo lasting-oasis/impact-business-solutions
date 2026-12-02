@@ -165,7 +165,11 @@ button,input,textarea{font:inherit;color:inherit}
 .cart-badge{position:absolute;top:-.15rem;right:-.3rem;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:99rem;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:800;line-height:1.25rem;text-align:center;border:2px solid var(--ink)}
 .cart[data-state="review"] .cart-badge{background:var(--pen);color:var(--sheet);animation:nudge 1.6s infinite}
 .cart[data-state="review"] .ring .on{stroke:#8fa6ff}
-.cart[data-state="done"] .cart-badge{background:var(--sheet)}
+.cart[data-state="done"][data-items="no"] .cart-badge{background:var(--sheet)}
+.orders-part{display:grid;gap:1rem;margin-top:3rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.orders-part>h2{font-size:clamp(2rem,5vw,3rem);line-height:1}
+.cart-orders{display:grid;gap:1rem}
+.signin:focus{outline:3px solid var(--pen);outline-offset:4px}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(143,166,255,.7)}60%{box-shadow:0 0 0 .5rem rgba(143,166,255,0)}}
 @media(prefers-reduced-motion:reduce){.cart[data-state="review"] .cart-badge{animation:none}}
 .signin{max-width:36rem;display:grid;gap:.8rem}
@@ -612,9 +616,9 @@ a.nm:hover{text-decoration:underline}
       <a href="#bundles" data-nav="bundles">Bundles</a>
       <a href="#plans" data-nav="plans">Monthly plans</a>
       <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-      <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
+      <a href="#sign-in" class="acct" data-acct>Sign in</a>
     </nav>
-    <a class="cart" id="cart" href="#orders" data-nav="orders" data-state="none" aria-label="My orders">
+    <a class="cart" id="cart" href="#my-list" data-nav="my-list" data-state="none" aria-label="Cart">
       <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><g id="cart-ring"></g></svg>
       <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
       <span class="cart-badge" id="cart-badge" hidden></span>
@@ -632,8 +636,8 @@ a.nm:hover{text-decoration:underline}
     <a href="#bundles" data-nav="bundles">Bundles</a>
     <a href="#plans" data-nav="plans">Monthly plans</a>
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-    <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
-    <a href="#orders" data-nav="orders">My orders</a>
+    <a href="#my-list" data-nav="my-list">Cart<span class="n" data-count hidden></span></a>
+    <a href="#sign-in" data-acct>Sign in</a>
     <a href="#book" data-nav="book">Book a call</a>
   </nav>
 </header>
@@ -824,7 +828,7 @@ a.nm:hover{text-decoration:underline}
         <p class="small" id="slip-one" hidden></p>
         <div class="slip-acts" id="slip-acts" hidden>
           <a class="btn" href="#book">Book a call about my month</a>
-          <a class="btn alt" href="#my-list">See my whole list</a>
+          <a class="btn alt" href="#my-list">See my cart</a>
         </div>
         <p class="small slip-fine">Starter ranges in US dollars, billed on the 1st.</p>
         <p class="vh" id="slip-say" role="status"></p>
@@ -885,17 +889,17 @@ a.nm:hover{text-decoration:underline}
   </div>
 </section>
 
-<!-- My list -->
+<!-- Cart: what you are about to order, then the orders you have placed -->
 <section class="view" id="my-list" data-view>
   <div class="page-head">
     <div class="wrap">
-      <h1 class="d" tabindex="-1">My list</h1>
-      <p>Pick services and see a starter price for the lot. Bundles are applied for you. Bring the list to your call.</p>
+      <h1 class="d" tabindex="-1">Your cart</h1>
+      <p>What you’re about to order, with a starter price for the lot and bundles applied for you. Your placed orders are further down.</p>
     </div>
   </div>
   <div class="wrap pad">
     <div class="panel" id="ml-empty">
-      <p><b>Your list is empty.</b> Add services from the Services page, or start from a bundle.</p>
+      <p><b>Your cart is empty.</b> Add services from the Services page, or start from a bundle.</p>
       <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#bundles">See bundles</a></p>
     </div>
     <div class="ml" id="ml" hidden>
@@ -910,12 +914,12 @@ a.nm:hover{text-decoration:underline}
         <p class="small">Starter ranges in US dollars. Your written quote gives the exact price.</p>
         <ul class="tips" id="ml-tips"></ul>
         <div class="done-actions">
-          <a class="btn" href="#book">Book a call about this list</a>
-          <button class="btn alt" id="ml-copy" type="button">Copy the list</button>
-          <button class="btn alt" id="ml-clear" type="button">Clear the list</button>
+          <a class="btn" href="#book">Book a call about this cart</a>
+          <button class="btn alt" id="ml-copy" type="button">Copy the cart</button>
+          <button class="btn alt" id="ml-clear" type="button">Empty the cart</button>
         </div>
         <p class="small" id="ml-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
-        <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="My list"></textarea>
+        <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="Cart"></textarea>
       </div>
       <form class="panel bk-form od-form" id="od-form" data-relay="{{RELAY_URL}}" data-site="{{SITE_URL}}" novalidate hidden>
         <div class="od-head">
@@ -954,21 +958,13 @@ a.nm:hover{text-decoration:underline}
       <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
     </div>
     <p class="od-last" id="od-last" hidden></p>
-  </div>
-</section>
-
-<!-- My orders -->
-<section class="view" id="orders" data-view>
-  <div class="page-head">
-    <div class="wrap">
-      <h1 class="d" tabindex="-1">My orders</h1>
+    <div class="orders-part" id="orders">
+      <h2 class="d" tabindex="-1">Your orders</h2>
       <p id="mo-lede">Sign in to see every order you’ve placed and follow each one, step by step.</p>
-    </div>
-  </div>
-  <div class="wrap pad" id="mo" data-relay="{{RELAY_URL}}" data-google="{{GOOGLE_CLIENT_ID}}" data-site="{{SITE_URL}}">
-    <div class="panel signin" id="mo-in">
-      <h2 class="d step-h">Sign in</h2>
-      <p class="small">Use the email you ordered with. New here? Signing in also fills in the order form for you.</p>
+      <div class="cart-orders" id="mo" data-relay="{{RELAY_URL}}" data-google="{{GOOGLE_CLIENT_ID}}" data-site="{{SITE_URL}}">
+    <div class="panel signin" id="sign-in" tabindex="-1">
+      <h3 class="d step-h">Sign in</h3>
+      <p class="small">Use the email you ordered with. Signing in also fills in the order form for you.</p>
       <div class="g-wrap" id="g-wrap" hidden><div id="g-btn"></div><p class="or"><span>or</span></p></div>
       <form class="bk-form" id="mo-email" novalidate>
         <label for="mo-addr">Email me a sign-in code</label>
@@ -985,9 +981,9 @@ a.nm:hover{text-decoration:underline}
     </div>
     <div id="mo-out" hidden>
       <p class="mo-who">Signed in as <b id="mo-email-shown"></b> · <button class="link" type="button" id="mo-signout">Sign out</button></p>
-      <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Build a list and place an order, and it shows up here.</p>
-        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#plans">Monthly plans</a></p></div>
+      <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Place the order in your cart, and you can follow it here.</p></div>
       <ul class="mo-list" id="mo-list"></ul>
+    </div>
     </div>
   </div>
 </section>
@@ -1074,7 +1070,7 @@ a.nm:hover{text-decoration:underline}
         <li><a href="#bundles">Bundles</a></li>
         <li><a href="#plans">Monthly plans</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#my-list">My list</a></li>
+        <li><a href="#my-list">Cart</a></li>
         <li><a href="#book">Book a call</a></li>
       </ul>
     </div>
@@ -1092,7 +1088,7 @@ a.nm:hover{text-decoration:underline}
 <div class="bar" id="bar" hidden>
   <div class="wrap bar-in">
     <p class="bar-t"><b id="bar-n"></b><span id="bar-p"></span></p>
-    <a class="btn y" href="#my-list">View my list</a>
+    <a class="btn y" href="#my-list">View my cart</a>
   </div>
 </div>
 
@@ -1298,7 +1294,7 @@ a.nm:hover{text-decoration:underline}
     el.hidden=!n;
     if(n){
       p=p||plan();
-      el.innerHTML='Your list comes with this booking: '+n+(n===1?' service':' services')+', '+priceLine(p.t)+'. <a href="#my-list">Edit the list</a>';
+      el.innerHTML='Your cart comes with this booking: '+n+(n===1?' service':' services')+', '+priceLine(p.t)+'. <a href="#my-list">Edit the cart</a>';
     }
   }
   function drawList(bump){
@@ -1306,15 +1302,16 @@ a.nm:hover{text-decoration:underline}
     all('[data-pick]').forEach(function(b){
       var on=onList(b.getAttribute('data-pick'));
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add to my list');
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'In your cart'):(b.getAttribute('data-off')||'Add to cart');
     });
     all('[data-bundle]').forEach(function(b){
       var on=bundleById(b.getAttribute('data-bundle')).parts.every(onList);
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add all to my list');
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'In your cart'):(b.getAttribute('data-off')||'Add all to cart');
     });
     all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
-    $('bar-n').textContent=count+' on my list';
+    drawCart();
+    $('bar-n').textContent=count+' in your cart';
     $('bar-p').textContent=priceLine(t);
     drawBar();
     if(bump&&n){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
@@ -1341,9 +1338,9 @@ a.nm:hover{text-decoration:underline}
       var s=svc[tip.add],b=tip.b;
       return '<li class="tip"><span>Add <b>'+tip.add+' '+esc(s.name)+'</b> ('+range(s.lo,s.hi)+(s.monthly?' a month':'')+') to complete the <b>'+esc(b.name)+
         '</b> bundle. Together they cost '+range(b.lo,b.hi)+' instead of '+range(b.slo,b.shi)+(b.monthly?' a month':'')+'.</span>'+
-        '<button class="pick" type="button" data-pick="'+tip.add+'" aria-pressed="false"><span>Add to my list</span><span class="vh">: '+esc(s.name)+'</span></button></li>';
+        '<button class="pick" type="button" data-pick="'+tip.add+'" aria-pressed="false"><span>Add to cart</span><span class="vh">: '+esc(s.name)+'</span></button></li>';
     }).join('');
-    $('ml-copy').textContent='Copy the list';
+    $('ml-copy').textContent='Copy the cart';
     $('ml-copy-note').hidden=true;
     $('ml-copy-text').hidden=true;
     drawBookList(p);
@@ -1386,7 +1383,7 @@ a.nm:hover{text-decoration:underline}
     }
     var ones=list.filter(function(k){return !svc[k].monthly;}).length;
     $('slip-one').hidden=!ones;
-    if(ones){$('slip-one').innerHTML='Your list also has '+ones+(ones===1?' one-time service':' one-time services')+'. <a href="#my-list">See it all</a>';}
+    if(ones){$('slip-one').innerHTML='Your cart also has '+ones+(ones===1?' one-time service':' one-time services')+'. <a href="#my-list">See it all</a>';}
     if(slipSeen&&fresh.length){$('slip-say').textContent='Added to your month. Each month: '+range(t.mon[0],t.mon[1])+'.';}
     slipSeen=now;
   }
@@ -1410,20 +1407,22 @@ a.nm:hover{text-decoration:underline}
   function drawCart(){
     var cart=$('cart'),badge=$('cart-badge'),orders=(me&&me.orders)||[];
     var active=orders.filter(function(o){return o.stage<5;}),review=orders.filter(function(o){return o.review;});
-    var state=!orders.length?'none':review.length?'review':active.length?'active':'done';
+    var state=review.length?'review':active.length?'active':orders.length?'done':'none',n=list.length;
     cart.setAttribute('data-state',state);
     var lead=review[0]||active.slice().sort(function(a,b){return b.stage-a.stage;})[0]||orders[0],filled=lead?(lead.stage>=5?6:lead.stage+1):0,html='';
     for(var i=0;i<6;i++){html+=arc(i,i<filled);}
     $('cart-ring').innerHTML=orders.length?html:'';
-    badge.hidden=!orders.length;
-    badge.textContent=state==='review'?'!':state==='done'?'✓':String(active.length);
-    cart.setAttribute('aria-label','My orders'+(state==='review'?': something is ready for your review':state==='active'?': '+active.length+' in progress, '+lead.id+' is at '+STAGE_NAMES[lead.stage]:state==='done'?': all delivered':''));
+    badge.hidden=!(n||state==='review'||state==='done');
+    badge.textContent=state==='review'?'!':n?String(n):'✓';
+    cart.setAttribute('data-items',n?'yes':'no');
+    cart.setAttribute('aria-label','Cart'+(n?', '+n+(n===1?' service':' services'):'')+(state==='review'?'. An order is ready for your review':state==='active'?'. '+lead.id+' is at '+STAGE_NAMES[lead.stage]:state==='done'?'. All orders delivered':''));
+    all('[data-acct]').forEach(function(a){var s=sess();a.textContent=s?'My orders':'Sign in';a.setAttribute('href',s?'#orders':'#sign-in');});
   }
   function trackUrl(t){return new URL(t,moSite).href;}
   function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
   function drawOrders(){
     var s=sess(),orders=(me&&me.orders)||[];
-    $('mo-in').hidden=!!s;$('mo-out').hidden=!s;
+    $('sign-in').hidden=!!s;$('mo-out').hidden=!s;
     $('mo-lede').textContent=s?'Every order you’ve placed, and where each one stands right now.':'Sign in to see every order you’ve placed and follow each one, step by step.';
     if(!s){return;}
     $('mo-email-shown').textContent=s.email;
@@ -1588,7 +1587,7 @@ a.nm:hover{text-decoration:underline}
   });
   $('ml-copy').addEventListener('click',function(){
     var p=plan();
-    copyOut(['My list from Impact Business Solutions (starter prices)'].concat(listLines(p),['Total: '+priceLine(p.t)]).join('\n'),this,$('ml-copy-note'),$('ml-copy-text'));
+    copyOut(['My cart from Impact Business Solutions (starter prices)'].concat(listLines(p),['Total: '+priceLine(p.t)]).join('\n'),this,$('ml-copy-note'),$('ml-copy-text'));
   });
   $('ml-clear').addEventListener('click',function(){
     setList([]);
@@ -1807,7 +1806,7 @@ a.nm:hover{text-decoration:underline}
     if(booking.biz){rows.push(['Business',booking.biz]);}
     rows.push(['Email',booking.email]);
     if(booking.note){rows.push(['What’s getting in your way',booking.note]);}
-    if(booking.list&&booking.list.length){rows.push(['Your list',booking.list.join('; ')]);}
+    if(booking.list&&booking.list.length){rows.push(['Your cart',booking.list.join('; ')]);}
     $('bk-facts').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('');
     $('bk-copy').textContent='Copy the details';
     $('bk-copy-note').hidden=true;

@@ -168,7 +168,7 @@ def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, h
         f'        <p class="price">{price_html}</p>\n'
         f'        <p class="blurb">{blurb}</p>\n'
         f'        <p class="acts"><button class="pick" type="button" data-pick="{key}" aria-pressed="false">'
-        f"<span>Add to my list</span>{vh}</button>"
+        f"<span>Add to cart</span>{vh}</button>"
         f'<button class="tog" type="button" aria-expanded="false" aria-controls="d-{el_id}">Details{vh}</button></p>\n'
         f'        <div class="det" id="d-{el_id}" hidden>\n'
         f"          <p><b>You bring</b></p>\n"
@@ -254,7 +254,7 @@ def bundle_li(b):
     data = (f' data-parts="{" ".join(parts)}" data-lo="{lo}" data-hi="{hi}" data-slo="{slo}" data-shi="{shi}"'
             + (" data-monthly" if monthly else ""))
     btn = (f'        <p class="acts"><button class="pick" type="button" data-bundle="b{n}" aria-pressed="false">'
-           f'<span>Add all to my list</span><span class="vh">: {esc(short(name))}</span></button></p>\n')
+           f'<span>Add all to cart</span><span class="vh">: {esc(short(name))}</span></button></p>\n')
     return ad(n, name, pitch, parts_html, save_bars(f"b{n}", lo, hi, slo, shi), price,
               saved(lo, hi, slo, shi, monthly), sep, h, data=data, btn=btn)
 
@@ -487,8 +487,9 @@ def verify(page):
     assert not (idset & reserved) and not any(i.startswith("comment-") for i in idset)
     for i in idset:
         assert re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", i), f"id {i!r}"
-    assert page.count("data-view") - page.count("[data-view]") == 8, "eight pages"
-    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "orders", "book"):
+    assert page.count("data-view") - page.count("[data-view]") == 7, "seven pages"
+    assert 'id="orders"' in page and 'id="sign-in"' in page, "orders and sign-in sit on the cart page"
+    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "book"):
         assert re.search(rf'<section class="view[^"]*" id="{view}" data-view>', page), view
     assert len(re.findall(r'<li class="listing"', page)) == len(D.ONE_TIME) + len(D.MONTHLY)
     assert len(re.findall(r'<li class="ad', page)) == len(D.BUNDLES) + 1

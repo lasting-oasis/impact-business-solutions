@@ -167,7 +167,11 @@ button,input,textarea{font:inherit;color:inherit}
 .cart-badge{position:absolute;top:-.15rem;right:-.3rem;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:99rem;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:800;line-height:1.25rem;text-align:center;border:2px solid var(--ink)}
 .cart[data-state="review"] .cart-badge{background:var(--pen);color:var(--sheet);animation:nudge 1.6s infinite}
 .cart[data-state="review"] .ring .on{stroke:#8fa6ff}
-.cart[data-state="done"] .cart-badge{background:var(--sheet)}
+.cart[data-state="done"][data-items="no"] .cart-badge{background:var(--sheet)}
+.orders-part{display:grid;gap:1rem;margin-top:3rem;padding-top:2rem;border-top:3px solid var(--ink)}
+.orders-part>h2{font-size:clamp(2rem,5vw,3rem);line-height:1}
+.cart-orders{display:grid;gap:1rem}
+.signin:focus{outline:3px solid var(--pen);outline-offset:4px}
 @keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(143,166,255,.7)}60%{box-shadow:0 0 0 .5rem rgba(143,166,255,0)}}
 @media(prefers-reduced-motion:reduce){.cart[data-state="review"] .cart-badge{animation:none}}
 .signin{max-width:36rem;display:grid;gap:.8rem}
@@ -685,9 +689,9 @@ a.nm:hover{text-decoration:underline}
       <a href="#bundles" data-nav="bundles">Bundles</a>
       <a href="#plans" data-nav="plans">Monthly plans</a>
       <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-      <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
+      <a href="#sign-in" class="acct" data-acct>Sign in</a>
     </nav>
-    <a class="cart" id="cart" href="#orders" data-nav="orders" data-state="none" aria-label="My orders">
+    <a class="cart" id="cart" href="#my-list" data-nav="my-list" data-state="none" aria-label="Cart">
       <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><g id="cart-ring"></g></svg>
       <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
       <span class="cart-badge" id="cart-badge" hidden></span>
@@ -705,8 +709,8 @@ a.nm:hover{text-decoration:underline}
     <a href="#bundles" data-nav="bundles">Bundles</a>
     <a href="#plans" data-nav="plans">Monthly plans</a>
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-    <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
-    <a href="#orders" data-nav="orders">My orders</a>
+    <a href="#my-list" data-nav="my-list">Cart<span class="n" data-count hidden></span></a>
+    <a href="#sign-in" data-acct>Sign in</a>
     <a href="#book" data-nav="book">Book a call</a>
   </nav>
 </header>
@@ -962,7 +966,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Website development (3 to 5 pages)</h3>
         <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>No website?</b> A live, mobile-ready site with a contact form and basic SEO.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="1" aria-pressed="false"><span>Add to my list</span><span class="vh">: Website development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s1">Details<span class="vh">: Website development</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="1" aria-pressed="false"><span>Add to cart</span><span class="vh">: Website development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s1">Details<span class="vh">: Website development</span></button></p>
         <div class="det" id="d-s1" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your business email address</li><li>Your opening hours</li><li>The towns you serve</li><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li></ul>
@@ -974,7 +978,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Redesign</h3>
         <p class="price">$200–$400<span class="pbar pb-200-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>Outdated website?</b> A refreshed design, updated content and a speed check.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="2" aria-pressed="false"><span>Add to my list</span><span class="vh">: Redesign</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s2">Details<span class="vh">: Redesign</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="2" aria-pressed="false"><span>Add to cart</span><span class="vh">: Redesign</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s2">Details<span class="vh">: Redesign</span></button></p>
         <div class="det" id="d-s2" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your current website</li></ul>
@@ -985,7 +989,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Booking integration</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>No online booking?</b> A booking page with calendar sync and confirmations.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="3" aria-pressed="false"><span>Add to my list</span><span class="vh">: Booking integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s3">Details<span class="vh">: Booking integration</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="3" aria-pressed="false"><span>Add to cart</span><span class="vh">: Booking integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s3">Details<span class="vh">: Booking integration</span></button></p>
         <div class="det" id="d-s3" hidden>
           <p><b>You bring</b></p>
           <ul><li>A form service account in your name</li><li>A booking page link from your own scheduling account</li></ul>
@@ -997,7 +1001,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Speed and fix-up</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Slow or broken site?</b> Faster loading, fixed links and forms, and a speed report.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="4" aria-pressed="false"><span>Add to my list</span><span class="vh">: Speed and fix-up</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s4">Details<span class="vh">: Speed and fix-up</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="4" aria-pressed="false"><span>Add to cart</span><span class="vh">: Speed and fix-up</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s4">Details<span class="vh">: Speed and fix-up</span></button></p>
         <div class="det" id="d-s4" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your current website</li></ul>
@@ -1008,7 +1012,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Domain and email setup</h3>
         <p class="price">$50–$100<span class="pbar pb-50-100" aria-hidden="true"></span></p>
         <p class="blurb"><b>No domain or branded email?</b> Your own domain and branded email, with DNS set.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="5" aria-pressed="false"><span>Add to my list</span><span class="vh">: Domain and email setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s5">Details<span class="vh">: Domain and email setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="5" aria-pressed="false"><span>Add to cart</span><span class="vh">: Domain and email setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s5">Details<span class="vh">: Domain and email setup</span></button></p>
         <div class="det" id="d-s5" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your choice of web address and email provider, registered in your name</li></ul>
@@ -1020,7 +1024,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Mobile optimization</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Site breaks on phones?</b> A mobile-friendly layout, tested on 3 devices.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="6" aria-pressed="false"><span>Add to my list</span><span class="vh">: Mobile optimization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s6">Details<span class="vh">: Mobile optimization</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="6" aria-pressed="false"><span>Add to cart</span><span class="vh">: Mobile optimization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s6">Details<span class="vh">: Mobile optimization</span></button></p>
         <div class="det" id="d-s6" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your current website</li></ul>
@@ -1031,7 +1035,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Simple online store (up to 20 products)</h3>
         <p class="price">$400–$800<span class="pbar pb-400-800" aria-hidden="true"></span></p>
         <p class="blurb"><b>No way to sell online?</b> A store with payments, shipping and tax set up.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="7" aria-pressed="false"><span>Add to my list</span><span class="vh">: Simple online store</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s7">Details<span class="vh">: Simple online store</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="7" aria-pressed="false"><span>Add to cart</span><span class="vh">: Simple online store</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s7">Details<span class="vh">: Simple online store</span></button></p>
         <div class="det" id="d-s7" hidden>
           <p><b>You bring</b></p>
           <ul><li>Which products to sell online (up to 20) and their prices</li><li>Payment links from your own Stripe or Square account</li></ul>
@@ -1042,7 +1046,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Landing page</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>One service or promo needs its own page?</b> One page with a form and tracking.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="8" aria-pressed="false"><span>Add to my list</span><span class="vh">: Landing page</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s8">Details<span class="vh">: Landing page</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="8" aria-pressed="false"><span>Add to cart</span><span class="vh">: Landing page</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s8">Details<span class="vh">: Landing page</span></button></p>
         <div class="det" id="d-s8" hidden>
           <p><b>You bring</b></p>
           <ul><li>The offer and its price, if you want one</li></ul>
@@ -1053,7 +1057,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Analytics setup</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>No idea who visits?</b> Tracking installed and a monthly report template.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="9" aria-pressed="false"><span>Add to my list</span><span class="vh">: Analytics setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s9">Details<span class="vh">: Analytics setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="9" aria-pressed="false"><span>Add to cart</span><span class="vh">: Analytics setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s9">Details<span class="vh">: Analytics setup</span></button></p>
         <div class="det" id="d-s9" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google Analytics property in your name</li><li>Google Search Console access for your site</li></ul>
@@ -1065,7 +1069,7 @@ a.nm:hover{text-decoration:underline}
         <h3>SSL, backups and updates</h3>
         <p class="price">$50–$100<span class="pbar pb-50-100" aria-hidden="true"></span></p>
         <p class="blurb"><b>A “Not secure” warning?</b> HTTPS, automatic backups and updates.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="10" aria-pressed="false"><span>Add to my list</span><span class="vh">: SSL, backups and updates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s10">Details<span class="vh">: SSL, backups and updates</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="10" aria-pressed="false"><span>Add to cart</span><span class="vh">: SSL, backups and updates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s10">Details<span class="vh">: SSL, backups and updates</span></button></p>
         <div class="det" id="d-s10" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your choice of web address and email provider, registered in your name</li></ul>
@@ -1077,7 +1081,7 @@ a.nm:hover{text-decoration:underline}
         <h3>On-page SEO basics</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Not showing up for your own name?</b> Titles, descriptions and headings fixed, and your sitemap submitted.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="11" aria-pressed="false"><span>Add to my list</span><span class="vh">: On-page SEO basics</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s11">Details<span class="vh">: On-page SEO basics</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="11" aria-pressed="false"><span>Add to cart</span><span class="vh">: On-page SEO basics</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s11">Details<span class="vh">: On-page SEO basics</span></button></p>
         <div class="det" id="d-s11" hidden>
           <p><b>You bring</b></p>
           <ul><li>Google Search Console access for your site</li></ul>
@@ -1088,7 +1092,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Accessibility check</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Site hard to use for people with disabilities?</b> Alt text, contrast and keyboard fixes, with a report.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="12" aria-pressed="false"><span>Add to my list</span><span class="vh">: Accessibility check</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s12">Details<span class="vh">: Accessibility check</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="12" aria-pressed="false"><span>Add to cart</span><span class="vh">: Accessibility check</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s12">Details<span class="vh">: Accessibility check</span></button></p>
         <div class="det" id="d-s12" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your current website</li></ul>
@@ -1099,7 +1103,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Copywriting (3 to 5 pages)</h3>
         <p class="price">$150–$400<span class="pbar pb-150-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>Weak website copy?</b> Page copy, headlines and calls to action.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="13" aria-pressed="false"><span>Add to my list</span><span class="vh">: Copywriting</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s13">Details<span class="vh">: Copywriting</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="13" aria-pressed="false"><span>Add to cart</span><span class="vh">: Copywriting</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s13">Details<span class="vh">: Copywriting</span></button></p>
         <div class="det" id="d-s13" hidden>
           <p><b>You bring</b></p>
           <ul><li>A native speaker’s review of any pages in a second language, before launch</li></ul>
@@ -1110,7 +1114,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Custom graphics and icons</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Website images all stock?</b> 10–15 branded graphics.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="14" aria-pressed="false"><span>Add to my list</span><span class="vh">: Custom graphics and icons</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s14">Details<span class="vh">: Custom graphics and icons</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="14" aria-pressed="false"><span>Add to cart</span><span class="vh">: Custom graphics and icons</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s14">Details<span class="vh">: Custom graphics and icons</span></button></p>
         <div class="det" id="d-s14" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your logo files, if you have them</li></ul>
@@ -1121,7 +1125,7 @@ a.nm:hover{text-decoration:underline}
         <h3>FAQ chatbot or AI assistant</h3>
         <p class="price">$150–$350<span class="pbar pb-150-350" aria-hidden="true"></span></p>
         <p class="blurb"><b>Same questions all day?</b> A bot trained on your FAQs, live on your site or Facebook, with a hand-off to a person.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="15" aria-pressed="false"><span>Add to my list</span><span class="vh">: FAQ chatbot or AI assistant</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s15">Details<span class="vh">: FAQ chatbot or AI assistant</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="15" aria-pressed="false"><span>Add to cart</span><span class="vh">: FAQ chatbot or AI assistant</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s15">Details<span class="vh">: FAQ chatbot or AI assistant</span></button></p>
         <div class="det" id="d-s15" hidden>
           <p><b>You bring</b></p>
           <ul><li>A check that the FAQ answers match how you work</li></ul>
@@ -1132,7 +1136,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Feedback survey</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Don’t know why customers leave?</b> A survey, a QR code and a one-page summary.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="16" aria-pressed="false"><span>Add to my list</span><span class="vh">: Feedback survey</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s16">Details<span class="vh">: Feedback survey</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="16" aria-pressed="false"><span>Add to cart</span><span class="vh">: Feedback survey</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s16">Details<span class="vh">: Feedback survey</span></button></p>
         <div class="det" id="d-s16" hidden>
           <p><b>You bring</b></p>
           <ul><li>A form service account in your name</li><li>Your Google review link</li></ul>
@@ -1153,7 +1157,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Logo and brand kit</h3>
         <p class="price">$150–$400<span class="pbar pb-150-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>Weak or no branding?</b> Logo files, colors, fonts and a usage guide.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="17" aria-pressed="false"><span>Add to my list</span><span class="vh">: Logo and brand kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s17">Details<span class="vh">: Logo and brand kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="17" aria-pressed="false"><span>Add to cart</span><span class="vh">: Logo and brand kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s17">Details<span class="vh">: Logo and brand kit</span></button></p>
         <div class="det" id="d-s17" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your logo files, if you have them</li></ul>
@@ -1165,7 +1169,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Print collateral</h3>
         <p class="price">$50–$150 <small>per piece</small><span class="pbar pb-50-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>No print materials?</b> Print-ready cards, flyers, menus and door hangers.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="18" aria-pressed="false"><span>Add to my list</span><span class="vh">: Print collateral</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s18">Details<span class="vh">: Print collateral</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="18" aria-pressed="false"><span>Add to cart</span><span class="vh">: Print collateral</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s18">Details<span class="vh">: Print collateral</span></button></p>
         <div class="det" id="d-s18" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your license number, if your trade requires one</li><li>The name and title for the business card</li></ul>
@@ -1176,7 +1180,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Menu or service sheet design</h3>
         <p class="price">$75–$200<span class="pbar pb-75-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Menu or price list looks dated?</b> New print and web versions.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="19" aria-pressed="false"><span>Add to my list</span><span class="vh">: Menu or service sheet design</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s19">Details<span class="vh">: Menu or service sheet design</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="19" aria-pressed="false"><span>Add to cart</span><span class="vh">: Menu or service sheet design</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s19">Details<span class="vh">: Menu or service sheet design</span></button></p>
         <div class="det" id="d-s19" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your customer prices, or an OK to show none</li></ul>
@@ -1187,7 +1191,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Signage design</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Signage or vehicle graphics outdated?</b> Print-ready files. Printing is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="20" aria-pressed="false"><span>Add to my list</span><span class="vh">: Signage design</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s20">Details<span class="vh">: Signage design</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="20" aria-pressed="false"><span>Add to cart</span><span class="vh">: Signage design</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s20">Details<span class="vh">: Signage design</span></button></p>
         <div class="det" id="d-s20" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>For vehicle graphics, the vehicle’s year, make and model</li></ul>
@@ -1198,7 +1202,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Event kit</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Nothing to hand out at events?</b> A banner, a flyer and a QR sign-up card.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="21" aria-pressed="false"><span>Add to my list</span><span class="vh">: Event kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s21">Details<span class="vh">: Event kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="21" aria-pressed="false"><span>Add to cart</span><span class="vh">: Event kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s21">Details<span class="vh">: Event kit</span></button></p>
         <div class="det" id="d-s21" hidden>
           <p><b>You bring</b></p>
           <ul><li>Which local shows or community events you will attend</li></ul>
@@ -1209,7 +1213,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Phone-based photo and video shoot</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>No photos of your business?</b> 20–30 edited photos and 3–5 short clips.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="22" aria-pressed="false"><span>Add to my list</span><span class="vh">: Phone-based photo and video shoot</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s22">Details<span class="vh">: Phone-based photo and video shoot</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="22" aria-pressed="false"><span>Add to cart</span><span class="vh">: Phone-based photo and video shoot</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s22">Details<span class="vh">: Phone-based photo and video shoot</span></button></p>
         <div class="det" id="d-s22" hidden>
           <p><b>You bring</b></p>
           <ul><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li></ul>
@@ -1231,7 +1235,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Google Business Profile optimization</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Poor Google visibility?</b> A complete profile with services, a photo set and your first 4 posts.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="23" aria-pressed="false"><span>Add to my list</span><span class="vh">: Google Business Profile optimization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s23">Details<span class="vh">: Google Business Profile optimization</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="23" aria-pressed="false"><span>Add to cart</span><span class="vh">: Google Business Profile optimization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s23">Details<span class="vh">: Google Business Profile optimization</span></button></p>
         <div class="det" id="d-s23" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your opening hours</li><li>The towns you serve</li><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1243,7 +1247,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Listing cleanup</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Wrong info across directories?</b> Matching name, address, phone and hours on 10–20 listings.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="24" aria-pressed="false"><span>Add to my list</span><span class="vh">: Listing cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s24">Details<span class="vh">: Listing cleanup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="24" aria-pressed="false"><span>Add to cart</span><span class="vh">: Listing cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s24">Details<span class="vh">: Listing cleanup</span></button></p>
         <div class="det" id="d-s24" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your business email address</li><li>Your opening hours</li><li>Your street or mailing address</li></ul>
@@ -1254,7 +1258,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Review system</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Few or no reviews?</b> A QR card, follow-up scripts and response templates.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="25" aria-pressed="false"><span>Add to my list</span><span class="vh">: Review system</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s25">Details<span class="vh">: Review system</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="25" aria-pressed="false"><span>Add to cart</span><span class="vh">: Review system</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s25">Details<span class="vh">: Review system</span></button></p>
         <div class="det" id="d-s25" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your Google review link</li><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1266,7 +1270,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Local SEO package</h3>
         <p class="price">$200–$500<span class="pbar pb-200-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>Not ranking in the local map results?</b> Citations, two location or service pages and a monthly rank check.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="26" aria-pressed="false"><span>Add to my list</span><span class="vh">: Local SEO package</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s26">Details<span class="vh">: Local SEO package</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="26" aria-pressed="false"><span>Add to cart</span><span class="vh">: Local SEO package</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s26">Details<span class="vh">: Local SEO package</span></button></p>
         <div class="det" id="d-s26" hidden>
           <p><b>You bring</b></p>
           <ul><li>The towns you serve</li><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1277,7 +1281,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Social profile setup (2 to 3 platforms)</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>No social media presence?</b> Profiles, bios, covers and 10 starter posts.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="27" aria-pressed="false"><span>Add to my list</span><span class="vh">: Social profile setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s27">Details<span class="vh">: Social profile setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="27" aria-pressed="false"><span>Add to cart</span><span class="vh">: Social profile setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s27">Details<span class="vh">: Social profile setup</span></button></p>
         <div class="det" id="d-s27" hidden>
           <p><b>You bring</b></p>
           <ul><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li><li>Your logo files, if you have them</li><li>Admin access to your social media pages, or an OK to create them in your name</li></ul>
@@ -1289,7 +1293,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Email marketing setup</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>No email list?</b> A signup form, a welcome email and one branded template.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="28" aria-pressed="false"><span>Add to my list</span><span class="vh">: Email marketing setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s28">Details<span class="vh">: Email marketing setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="28" aria-pressed="false"><span>Add to cart</span><span class="vh">: Email marketing setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s28">Details<span class="vh">: Email marketing setup</span></button></p>
         <div class="det" id="d-s28" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your street or mailing address</li><li>A signup form link from your own email marketing account</li></ul>
@@ -1301,7 +1305,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Google or Meta ads setup</h3>
         <p class="price">$150–$300 <small>setup</small><span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>No ads, or ads wasting money?</b> A campaign built with targeting and tracking. Ad spend is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="29" aria-pressed="false"><span>Add to my list</span><span class="vh">: Google or Meta ads setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s29">Details<span class="vh">: Google or Meta ads setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="29" aria-pressed="false"><span>Add to cart</span><span class="vh">: Google or Meta ads setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s29">Details<span class="vh">: Google or Meta ads setup</span></button></p>
         <div class="det" id="d-s29" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your own ad accounts and a monthly ad budget</li></ul>
@@ -1312,7 +1316,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Local partnership outreach</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>No referral sources?</b> 10–20 complementary businesses contacted with a co-promotion offer.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="30" aria-pressed="false"><span>Add to my list</span><span class="vh">: Local partnership outreach</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s30">Details<span class="vh">: Local partnership outreach</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="30" aria-pressed="false"><span>Add to cart</span><span class="vh">: Local partnership outreach</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s30">Details<span class="vh">: Local partnership outreach</span></button></p>
         <div class="det" id="d-s30" hidden>
           <p><b>You bring</b></p>
           <ul><li>The referral partners you already know</li></ul>
@@ -1323,7 +1327,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Promo kit</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Nobody knows about your event or launch?</b> A flyer, 5 posts, one email and one Google post.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="31" aria-pressed="false"><span>Add to my list</span><span class="vh">: Promo kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s31">Details<span class="vh">: Promo kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="31" aria-pressed="false"><span>Add to cart</span><span class="vh">: Promo kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s31">Details<span class="vh">: Promo kit</span></button></p>
         <div class="det" id="d-s31" hidden>
           <p><b>You bring</b></p>
           <ul><li>The offer and its price, if you want one</li></ul>
@@ -1334,7 +1338,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Testimonial and case study pack</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Testimonials never captured?</b> 3 testimonials and one case study page, from 3 customer interviews.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="32" aria-pressed="false"><span>Add to my list</span><span class="vh">: Testimonial and case study pack</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s32">Details<span class="vh">: Testimonial and case study pack</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="32" aria-pressed="false"><span>Add to cart</span><span class="vh">: Testimonial and case study pack</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s32">Details<span class="vh">: Testimonial and case study pack</span></button></p>
         <div class="det" id="d-s32" hidden>
           <p><b>You bring</b></p>
           <ul><li>Customers who agree to an interview, each with a signed story and photo release</li><li>A review by your own attorney or CPA before use</li></ul>
@@ -1355,7 +1359,7 @@ a.nm:hover{text-decoration:underline}
         <h3>CRM setup</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Leads slip through the cracks?</b> Pipeline stages, your contacts imported and 3 follow-up templates.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="33" aria-pressed="false"><span>Add to my list</span><span class="vh">: CRM setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s33">Details<span class="vh">: CRM setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="33" aria-pressed="false"><span>Add to cart</span><span class="vh">: CRM setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s33">Details<span class="vh">: CRM setup</span></button></p>
         <div class="det" id="d-s33" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google account in your name for the sheets and automations</li><li>Your current customer and lead list, if you have one</li></ul>
@@ -1366,7 +1370,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Customer database</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>No customer list?</b> A clean, tagged contact list.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="34" aria-pressed="false"><span>Add to my list</span><span class="vh">: Customer database</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s34">Details<span class="vh">: Customer database</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="34" aria-pressed="false"><span>Add to cart</span><span class="vh">: Customer database</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s34">Details<span class="vh">: Customer database</span></button></p>
         <div class="det" id="d-s34" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your current customer and lead list, if you have one</li></ul>
@@ -1377,7 +1381,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Auto-reply and chatbot setup</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Slow replies to inquiries?</b> Instant replies on your site, Facebook, Instagram and Google, plus an FAQ bot.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="35" aria-pressed="false"><span>Add to my list</span><span class="vh">: Auto-reply and chatbot setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s35">Details<span class="vh">: Auto-reply and chatbot setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="35" aria-pressed="false"><span>Add to cart</span><span class="vh">: Auto-reply and chatbot setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s35">Details<span class="vh">: Auto-reply and chatbot setup</span></button></p>
         <div class="det" id="d-s35" hidden>
           <p><b>You bring</b></p>
           <ul><li>A check that the FAQ answers match how you work</li></ul>
@@ -1388,7 +1392,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Missed-call text-back</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Missed calls go nowhere?</b> An automatic text to missed callers with your booking link.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="36" aria-pressed="false"><span>Add to my list</span><span class="vh">: Missed-call text-back</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s36">Details<span class="vh">: Missed-call text-back</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="36" aria-pressed="false"><span>Add to cart</span><span class="vh">: Missed-call text-back</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s36">Details<span class="vh">: Missed-call text-back</span></button></p>
         <div class="det" id="d-s36" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>A business texting provider in your name</li></ul>
@@ -1400,7 +1404,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Quote and estimate templates</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Quotes take days?</b> A branded quote, a price sheet and e-signature.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="37" aria-pressed="false"><span>Add to my list</span><span class="vh">: Quote and estimate templates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s37">Details<span class="vh">: Quote and estimate templates</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="37" aria-pressed="false"><span>Add to cart</span><span class="vh">: Quote and estimate templates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s37">Details<span class="vh">: Quote and estimate templates</span></button></p>
         <div class="det" id="d-s37" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your license number, if your trade requires one</li><li>Your customer prices, or an OK to show none</li><li>A review by your own attorney or CPA before use</li></ul>
@@ -1411,7 +1415,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Service menu and pricing page</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Services and prices unclear?</b> A clear menu with prices and a call to action.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="38" aria-pressed="false"><span>Add to my list</span><span class="vh">: Service menu and pricing page</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s38">Details<span class="vh">: Service menu and pricing page</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="38" aria-pressed="false"><span>Add to cart</span><span class="vh">: Service menu and pricing page</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s38">Details<span class="vh">: Service menu and pricing page</span></button></p>
         <div class="det" id="d-s38" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your customer prices, or an OK to show none</li></ul>
@@ -1422,7 +1426,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Follow-up sequence</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Follow-up never happens?</b> A 3–5 message sequence for open quotes and past customers.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="39" aria-pressed="false"><span>Add to my list</span><span class="vh">: Follow-up sequence</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s39">Details<span class="vh">: Follow-up sequence</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="39" aria-pressed="false"><span>Add to cart</span><span class="vh">: Follow-up sequence</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s39">Details<span class="vh">: Follow-up sequence</span></button></p>
         <div class="det" id="d-s39" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your street or mailing address</li></ul>
@@ -1433,7 +1437,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Loyalty or referral program</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>Customers don’t come back?</b> Program rules, cards or codes, and a launch post.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="40" aria-pressed="false"><span>Add to my list</span><span class="vh">: Loyalty or referral program</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s40">Details<span class="vh">: Loyalty or referral program</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="40" aria-pressed="false"><span>Add to cart</span><span class="vh">: Loyalty or referral program</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s40">Details<span class="vh">: Loyalty or referral program</span></button></p>
         <div class="det" id="d-s40" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your service plan terms, if you offer one: visits, price, renewal and cancellation</li><li>The thank-you you give for a referral, if any</li></ul>
@@ -1444,7 +1448,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Payment setup</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>No way to pay online?</b> Payment links, invoicing and a paired card reader.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="41" aria-pressed="false"><span>Add to my list</span><span class="vh">: Payment setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s41">Details<span class="vh">: Payment setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="41" aria-pressed="false"><span>Add to cart</span><span class="vh">: Payment setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s41">Details<span class="vh">: Payment setup</span></button></p>
         <div class="det" id="d-s41" hidden>
           <p><b>You bring</b></p>
           <ul><li>Payment links from your own Stripe or Square account</li></ul>
@@ -1465,7 +1469,7 @@ a.nm:hover{text-decoration:underline}
         <h3>SOP documentation (3 to 5 processes)</h3>
         <p class="price">$150–$400<span class="pbar pb-150-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>No written processes?</b> Step-by-step procedures with screenshots.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="42" aria-pressed="false"><span>Add to my list</span><span class="vh">: SOP documentation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s42">Details<span class="vh">: SOP documentation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="42" aria-pressed="false"><span>Add to cart</span><span class="vh">: SOP documentation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s42">Details<span class="vh">: SOP documentation</span></button></p>
         <div class="det" id="d-s42" hidden>
           <p><b>You bring</b></p>
           <ul><li>An interview on how you run jobs, routine visits and complaints today</li></ul>
@@ -1476,7 +1480,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Employee handbook and onboarding kit</h3>
         <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>New hires take weeks to train?</b> A handbook, an onboarding checklist and a training outline. Attorney review recommended.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="43" aria-pressed="false"><span>Add to my list</span><span class="vh">: Employee handbook and onboarding kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s43">Details<span class="vh">: Employee handbook and onboarding kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="43" aria-pressed="false"><span>Add to cart</span><span class="vh">: Employee handbook and onboarding kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s43">Details<span class="vh">: Employee handbook and onboarding kit</span></button></p>
         <div class="det" id="d-s43" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Your policy decisions for the handbook, such as pay periods and time off</li></ul>
@@ -1487,7 +1491,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Staff scheduling setup</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Scheduling chaos?</b> A schedule template, shift swaps and a time clock.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="44" aria-pressed="false"><span>Add to my list</span><span class="vh">: Staff scheduling setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s44">Details<span class="vh">: Staff scheduling setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="44" aria-pressed="false"><span>Add to cart</span><span class="vh">: Staff scheduling setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s44">Details<span class="vh">: Staff scheduling setup</span></button></p>
         <div class="det" id="d-s44" hidden>
           <p><b>You bring</b></p>
           <ul><li>Each team member’s working days and hours</li></ul>
@@ -1498,7 +1502,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Contract and intake templates</h3>
         <p class="price">$100–$250<span class="pbar pb-100-250" aria-hidden="true"></span></p>
         <p class="blurb"><b>No contracts?</b> A service agreement, an intake form and a cancellation policy. Attorney review recommended.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="45" aria-pressed="false"><span>Add to my list</span><span class="vh">: Contract and intake templates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s45">Details<span class="vh">: Contract and intake templates</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="45" aria-pressed="false"><span>Add to cart</span><span class="vh">: Contract and intake templates</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s45">Details<span class="vh">: Contract and intake templates</span></button></p>
         <div class="det" id="d-s45" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Your service plan terms, if you offer one: visits, price, renewal and cancellation</li></ul>
@@ -1509,7 +1513,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Invoice and estimate system</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Messy invoicing?</b> Branded templates, automatic reminders and payment links.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="46" aria-pressed="false"><span>Add to my list</span><span class="vh">: Invoice and estimate system</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s46">Details<span class="vh">: Invoice and estimate system</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="46" aria-pressed="false"><span>Add to cart</span><span class="vh">: Invoice and estimate system</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s46">Details<span class="vh">: Invoice and estimate system</span></button></p>
         <div class="det" id="d-s46" hidden>
           <p><b>You bring</b></p>
           <ul><li>Payment links from your own Stripe or Square account</li><li>Your customer prices, or an OK to show none</li><li>Sales tax registration and rates confirmed with your CPA</li></ul>
@@ -1521,7 +1525,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Cloud file organization</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Files everywhere?</b> A folder structure, naming rules and permissions.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="47" aria-pressed="false"><span>Add to my list</span><span class="vh">: Cloud file organization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s47">Details<span class="vh">: Cloud file organization</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="47" aria-pressed="false"><span>Add to cart</span><span class="vh">: Cloud file organization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s47">Details<span class="vh">: Cloud file organization</span></button></p>
         <div class="det" id="d-s47" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google account in your name for the sheets and automations</li></ul>
@@ -1533,7 +1537,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Inbox and team communication setup</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Email overload?</b> Filters, labels, canned replies and team channels.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="48" aria-pressed="false"><span>Add to my list</span><span class="vh">: Inbox and team communication setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s48">Details<span class="vh">: Inbox and team communication setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="48" aria-pressed="false"><span>Add to cart</span><span class="vh">: Inbox and team communication setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s48">Details<span class="vh">: Inbox and team communication setup</span></button></p>
         <div class="det" id="d-s48" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business email address</li></ul>
@@ -1544,7 +1548,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Task and project board</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Owner does everything?</b> A board with recurring tasks and an owner for each.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="49" aria-pressed="false"><span>Add to my list</span><span class="vh">: Task and project board</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s49">Details<span class="vh">: Task and project board</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="49" aria-pressed="false"><span>Add to cart</span><span class="vh">: Task and project board</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s49">Details<span class="vh">: Task and project board</span></button></p>
         <div class="det" id="d-s49" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your office’s recurring tasks and who does each one</li></ul>
@@ -1555,7 +1559,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Inventory tracker</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Inventory tracked by memory?</b> A tracker with reorder alerts.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="50" aria-pressed="false"><span>Add to my list</span><span class="vh">: Inventory tracker</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s50">Details<span class="vh">: Inventory tracker</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="50" aria-pressed="false"><span>Add to cart</span><span class="vh">: Inventory tracker</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s50">Details<span class="vh">: Inventory tracker</span></button></p>
         <div class="det" id="d-s50" hidden>
           <p><b>You bring</b></p>
           <ul><li>The parts and supplies you stock, with current counts</li></ul>
@@ -1566,7 +1570,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Vendor and pricing list</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>No vendor records?</b> Vendor contacts, terms and a price comparison.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="51" aria-pressed="false"><span>Add to my list</span><span class="vh">: Vendor and pricing list</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s51">Details<span class="vh">: Vendor and pricing list</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="51" aria-pressed="false"><span>Add to cart</span><span class="vh">: Vendor and pricing list</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s51">Details<span class="vh">: Vendor and pricing list</span></button></p>
         <div class="det" id="d-s51" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Your suppliers, account terms and price lists</li></ul>
@@ -1577,7 +1581,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Compliance calendar</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Deadlines and renewals missed?</b> A calendar of renewals and filings, with reminders.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="52" aria-pressed="false"><span>Add to my list</span><span class="vh">: Compliance calendar</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s52">Details<span class="vh">: Compliance calendar</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="52" aria-pressed="false"><span>Add to cart</span><span class="vh">: Compliance calendar</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s52">Details<span class="vh">: Compliance calendar</span></button></p>
         <div class="det" id="d-s52" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Your license, vehicle, filing and insurance renewal dates</li></ul>
@@ -1598,7 +1602,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Bookkeeping cleanup (1 to 3 months)</h3>
         <p class="price">$150–$400<span class="pbar pb-150-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>Disorganized records?</b> Categorized transactions, reconciled accounts and a clean file. Each month of backlog past 3 adds $100–$150.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="53" aria-pressed="false"><span>Add to my list</span><span class="vh">: Bookkeeping cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s53">Details<span class="vh">: Bookkeeping cleanup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="53" aria-pressed="false"><span>Add to cart</span><span class="vh">: Bookkeeping cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s53">Details<span class="vh">: Bookkeeping cleanup</span></button></p>
         <div class="det" id="d-s53" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1610,7 +1614,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Account separation</h3>
         <p class="price">$75–$150<span class="pbar pb-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Personal and business spending mixed?</b> A separation plan, a chart of accounts and spending rules.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="54" aria-pressed="false"><span>Add to my list</span><span class="vh">: Account separation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s54">Details<span class="vh">: Account separation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="54" aria-pressed="false"><span>Add to cart</span><span class="vh">: Account separation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s54">Details<span class="vh">: Account separation</span></button></p>
         <div class="det" id="d-s54" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1621,7 +1625,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Budget and cash-flow sheet</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>No budget or forecast?</b> A 12-month budget, a cash-flow forecast and a scenario tab.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="55" aria-pressed="false"><span>Add to my list</span><span class="vh">: Budget and cash-flow sheet</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s55">Details<span class="vh">: Budget and cash-flow sheet</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="55" aria-pressed="false"><span>Add to cart</span><span class="vh">: Budget and cash-flow sheet</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s55">Details<span class="vh">: Budget and cash-flow sheet</span></button></p>
         <div class="det" id="d-s55" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1632,7 +1636,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Pricing and margin analysis</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Prices may not be profitable?</b> Cost per job, a margin table and a new price list.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="56" aria-pressed="false"><span>Add to my list</span><span class="vh">: Pricing and margin analysis</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s56">Details<span class="vh">: Pricing and margin analysis</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="56" aria-pressed="false"><span>Add to cart</span><span class="vh">: Pricing and margin analysis</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s56">Details<span class="vh">: Pricing and margin analysis</span></button></p>
         <div class="det" id="d-s56" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your customer prices, or an OK to show none</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1643,7 +1647,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Receivables cleanup</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Unpaid invoices piling up?</b> An aging report, a reminder sequence and collection scripts.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="57" aria-pressed="false"><span>Add to my list</span><span class="vh">: Receivables cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s57">Details<span class="vh">: Receivables cleanup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="57" aria-pressed="false"><span>Add to cart</span><span class="vh">: Receivables cleanup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s57">Details<span class="vh">: Receivables cleanup</span></button></p>
         <div class="det" id="d-s57" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1654,7 +1658,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Receipt digitization</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Receipts in a shoebox?</b> Receipts scanned, matched and stored.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="58" aria-pressed="false"><span>Add to my list</span><span class="vh">: Receipt digitization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s58">Details<span class="vh">: Receipt digitization</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="58" aria-pressed="false"><span>Add to cart</span><span class="vh">: Receipt digitization</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s58">Details<span class="vh">: Receipt digitization</span></button></p>
         <div class="det" id="d-s58" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1665,7 +1669,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Payroll setup</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Paying staff by hand?</b> A payroll provider configured, employees onboarded and the first run supervised.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="59" aria-pressed="false"><span>Add to my list</span><span class="vh">: Payroll setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s59">Details<span class="vh">: Payroll setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="59" aria-pressed="false"><span>Add to cart</span><span class="vh">: Payroll setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s59">Details<span class="vh">: Payroll setup</span></button></p>
         <div class="det" id="d-s59" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Your choice of payroll provider and each employee’s details</li></ul>
@@ -1676,7 +1680,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Sales tax setup</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Sales tax confusion?</b> Tax rates configured and a filing calendar.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="60" aria-pressed="false"><span>Add to my list</span><span class="vh">: Sales tax setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s60">Details<span class="vh">: Sales tax setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="60" aria-pressed="false"><span>Add to cart</span><span class="vh">: Sales tax setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s60">Details<span class="vh">: Sales tax setup</span></button></p>
         <div class="det" id="d-s60" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Sales tax registration and rates confirmed with your CPA</li></ul>
@@ -1687,7 +1691,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Year-end records package</h3>
         <p class="price">$200–$500<span class="pbar pb-200-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>Tax-time panic?</b> The year categorized, a 1099 vendor list and a package ready for your CPA.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="61" aria-pressed="false"><span>Add to my list</span><span class="vh">: Year-end records package</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s61">Details<span class="vh">: Year-end records package</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="61" aria-pressed="false"><span>Add to cart</span><span class="vh">: Year-end records package</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s61">Details<span class="vh">: Year-end records package</span></button></p>
         <div class="det" id="d-s61" hidden>
           <p><b>You bring</b></p>
           <ul><li>A review by your own attorney or CPA before use</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1708,7 +1712,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Automation audit</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Don’t know what to automate?</b> Your top 10 tasks, with hours saved, cost and priority for each.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="62" aria-pressed="false"><span>Add to my list</span><span class="vh">: Automation audit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s62">Details<span class="vh">: Automation audit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="62" aria-pressed="false"><span>Add to cart</span><span class="vh">: Automation audit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s62">Details<span class="vh">: Automation audit</span></button></p>
         <div class="det" id="d-s62" hidden>
           <p><b>You bring</b></p>
           <ul><li>A 45-minute interview about your office’s repeat tasks</li></ul>
@@ -1719,7 +1723,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Workflow automation (2 to 3 automations)</h3>
         <p class="price">$150–$500<span class="pbar pb-150-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>Too much manual admin work?</b> Live automations, such as form to CRM to email, with documentation.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="63" aria-pressed="false"><span>Add to my list</span><span class="vh">: Workflow automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s63">Details<span class="vh">: Workflow automation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="63" aria-pressed="false"><span>Add to cart</span><span class="vh">: Workflow automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s63">Details<span class="vh">: Workflow automation</span></button></p>
         <div class="det" id="d-s63" hidden>
           <p><b>You bring</b></p>
           <ul><li>A form service account in your name</li><li>A Google account in your name for the sheets and automations</li></ul>
@@ -1731,7 +1735,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Reminder automation</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Appointment reminders sent by hand?</b> Reminders 24 hours and 2 hours before, plus a no-show follow-up.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="64" aria-pressed="false"><span>Add to my list</span><span class="vh">: Reminder automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s64">Details<span class="vh">: Reminder automation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="64" aria-pressed="false"><span>Add to cart</span><span class="vh">: Reminder automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s64">Details<span class="vh">: Reminder automation</span></button></p>
         <div class="det" id="d-s64" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>A review by your own attorney or CPA before use</li><li>A business texting provider in your name</li></ul>
@@ -1743,7 +1747,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Email templates and AI drafting kit</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Repetitive emails?</b> 10–15 templates, prompts and a 30-minute training.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="65" aria-pressed="false"><span>Add to my list</span><span class="vh">: Email templates and AI drafting kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s65">Details<span class="vh">: Email templates and AI drafting kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="65" aria-pressed="false"><span>Add to cart</span><span class="vh">: Email templates and AI drafting kit</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s65">Details<span class="vh">: Email templates and AI drafting kit</span></button></p>
         <div class="det" id="d-s65" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business email address</li></ul>
@@ -1754,7 +1758,7 @@ a.nm:hover{text-decoration:underline}
         <h3>App integration</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Data retyped between apps?</b> Two systems synced and tested, such as Square to QuickBooks.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="66" aria-pressed="false"><span>Add to my list</span><span class="vh">: App integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s66">Details<span class="vh">: App integration</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="66" aria-pressed="false"><span>Add to cart</span><span class="vh">: App integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s66">Details<span class="vh">: App integration</span></button></p>
         <div class="det" id="d-s66" hidden>
           <p><b>You bring</b></p>
           <ul><li>Payment links from your own Stripe or Square account</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1765,7 +1769,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Automated dashboard</h3>
         <p class="price">$200–$400<span class="pbar pb-200-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>Reports built by hand?</b> A live dashboard of sales, leads and reviews.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="67" aria-pressed="false"><span>Add to my list</span><span class="vh">: Automated dashboard</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s67">Details<span class="vh">: Automated dashboard</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="67" aria-pressed="false"><span>Add to cart</span><span class="vh">: Automated dashboard</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s67">Details<span class="vh">: Automated dashboard</span></button></p>
         <div class="det" id="d-s67" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google account in your name for the sheets and automations</li><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1776,7 +1780,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Review-response automation</h3>
         <p class="price">$100–$200<span class="pbar pb-100-200" aria-hidden="true"></span></p>
         <p class="blurb"><b>Reviews never answered?</b> Alerts plus drafted replies that you approve before they post.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="68" aria-pressed="false"><span>Add to my list</span><span class="vh">: Review-response automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s68">Details<span class="vh">: Review-response automation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="68" aria-pressed="false"><span>Add to cart</span><span class="vh">: Review-response automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s68">Details<span class="vh">: Review-response automation</span></button></p>
         <div class="det" id="d-s68" hidden>
           <p><b>You bring</b></p>
           <ul><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1787,7 +1791,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI content pipeline</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Social posts take hours?</b> A prompt pack, templates and a one-month queue.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="69" aria-pressed="false"><span>Add to my list</span><span class="vh">: AI content pipeline</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s69">Details<span class="vh">: AI content pipeline</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="69" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI content pipeline</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s69">Details<span class="vh">: AI content pipeline</span></button></p>
         <div class="det" id="d-s69" hidden>
           <p><b>You bring</b></p>
           <ul><li>Admin access to your social media pages, or an OK to create them in your name</li><li>The questions your customers ask most often</li></ul>
@@ -1798,7 +1802,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI phone answering setup</h3>
         <p class="price">$150–$300 <small>setup</small><span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Phone rings constantly?</b> Call answering with FAQs and a booking hand-off. The tool’s subscription is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="70" aria-pressed="false"><span>Add to my list</span><span class="vh">: AI phone answering setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s70">Details<span class="vh">: AI phone answering setup</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="70" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI phone answering setup</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s70">Details<span class="vh">: AI phone answering setup</span></button></p>
         <div class="det" id="d-s70" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>A review by your own attorney or CPA before use</li><li>Your choice of phone answering service, if any</li></ul>
@@ -1809,7 +1813,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Document automation</h3>
         <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Documents filled in by hand?</b> Quotes, contracts and intake documents generated from a form.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="71" aria-pressed="false"><span>Add to my list</span><span class="vh">: Document automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s71">Details<span class="vh">: Document automation</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="71" aria-pressed="false"><span>Add to cart</span><span class="vh">: Document automation</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s71">Details<span class="vh">: Document automation</span></button></p>
         <div class="det" id="d-s71" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your customer prices, or an OK to show none</li><li>A Google account in your name for the sheets and automations</li></ul>
@@ -1831,7 +1835,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Website care</h3>
         <p class="price">$50–$150 <small>a month</small><span class="pbar pm-50-150" aria-hidden="true"></span></p>
         <p class="blurb">Updates, backups, security, an uptime check and 1 hour of edits.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M1" aria-pressed="false"><span>Add to my list</span><span class="vh">: Website care</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m1">Details<span class="vh">: Website care</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M1" aria-pressed="false"><span>Add to cart</span><span class="vh">: Website care</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m1">Details<span class="vh">: Website care</span></button></p>
         <div class="det" id="d-m1" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your current website</li></ul>
@@ -1843,7 +1847,7 @@ a.nm:hover{text-decoration:underline}
         <h3>SEO blog posts</h3>
         <p class="price">$200–$400 <small>a month</small><span class="pbar pm-200-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>No articles or blog?</b> 4 posts a month of 600–1,000 words, with images.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M2" aria-pressed="false"><span>Add to my list</span><span class="vh">: SEO blog posts</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m2">Details<span class="vh">: SEO blog posts</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M2" aria-pressed="false"><span>Add to cart</span><span class="vh">: SEO blog posts</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m2">Details<span class="vh">: SEO blog posts</span></button></p>
         <div class="det" id="d-m2" hidden>
           <p><b>You bring</b></p>
           <ul><li>The questions your customers ask most often</li></ul>
@@ -1855,7 +1859,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Google visibility</h3>
         <p class="price">$100–$200 <small>a month</small><span class="pbar pm-100-200" aria-hidden="true"></span></p>
         <p class="blurb">4 profile posts, review responses, a photo refresh and a ranking check.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M3" aria-pressed="false"><span>Add to my list</span><span class="vh">: Google visibility</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m3">Details<span class="vh">: Google visibility</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M3" aria-pressed="false"><span>Add to cart</span><span class="vh">: Google visibility</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m3">Details<span class="vh">: Google visibility</span></button></p>
         <div class="det" id="d-m3" hidden>
           <p><b>You bring</b></p>
           <ul><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1867,7 +1871,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Social media lite</h3>
         <p class="price">$150–$300 <small>a month</small><span class="pbar pm-150-300" aria-hidden="true"></span></p>
         <p class="blurb"><b>Inconsistent posting?</b> 12 posts, scheduling and basic engagement.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M4" aria-pressed="false"><span>Add to my list</span><span class="vh">: Social media lite</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m4">Details<span class="vh">: Social media lite</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M4" aria-pressed="false"><span>Add to cart</span><span class="vh">: Social media lite</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m4">Details<span class="vh">: Social media lite</span></button></p>
         <div class="det" id="d-m4" hidden>
           <p><b>You bring</b></p>
           <ul><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li><li>Admin access to your social media pages, or an OK to create them in your name</li></ul>
@@ -1879,7 +1883,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Social media standard</h3>
         <p class="price">$300–$600 <small>a month</small><span class="pbar pm-300-600" aria-hidden="true"></span></p>
         <p class="blurb">20 posts, 2 short videos, engagement and a monthly report.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M5" aria-pressed="false"><span>Add to my list</span><span class="vh">: Social media standard</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m5">Details<span class="vh">: Social media standard</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M5" aria-pressed="false"><span>Add to cart</span><span class="vh">: Social media standard</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m5">Details<span class="vh">: Social media standard</span></button></p>
         <div class="det" id="d-m5" hidden>
           <p><b>You bring</b></p>
           <ul><li>Real photos of your team, workplace and finished jobs, with everyone’s permission</li><li>Admin access to your social media pages, or an OK to create them in your name</li><li>Raw phone footage from jobs, with the customer’s permission</li></ul>
@@ -1891,7 +1895,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Short-form video editing</h3>
         <p class="price">$200–$500 <small>a month</small><span class="pbar pm-200-500" aria-hidden="true"></span></p>
         <p class="blurb"><b>No video content?</b> 8–12 edited clips a month from your raw footage.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M6" aria-pressed="false"><span>Add to my list</span><span class="vh">: Short-form video editing</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m6">Details<span class="vh">: Short-form video editing</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M6" aria-pressed="false"><span>Add to cart</span><span class="vh">: Short-form video editing</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m6">Details<span class="vh">: Short-form video editing</span></button></p>
         <div class="det" id="d-m6" hidden>
           <p><b>You bring</b></p>
           <ul><li>Raw phone footage from jobs, with the customer’s permission</li></ul>
@@ -1903,7 +1907,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Email marketing</h3>
         <p class="price">$100–$250 <small>a month</small><span class="pbar pm-100-250" aria-hidden="true"></span></p>
         <p class="blurb">2 campaigns, list cleanup and a report.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M7" aria-pressed="false"><span>Add to my list</span><span class="vh">: Email marketing</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m7">Details<span class="vh">: Email marketing</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M7" aria-pressed="false"><span>Add to cart</span><span class="vh">: Email marketing</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m7">Details<span class="vh">: Email marketing</span></button></p>
         <div class="det" id="d-m7" hidden>
           <p><b>You bring</b></p>
           <ul><li>A signup form link from your own email marketing account</li></ul>
@@ -1915,7 +1919,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Performance report</h3>
         <p class="price">$75–$150 <small>a month</small><span class="pbar pm-75-150" aria-hidden="true"></span></p>
         <p class="blurb">One page covering your site, Google, social and leads, plus a 15-minute call.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M8" aria-pressed="false"><span>Add to my list</span><span class="vh">: Performance report</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m8">Details<span class="vh">: Performance report</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M8" aria-pressed="false"><span>Add to cart</span><span class="vh">: Performance report</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m8">Details<span class="vh">: Performance report</span></button></p>
         <div class="det" id="d-m8" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google Analytics property in your name</li><li>Manager access to your Google Business Profile, or a new profile created in your name</li></ul>
@@ -1927,7 +1931,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Admin block</h3>
         <p class="price">$250–$400 <small>a month</small><span class="pbar pm-250-400" aria-hidden="true"></span></p>
         <p class="blurb">10 hours of admin tasks.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M9" aria-pressed="false"><span>Add to my list</span><span class="vh">: Admin block</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m9">Details<span class="vh">: Admin block</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M9" aria-pressed="false"><span>Add to cart</span><span class="vh">: Admin block</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m9">Details<span class="vh">: Admin block</span></button></p>
         <div class="det" id="d-m9" hidden>
           <p><b>You bring</b></p>
           <ul><li>Your office’s recurring tasks and who does each one</li></ul>
@@ -1938,7 +1942,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Bookkeeping</h3>
         <p class="price">$150–$400 <small>a month</small><span class="pbar pm-150-400" aria-hidden="true"></span></p>
         <p class="blurb"><b>No idea where the money goes?</b> Books categorized and reconciled, with a P&amp;L and balance sheet.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M10" aria-pressed="false"><span>Add to my list</span><span class="vh">: Bookkeeping</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m10">Details<span class="vh">: Bookkeeping</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M10" aria-pressed="false"><span>Add to cart</span><span class="vh">: Bookkeeping</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m10">Details<span class="vh">: Bookkeeping</span></button></p>
         <div class="det" id="d-m10" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1950,7 +1954,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Financial review call</h3>
         <p class="price">$75–$150 <small>a month</small><span class="pbar pm-75-150" aria-hidden="true"></span></p>
         <p class="blurb"><b>Reports never read?</b> A 30-minute call and a one-page summary with 3 actions.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M11" aria-pressed="false"><span>Add to my list</span><span class="vh">: Financial review call</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m11">Details<span class="vh">: Financial review call</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M11" aria-pressed="false"><span>Add to cart</span><span class="vh">: Financial review call</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m11">Details<span class="vh">: Financial review call</span></button></p>
         <div class="det" id="d-m11" hidden>
           <p><b>You bring</b></p>
           <ul><li>Access to your own bookkeeping file and statements</li></ul>
@@ -1962,7 +1966,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Automation care</h3>
         <p class="price">$100–$200 <small>a month</small><span class="pbar pm-100-200" aria-hidden="true"></span></p>
         <p class="blurb">Your automations monitored and fixed, plus 1 new automation.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="M12" aria-pressed="false"><span>Add to my list</span><span class="vh">: Automation care</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m12">Details<span class="vh">: Automation care</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="M12" aria-pressed="false"><span>Add to cart</span><span class="vh">: Automation care</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-m12">Details<span class="vh">: Automation care</span></button></p>
         <div class="det" id="d-m12" hidden>
           <p><b>You bring</b></p>
           <ul><li>A Google account in your name for the sheets and automations</li></ul>
@@ -1996,7 +2000,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b2s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b2b"></i></span></span>
         <p class="cost"><strong>$400–$750</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $450–$900</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b2" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Get Found</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b2" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Found</span></button></p>
       </li>
       <li class="ad" id="b3" data-hay="b3 get booked online booking, missed-call text-back and reminders together, so fewer requests get lost between first contact and the appointment. booking integration missed-call text-back reminder automation bundle one-time" data-label="B3 Get Booked" data-parts="3 36 64" data-lo="250" data-hi="500" data-slo="300" data-shi="600">
         <span class="id b"><span class="vh">Bundle </span>B3</span>
@@ -2009,7 +2013,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b3s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b3b"></i></span></span>
         <p class="cost"><strong>$250–$500</strong><span class="saved">Save $50–$100</span><span class="sep">Bought separately: $300–$600</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b3" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Get Booked</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b3" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Booked</span></button></p>
       </li>
       <li class="ad" id="b4" data-hay="b4 get organized clean books, a proper invoice system and organized files: the back-office base everything else builds on. bookkeeping cleanup (1 to 3 months) invoice and estimate system cloud file organization bundle one-time" data-label="B4 Get Organized" data-parts="53 46 47" data-lo="275" data-hi="600" data-slo="325" data-shi="750">
         <span class="id b"><span class="vh">Bundle </span>B4</span>
@@ -2022,7 +2026,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b4s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b4b"></i></span></span>
         <p class="cost"><strong>$275–$600</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $325–$750</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b4" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Get Organized</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b4" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Organized</span></button></p>
       </li>
       <li class="ad" id="b5" data-hay="b5 launch kit (new business) for a new business: your domain and email, website, logo and brand kit, google profile and social profiles in one package. domain and email setup website development (3 to 5 pages) logo and brand kit google business profile optimization social profile setup (2 to 3 platforms) bundle one-time" data-label="B5 Launch Kit" data-parts="5 1 17 23 27" data-lo="550" data-hi="1200" data-slo="650" data-shi="1450">
         <span class="id b"><span class="vh">Bundle </span>B5</span>
@@ -2037,7 +2041,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b5s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b5b"></i></span></span>
         <p class="cost"><strong>$550–$1,200</strong><span class="saved">Save $100–$250</span><span class="sep">Bought separately: $650–$1,450</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b5" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Launch Kit</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b5" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Launch Kit</span></button></p>
       </li>
       <li class="ad" id="b6" data-hay="b6 monthly growth website care, google visibility and social media lite for one monthly price, to keep you visible all year. website care google visibility social media lite bundle monthly" data-label="B6 Monthly Growth" data-parts="M1 M3 M4" data-lo="250" data-hi="550" data-slo="300" data-shi="650" data-monthly>
         <span class="id b"><span class="vh">Bundle </span>B6</span>
@@ -2050,7 +2054,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b6s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b6b"></i></span></span>
         <p class="cost"><strong>$250–$550 <small>a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Bought separately: $300–$650 a month</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b6" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Monthly Growth</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b6" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Monthly Growth</span></button></p>
       </li>
       <li class="ad" id="b7" data-hay="b7 back office bookkeeping plus the financial review call, so each month the numbers are done and someone explains what to do with them. bookkeeping financial review call bundle monthly" data-label="B7 Back Office" data-parts="M10 M11" data-lo="200" data-hi="450" data-slo="225" data-shi="550" data-monthly>
         <span class="id b"><span class="vh">Bundle </span>B7</span>
@@ -2062,7 +2066,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b7s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b7b"></i></span></span>
         <p class="cost"><strong>$200–$450 <small>a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Bought separately: $225–$550 a month</span></p>
-        <p class="acts"><button class="pick" type="button" data-bundle="b7" aria-pressed="false"><span>Add all to my list</span><span class="vh">: Back Office</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-bundle="b7" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Back Office</span></button></p>
       </li>
       <li class="ad wide" id="b1" data-hay="b1 turnkey everything at once: every one-time service that fits your business, as one package priced 10–20% below the parts. services that don&#x27;t fit are left out and taken off the price. bundle one-time everything" data-label="B1 Turnkey">
         <span class="id b"><span class="vh">Bundle </span>B1</span>
@@ -2231,7 +2235,7 @@ a.nm:hover{text-decoration:underline}
         <p class="small" id="slip-one" hidden></p>
         <div class="slip-acts" id="slip-acts" hidden>
           <a class="btn" href="#book">Book a call about my month</a>
-          <a class="btn alt" href="#my-list">See my whole list</a>
+          <a class="btn alt" href="#my-list">See my cart</a>
         </div>
         <p class="small slip-fine">Starter ranges in US dollars, billed on the 1st.</p>
         <p class="vh" id="slip-say" role="status"></p>
@@ -2312,17 +2316,17 @@ a.nm:hover{text-decoration:underline}
   </div>
 </section>
 
-<!-- My list -->
+<!-- Cart: what you are about to order, then the orders you have placed -->
 <section class="view" id="my-list" data-view>
   <div class="page-head">
     <div class="wrap">
-      <h1 class="d" tabindex="-1">My list</h1>
-      <p>Pick services and see a starter price for the lot. Bundles are applied for you. Bring the list to your call.</p>
+      <h1 class="d" tabindex="-1">Your cart</h1>
+      <p>What you’re about to order, with a starter price for the lot and bundles applied for you. Your placed orders are further down.</p>
     </div>
   </div>
   <div class="wrap pad">
     <div class="panel" id="ml-empty">
-      <p><b>Your list is empty.</b> Add services from the Services page, or start from a bundle.</p>
+      <p><b>Your cart is empty.</b> Add services from the Services page, or start from a bundle.</p>
       <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#bundles">See bundles</a></p>
     </div>
     <div class="ml" id="ml" hidden>
@@ -2337,12 +2341,12 @@ a.nm:hover{text-decoration:underline}
         <p class="small">Starter ranges in US dollars. Your written quote gives the exact price.</p>
         <ul class="tips" id="ml-tips"></ul>
         <div class="done-actions">
-          <a class="btn" href="#book">Book a call about this list</a>
-          <button class="btn alt" id="ml-copy" type="button">Copy the list</button>
-          <button class="btn alt" id="ml-clear" type="button">Clear the list</button>
+          <a class="btn" href="#book">Book a call about this cart</a>
+          <button class="btn alt" id="ml-copy" type="button">Copy the cart</button>
+          <button class="btn alt" id="ml-clear" type="button">Empty the cart</button>
         </div>
         <p class="small" id="ml-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
-        <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="My list"></textarea>
+        <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="Cart"></textarea>
       </div>
       <form class="panel bk-form od-form" id="od-form" data-relay="https://ibs-relay.blueoceanlegacies.workers.dev" data-site="https://lasting-oasis.github.io/impact-business-solutions/" novalidate hidden>
         <div class="od-head">
@@ -2381,21 +2385,13 @@ a.nm:hover{text-decoration:underline}
       <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
     </div>
     <p class="od-last" id="od-last" hidden></p>
-  </div>
-</section>
-
-<!-- My orders -->
-<section class="view" id="orders" data-view>
-  <div class="page-head">
-    <div class="wrap">
-      <h1 class="d" tabindex="-1">My orders</h1>
+    <div class="orders-part" id="orders">
+      <h2 class="d" tabindex="-1">Your orders</h2>
       <p id="mo-lede">Sign in to see every order you’ve placed and follow each one, step by step.</p>
-    </div>
-  </div>
-  <div class="wrap pad" id="mo" data-relay="https://ibs-relay.blueoceanlegacies.workers.dev" data-google="" data-site="https://lasting-oasis.github.io/impact-business-solutions/">
-    <div class="panel signin" id="mo-in">
-      <h2 class="d step-h">Sign in</h2>
-      <p class="small">Use the email you ordered with. New here? Signing in also fills in the order form for you.</p>
+      <div class="cart-orders" id="mo" data-relay="https://ibs-relay.blueoceanlegacies.workers.dev" data-google="" data-site="https://lasting-oasis.github.io/impact-business-solutions/">
+    <div class="panel signin" id="sign-in" tabindex="-1">
+      <h3 class="d step-h">Sign in</h3>
+      <p class="small">Use the email you ordered with. Signing in also fills in the order form for you.</p>
       <div class="g-wrap" id="g-wrap" hidden><div id="g-btn"></div><p class="or"><span>or</span></p></div>
       <form class="bk-form" id="mo-email" novalidate>
         <label for="mo-addr">Email me a sign-in code</label>
@@ -2412,9 +2408,9 @@ a.nm:hover{text-decoration:underline}
     </div>
     <div id="mo-out" hidden>
       <p class="mo-who">Signed in as <b id="mo-email-shown"></b> · <button class="link" type="button" id="mo-signout">Sign out</button></p>
-      <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Build a list and place an order, and it shows up here.</p>
-        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#plans">Monthly plans</a></p></div>
+      <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Place the order in your cart, and you can follow it here.</p></div>
       <ul class="mo-list" id="mo-list"></ul>
+    </div>
     </div>
   </div>
 </section>
@@ -2501,7 +2497,7 @@ a.nm:hover{text-decoration:underline}
         <li><a href="#bundles">Bundles</a></li>
         <li><a href="#plans">Monthly plans</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#my-list">My list</a></li>
+        <li><a href="#my-list">Cart</a></li>
         <li><a href="#book">Book a call</a></li>
       </ul>
     </div>
@@ -2519,7 +2515,7 @@ a.nm:hover{text-decoration:underline}
 <div class="bar" id="bar" hidden>
   <div class="wrap bar-in">
     <p class="bar-t"><b id="bar-n"></b><span id="bar-p"></span></p>
-    <a class="btn y" href="#my-list">View my list</a>
+    <a class="btn y" href="#my-list">View my cart</a>
   </div>
 </div>
 
@@ -2725,7 +2721,7 @@ a.nm:hover{text-decoration:underline}
     el.hidden=!n;
     if(n){
       p=p||plan();
-      el.innerHTML='Your list comes with this booking: '+n+(n===1?' service':' services')+', '+priceLine(p.t)+'. <a href="#my-list">Edit the list</a>';
+      el.innerHTML='Your cart comes with this booking: '+n+(n===1?' service':' services')+', '+priceLine(p.t)+'. <a href="#my-list">Edit the cart</a>';
     }
   }
   function drawList(bump){
@@ -2733,15 +2729,16 @@ a.nm:hover{text-decoration:underline}
     all('[data-pick]').forEach(function(b){
       var on=onList(b.getAttribute('data-pick'));
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add to my list');
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'In your cart'):(b.getAttribute('data-off')||'Add to cart');
     });
     all('[data-bundle]').forEach(function(b){
       var on=bundleById(b.getAttribute('data-bundle')).parts.every(onList);
       b.setAttribute('aria-pressed',String(on));
-      b.firstChild.textContent=on?(b.getAttribute('data-on')||'On my list'):(b.getAttribute('data-off')||'Add all to my list');
+      b.firstChild.textContent=on?(b.getAttribute('data-on')||'In your cart'):(b.getAttribute('data-off')||'Add all to cart');
     });
     all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
-    $('bar-n').textContent=count+' on my list';
+    drawCart();
+    $('bar-n').textContent=count+' in your cart';
     $('bar-p').textContent=priceLine(t);
     drawBar();
     if(bump&&n){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
@@ -2768,9 +2765,9 @@ a.nm:hover{text-decoration:underline}
       var s=svc[tip.add],b=tip.b;
       return '<li class="tip"><span>Add <b>'+tip.add+' '+esc(s.name)+'</b> ('+range(s.lo,s.hi)+(s.monthly?' a month':'')+') to complete the <b>'+esc(b.name)+
         '</b> bundle. Together they cost '+range(b.lo,b.hi)+' instead of '+range(b.slo,b.shi)+(b.monthly?' a month':'')+'.</span>'+
-        '<button class="pick" type="button" data-pick="'+tip.add+'" aria-pressed="false"><span>Add to my list</span><span class="vh">: '+esc(s.name)+'</span></button></li>';
+        '<button class="pick" type="button" data-pick="'+tip.add+'" aria-pressed="false"><span>Add to cart</span><span class="vh">: '+esc(s.name)+'</span></button></li>';
     }).join('');
-    $('ml-copy').textContent='Copy the list';
+    $('ml-copy').textContent='Copy the cart';
     $('ml-copy-note').hidden=true;
     $('ml-copy-text').hidden=true;
     drawBookList(p);
@@ -2813,7 +2810,7 @@ a.nm:hover{text-decoration:underline}
     }
     var ones=list.filter(function(k){return !svc[k].monthly;}).length;
     $('slip-one').hidden=!ones;
-    if(ones){$('slip-one').innerHTML='Your list also has '+ones+(ones===1?' one-time service':' one-time services')+'. <a href="#my-list">See it all</a>';}
+    if(ones){$('slip-one').innerHTML='Your cart also has '+ones+(ones===1?' one-time service':' one-time services')+'. <a href="#my-list">See it all</a>';}
     if(slipSeen&&fresh.length){$('slip-say').textContent='Added to your month. Each month: '+range(t.mon[0],t.mon[1])+'.';}
     slipSeen=now;
   }
@@ -2837,20 +2834,22 @@ a.nm:hover{text-decoration:underline}
   function drawCart(){
     var cart=$('cart'),badge=$('cart-badge'),orders=(me&&me.orders)||[];
     var active=orders.filter(function(o){return o.stage<5;}),review=orders.filter(function(o){return o.review;});
-    var state=!orders.length?'none':review.length?'review':active.length?'active':'done';
+    var state=review.length?'review':active.length?'active':orders.length?'done':'none',n=list.length;
     cart.setAttribute('data-state',state);
     var lead=review[0]||active.slice().sort(function(a,b){return b.stage-a.stage;})[0]||orders[0],filled=lead?(lead.stage>=5?6:lead.stage+1):0,html='';
     for(var i=0;i<6;i++){html+=arc(i,i<filled);}
     $('cart-ring').innerHTML=orders.length?html:'';
-    badge.hidden=!orders.length;
-    badge.textContent=state==='review'?'!':state==='done'?'✓':String(active.length);
-    cart.setAttribute('aria-label','My orders'+(state==='review'?': something is ready for your review':state==='active'?': '+active.length+' in progress, '+lead.id+' is at '+STAGE_NAMES[lead.stage]:state==='done'?': all delivered':''));
+    badge.hidden=!(n||state==='review'||state==='done');
+    badge.textContent=state==='review'?'!':n?String(n):'✓';
+    cart.setAttribute('data-items',n?'yes':'no');
+    cart.setAttribute('aria-label','Cart'+(n?', '+n+(n===1?' service':' services'):'')+(state==='review'?'. An order is ready for your review':state==='active'?'. '+lead.id+' is at '+STAGE_NAMES[lead.stage]:state==='done'?'. All orders delivered':''));
+    all('[data-acct]').forEach(function(a){var s=sess();a.textContent=s?'My orders':'Sign in';a.setAttribute('href',s?'#orders':'#sign-in');});
   }
   function trackUrl(t){return new URL(t,moSite).href;}
   function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
   function drawOrders(){
     var s=sess(),orders=(me&&me.orders)||[];
-    $('mo-in').hidden=!!s;$('mo-out').hidden=!s;
+    $('sign-in').hidden=!!s;$('mo-out').hidden=!s;
     $('mo-lede').textContent=s?'Every order you’ve placed, and where each one stands right now.':'Sign in to see every order you’ve placed and follow each one, step by step.';
     if(!s){return;}
     $('mo-email-shown').textContent=s.email;
@@ -3015,7 +3014,7 @@ a.nm:hover{text-decoration:underline}
   });
   $('ml-copy').addEventListener('click',function(){
     var p=plan();
-    copyOut(['My list from Impact Business Solutions (starter prices)'].concat(listLines(p),['Total: '+priceLine(p.t)]).join('\n'),this,$('ml-copy-note'),$('ml-copy-text'));
+    copyOut(['My cart from Impact Business Solutions (starter prices)'].concat(listLines(p),['Total: '+priceLine(p.t)]).join('\n'),this,$('ml-copy-note'),$('ml-copy-text'));
   });
   $('ml-clear').addEventListener('click',function(){
     setList([]);
@@ -3234,7 +3233,7 @@ a.nm:hover{text-decoration:underline}
     if(booking.biz){rows.push(['Business',booking.biz]);}
     rows.push(['Email',booking.email]);
     if(booking.note){rows.push(['What’s getting in your way',booking.note]);}
-    if(booking.list&&booking.list.length){rows.push(['Your list',booking.list.join('; ')]);}
+    if(booking.list&&booking.list.length){rows.push(['Your cart',booking.list.join('; ')]);}
     $('bk-facts').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('');
     $('bk-copy').textContent='Copy the details';
     $('bk-copy-note').hidden=true;
