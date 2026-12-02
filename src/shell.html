@@ -194,6 +194,17 @@ button,input,textarea{font:inherit;color:inherit}
 .mo-bar i{height:.6rem;border:2px solid var(--ink);border-radius:99rem}
 .mo-bar i.on{background:var(--ink)}.mo-bar i.cur{background:var(--pen);border-color:var(--pen)}
 .mo-last{font-size:.9375rem}
+.mo-sum{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;margin-bottom:1rem;padding:1rem 1.1rem;border:3px solid var(--ink);background:var(--sheet)}
+.mo-sum dt{font-size:.875rem;font-weight:600;color:var(--ink-soft)}
+.mo-sum dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1}
+.mo-offers{display:grid;gap:1rem;margin-bottom:1rem}
+.mo-offer{display:grid;gap:.5rem;padding:1.1rem;border:3px dashed var(--pen);background:var(--sheet)}
+.mo-offer b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1.05}
+.mo-eta{font-weight:700}.mo-eta.late{color:var(--pen)}
+.mo-money{font-size:.9375rem;font-weight:600}
+.mo-files{display:grid;gap:.3rem;font-size:.9375rem}
+.mo-files a,.mo-rate a{color:var(--pen);font-weight:700;text-underline-offset:.18em}
+.mo-rate{font-size:.9375rem}
 .mo-flag{justify-self:start;padding:.2rem .7rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700}
 
 /* Bands */
@@ -982,6 +993,8 @@ a.nm:hover{text-decoration:underline}
     <div id="mo-out" hidden>
       <p class="mo-who">Signed in as <b id="mo-email-shown"></b> · <button class="link" type="button" id="mo-signout">Sign out</button></p>
       <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Place the order in your cart, and you can follow it here.</p></div>
+      <dl class="mo-sum" id="mo-sum" hidden><div><dt>Paid so far</dt><dd id="mo-paid"></dd></div><div><dt>Due now</dt><dd id="mo-due"></dd></div></dl>
+      <ul class="mo-offers" id="mo-offers"></ul>
       <ul class="mo-list" id="mo-list"></ul>
     </div>
     </div>
@@ -1423,20 +1436,37 @@ a.nm:hover{text-decoration:underline}
   function drawOrders(){
     var s=sess(),orders=(me&&me.orders)||[];
     $('sign-in').hidden=!!s;$('mo-out').hidden=!s;
-    $('mo-lede').textContent=s?'Every order you’ve placed, and where each one stands right now.':'Sign in to see every order you’ve placed and follow each one, step by step.';
+    $('mo-lede').textContent=s?'Every order you’ve placed: where it stands, when to expect it, what’s paid and your files.':'Sign in to see every order you’ve placed and follow each one, step by step.';
     if(!s){return;}
     $('mo-email-shown').textContent=s.email;
     $('mo-none').hidden=!!orders.length||!me;
+    var paid=0,due=0,priced=false;
+    orders.forEach(function(o){if(o.money){paid+=o.money.paid||0;due+=o.money.due||0;priced=priced||!!(o.money.price||o.money.billed||o.money.paid);}});
+    $('mo-sum').hidden=!priced;$('mo-paid').textContent=usd(paid);$('mo-due').textContent=usd(due);
+    $('mo-offers').innerHTML=((me&&me.offers)||[]).filter(function(f){return svc[f.missing];}).map(function(f){
+      var inCart=onList(f.missing);
+      return '<li class="mo-offer"><b>One more service completes your '+esc(f.name)+' bundle</b>'+
+        '<p>Add '+esc(f.missing+' '+svc[f.missing].name)+' and the bundle price applies: you save '+money(f.save_lo)+'–'+money(f.save_hi)+' against buying the parts one by one.</p>'+
+        '<p><button class="btn" type="button" data-offer="'+esc(f.missing)+'"'+(inCart?' disabled':'')+'>'+(inCart?'In your cart':'Add it to my cart')+'</button></p></li>';
+    }).join('');
     $('mo-list').innerHTML=orders.map(function(o){
       var bar='';for(var i=0;i<6;i++){bar+='<i class="'+(i<o.stage||o.stage===5?'on':i===o.stage?'cur':'')+'"></i>';}
       var names=o.items.map(function(k){if(svc[k]){return k+' '+svc[k].name;}for(var i=0;i<bundles.length;i++){if(bundles[i].tag===k){return k+' '+bundles[i].name+' bundle';}}return k;}).slice(0,4).join(', ')+(o.items.length>4?'…':'');
+      var files=o.files||[],m=o.money,rate=o.rate||{};
+      var eta=o.stage<5&&o.late?'<p class="mo-eta late">Taking longer than planned. The new date will show here.</p>':o.stage<5&&o.due?'<p class="mo-eta">Expected by '+esc(dueDay(o.due))+'</p>':'';
+      var cash=m&&(m.price||m.billed||m.paid)?'<p class="mo-money">'+(m.price?'Price '+usd(m.price)+' · ':'')+'paid '+usd(m.paid)+' · '+(m.due>0?'<b>'+usd(m.due)+' due now</b>':'nothing due now')+'</p>':'';
+      var fl=files.length?'<div class="mo-files">'+files.map(function(f){var u=f.file?moRelay+f.file:/^https?:\/\//i.test(f.link||'')?f.link:'';
+        return u?'<a href="'+esc(u)+'"'+(f.file?' download':' target="_blank" rel="noopener"')+'>'+esc(f.label)+'</a>':'';}).join('')+'</div>':'';
+      var stars=rate.stars?'<p class="mo-rate">You rated this '+'★★★★★'.slice(0,rate.stars)+'. Thank you!</p>':rate.ask?'<p class="mo-rate"><a href="'+esc(trackUrl(o.track))+'#rate">How did we do? Leave a quick review</a></p>':'';
       return '<li class="mo-card'+(o.review?' review':o.stage>=5?' done':'')+'"><div class="mo-top"><b>'+esc(o.id)+'</b><span>Placed '+esc(when(o.created))+'</span></div>'+
         '<div class="mo-stage">'+STAGE_NAMES[o.stage]+'</div><span class="mo-bar" aria-hidden="true">'+bar+'</span>'+
-        (o.review?'<span class="mo-flag">Ready for your review</span>':'')+
-        '<p class="mo-last">'+esc(o.last)+'</p><p class="small">'+esc(names)+'</p>'+
-        '<p><a class="btn'+(o.review?'':' alt')+'" href="'+esc(trackUrl(o.track))+'">'+(o.review?'Review it now':o.files?'Get your files':'Open the tracker')+'</a></p></li>';
+        (o.review?'<span class="mo-flag">Ready for your review</span>':'')+eta+
+        '<p class="mo-last">'+esc(o.last)+'</p><p class="small">'+esc(names)+'</p>'+cash+fl+stars+
+        '<p><a class="btn'+(o.review?'':' alt')+'" href="'+esc(trackUrl(o.track))+'">'+(o.review?'Review it now':files.length?'Open the tracker':'Open the tracker')+'</a></p></li>';
     }).join('');
   }
+  function usd(c){c=Math.round(c||0);var d=Math.abs(c)%100;return (c<0?'-':'')+'$'+Math.floor(Math.abs(c)/100).toLocaleString('en-US')+(d?'.'+(d<10?'0':'')+d:'');}
+  function dueDay(iso){var p=String(iso).split('-'),d=new Date(+p[0],p[1]-1,+p[2]);return isNaN(d)?iso:d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
   function prefill(){
     var s=sess();if(!s){return;}
     if(!$('od-email').value){$('od-email').value=s.email;}
@@ -1470,6 +1500,13 @@ a.nm:hover{text-decoration:underline}
       $('mo-code').hidden=true;$('mo-email').hidden=false;
     }).catch(function(){moErr('We couldn’t reach the sign-in service. Check your connection.');})
       .then(function(){btn.disabled=false;});
+  });
+  $('mo-offers').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-offer]');if(!b){return;}
+    setList(list.concat([b.getAttribute('data-offer')]),true);
+    drawOrders();
+    try{$('my-list').querySelector('h1').focus();}catch(err){}
+    window.scrollTo({top:0,behavior:calm?'auto':'smooth'});
   });
   $('mo-back').addEventListener('click',function(){$('mo-code').hidden=true;$('mo-email').hidden=false;moErr('');$('mo-addr').focus();});
   $('mo-signout').addEventListener('click',function(){api('/auth/logout',{method:'POST',body:{}}).catch(function(){});setSess(null);me=null;drawCart();drawOrders();});

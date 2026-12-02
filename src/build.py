@@ -101,8 +101,8 @@ def bref(n):
 
 # ---------- Graphics that are drawn from the numbers ----------
 
-ONE_SCALE = 800   # the dearest one-time service tops out here
-MON_SCALE = 600   # the dearest monthly service tops out here
+ONE_SCALE = max(s[4] for s in D.ONE_TIME)   # the dearest one-time service tops out here
+MON_SCALE = max(m[4] for m in D.MONTHLY)    # the dearest monthly service tops out here
 BARS = {}         # class -> (left %, width %)
 SAVES = {}        # class -> (left %, right %)
 
@@ -153,6 +153,8 @@ BRING = {}
 for _phrase, _keys in BR.BRING:
     for _k in _keys.split():
         BRING.setdefault(_k, []).append(_phrase)
+if getattr(D, "BRING_BY_KEY", None):      # a catalog published from the operations sheet carries its own lists
+    BRING = D.BRING_BY_KEY
 
 
 def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, haystack):

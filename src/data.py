@@ -163,3 +163,8 @@ STARTERS = [
     ("Unpaid invoices", "unpaid invoices"),
     ("Scheduling chaos", "scheduling"),
 ]
+
+# A catalog published from the operations sheet replaces the lists above (same IDs; names, prices and wording).
+import catalog_in  # noqa: E402
+
+FROM_SHEET = catalog_in.apply(globals())

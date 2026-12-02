@@ -37,6 +37,15 @@ main{padding-block:2rem 4rem}
 .now{display:grid;gap:.3rem;margin-bottom:1.5rem}
 .now b{font-size:clamp(2rem,7vw,3.25rem);line-height:.9;color:var(--pen)}
 .now span{font-size:1.0625rem;font-weight:500;max-width:40rem}
+.eta{display:inline-block;margin:-.6rem 0 1.5rem;padding:.4rem .9rem;border:3px solid var(--ink);border-radius:99rem;background:var(--sheet);font-weight:700}
+.eta.late{border-color:var(--pen);color:var(--pen)}
+.stars{display:flex;gap:.25rem;border:0;padding:0;margin:0 0 .8rem}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:2.5rem;line-height:1;cursor:pointer;color:var(--ink);opacity:.25}
+.stars label.on{opacity:1;color:var(--pen)}
+.stars input:focus-visible+label{outline:3px solid var(--pen);outline-offset:3px}
+.tick{display:flex;gap:.6rem;align-items:flex-start;margin-top:.8rem;font-weight:500}
+.tick input{width:1.4rem;height:1.4rem;margin-top:.1rem;accent-color:var(--pen)}
 .stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .stops::before{content:"";position:absolute;top:1.05rem;left:8.33%;right:8.33%;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)}
 .stops .fill{position:absolute;top:1.05rem;left:8.33%;height:6px;background:var(--ink);transition:width .6s ease}
@@ -113,11 +122,13 @@ textarea{width:100%;min-height:6rem;padding:.6rem .8rem;border:3px solid var(--i
     </div>
     <section class="track" aria-labelledby="now-h">
       <div class="now"><b class="d" id="now-h"></b><span id="now-p"></span></div>
+      <p class="eta" id="eta" hidden></p>
       <ol class="stops" id="stops"></ol>
       <p class="upd" id="upd"></p>
     </section>
     <section class="sec" id="rev-sec" hidden><h2 class="d">Ready for your review</h2><div class="cards" id="rev"></div></section>
     <section class="sec" id="dl-sec" hidden><h2 class="d">Your files</h2><div class="cards" id="dls"></div></section>
+    <section class="sec" id="rate" hidden><h2 class="d" id="rate-h">How did we do?</h2><div class="card" id="rate-box"></div></section>
     <section class="sec" id="jobs-sec" hidden><h2 class="d">Each part of your order</h2><div class="jobs" id="jobs"></div></section>
     <section class="sec"><h2 class="d">What’s happened</h2><ol class="tl" id="tl"></ol></section>
     <p class="note">Questions? Reply to any email from us, or mention your order number <b class="oid" id="oid2"></b>. This page updates by itself.</p>
@@ -161,6 +172,11 @@ textarea{width:100%;min-height:6rem;padding:.6rem .8rem;border:3px solid var(--i
     var pct=(st/5)*83.34+'%';
     if(matchMedia('(max-width:39.99rem)').matches){$('fill').style.height='calc('+(st/5)+' * (100% - 2rem))';}else{$('fill').style.width=pct;}
     $('upd').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+'.';
+    var eta=$('eta');
+    eta.hidden=!(st<5&&(v.due||v.late));
+    eta.className='eta'+(v.late?' late':'');
+    eta.textContent=v.late?'Taking longer than planned. We’ll post the new date here.':v.due?'Expected by '+dueDay(v.due):'';
+    drawRate(v.review||{});
 
     var rev=(v.proofs||[]).filter(function(p){return p.latest&&p.status!=='replaced'&&!(st===5&&p.status==='approved');});
     $('rev-sec').hidden=!rev.length;
@@ -189,12 +205,56 @@ textarea{width:100%;min-height:6rem;padding:.6rem .8rem;border:3px solid var(--i
     $('jobs-sec').hidden=jobs.length<2;
     $('jobs').innerHTML=jobs.map(function(j){
       var bars='';for(var i=0;i<6;i++){bars+='<i class="'+(i<j.stage||j.stage===5?'on':i===j.stage?'cur':'')+'"></i>';}
-      return '<div class="job"><b>'+esc(j.label)+'</b><span class="mini" aria-hidden="true">'+bars+'</span><small>'+STOPS[j.stage]+'</small></div>';
+      return '<div class="job"><b>'+esc(j.label)+'</b><span class="mini" aria-hidden="true">'+bars+'</span><small>'+STOPS[j.stage]+(j.due&&j.stage<5?' · expected '+dueDay(j.due,true):'')+'</small></div>';
     }).join('');
 
     $('tl').innerHTML=(v.events||[]).slice().reverse().map(function(e){
       return '<li><time>'+esc(when(e.at))+'</time>'+esc(e.text)+'</li>';
     }).join('');
+  }
+
+  function dueDay(iso,short){
+    var p=String(iso).split('-'),d=new Date(+p[0],p[1]-1,+p[2]);
+    return isNaN(d)?iso:d.toLocaleDateString('en-US',short?{month:'short',day:'numeric'}:{weekday:'long',month:'long',day:'numeric'});
+  }
+  /* The review card is drawn only when its state changes, so a refresh never wipes what someone is typing. */
+  var rateKey='';
+  function drawRate(r){
+    var key=JSON.stringify(r),box=$('rate-box');
+    if(key===rateKey){return;}
+    rateKey=key;
+    $('rate').hidden=!(r.ask||r.given);
+    if(r.given){
+      var link=safeLink(r.link);
+      $('rate-h').textContent='Thanks for your review';
+      box.innerHTML='<p class="stars" aria-label="'+r.given.stars+' out of 5 stars">'+[1,2,3,4,5].map(function(n){return '<label class="'+(n<=r.given.stars?'on':'')+'" aria-hidden="true">★</label>';}).join('')+'</p>'+
+        (r.given.text?'<p>“'+esc(r.given.text)+'”</p>':'')+
+        (link?'<p style="margin-top:.8rem">Would you share it publicly too? It helps other small businesses find us.</p><div class="acts"><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">Post a public review</a></div>':'');
+      return;
+    }
+    if(!r.ask){box.innerHTML='';return;}
+    $('rate-h').textContent='How did we do?';
+    box.innerHTML='<fieldset class="stars" id="stars"><legend class="vh">Your rating, 1 to 5 stars</legend>'+[1,2,3,4,5].map(function(n){
+        return '<input type="radio" name="stars" id="star'+n+'" value="'+n+'"><label for="star'+n+'" title="'+n+(n===1?' star':' stars')+'">★<span class="vh">'+n+(n===1?' star':' stars')+'</span></label>';}).join('')+'</fieldset>'+
+      '<label for="rate-text">Anything you’d like to tell us? <span style="font-weight:400">(optional)</span></label><textarea id="rate-text" maxlength="1500"></textarea>'+
+      '<label class="tick"><input type="checkbox" id="rate-ok"><span>You can quote this on your website.</span></label>'+
+      '<div class="acts"><button class="btn" type="button" id="rate-send">Send my review</button></div><p class="msg bad" id="rate-msg" hidden></p>';
+  }
+  document.addEventListener('change',function(e){
+    if(e.target&&e.target.name==='stars'){var n=+e.target.value;[1,2,3,4,5].forEach(function(i){document.querySelector('label[for="star'+i+'"]').className=i<=n?'on':'';});$('rate-msg').hidden=true;}
+  });
+  function sendReview(btn){
+    var pick=document.querySelector('input[name="stars"]:checked'),msg=$('rate-msg');
+    if(!pick){msg.textContent='Pick 1 to 5 stars first.';msg.hidden=false;return;}
+    btn.disabled=true;
+    fetch(RELAY+'/api/review/'+encodeURIComponent(ID),{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({t:T,stars:+pick.value,text:$('rate-text').value.trim(),quote_ok:$('rate-ok').checked})})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
+      .then(function(res){
+        if(!res.ok||!res.b.ok){msg.textContent=(res.b&&res.b.error)||'That didn’t go through. Please try again.';msg.hidden=false;btn.disabled=false;return;}
+        last=JSON.stringify(res.b.view);draw(res.b.view);
+      })
+      .catch(function(){msg.textContent='That didn’t go through. Check your connection and try again.';msg.hidden=false;btn.disabled=false;});
   }
 
   function load(){
@@ -225,6 +285,7 @@ textarea{width:100%;min-height:6rem;padding:.6rem .8rem;border:3px solid var(--i
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('button');if(!b){return;}
     var k;
+    if(b.id==='rate-send'){sendReview(b);return;}
     if((k=b.getAttribute('data-ok'))){b.disabled=true;var p=k.split(':');decide(p[0],p[1],'approve').then(function(){b.disabled=false;});}
     else if((k=b.getAttribute('data-chg'))){var p2=k.split(':'),box=$('chg-'+p2[0]+'-'+p2[1]),open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open){$('chgt-'+p2[0]+'-'+p2[1]).focus();}}
     else if((k=b.getAttribute('data-send'))){var p3=k.split(':'),t=$('chgt-'+p3[0]+'-'+p3[1]).value.trim();
