@@ -871,7 +871,7 @@ a.nm:hover{text-decoration:underline}
         <p class="small" id="ml-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
         <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="My list"></textarea>
       </div>
-      <form class="panel bk-form od-form" id="od-form" data-relay="{{RELAY_URL}}" novalidate hidden>
+      <form class="panel bk-form od-form" id="od-form" data-relay="{{RELAY_URL}}" data-site="{{SITE_URL}}" novalidate hidden>
         <div class="od-head">
           <h2 class="d step-h">Place this order</h2>
           <p>No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
@@ -1312,7 +1312,7 @@ a.nm:hover{text-decoration:underline}
   /* ---------- Place an order: sent to the relay; the reply carries the tracker link ---------- */
   var odForm=$('od-form'),RELAY=(odForm.getAttribute('data-relay')||'').replace(/\/$/,''),LAST_KEY='ibs-last-order';
   function lastOrder(){try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null');}catch(e){return null;}}
-  function trackLink(o){return new URL('track.html?o='+encodeURIComponent(o.id)+'&t='+encodeURIComponent(o.token),location.href).href;}
+  function trackLink(o){return new URL('track.html?o='+encodeURIComponent(o.id)+'&t='+encodeURIComponent(o.token),odForm.getAttribute('data-site')||location.href).href;}
   function drawOrder(){
     odForm.hidden=!RELAY||!list.length;
     var last=lastOrder(),el=$('od-last');

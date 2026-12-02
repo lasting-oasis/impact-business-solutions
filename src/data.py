@@ -115,6 +115,8 @@ MONTHLY = [
 
 # The order relay (a Cloudflare Worker). Empty until it is deployed; the order form stays hidden while empty.
 RELAY_URL = "https://ibs-relay.blueoceanlegacies.workers.dev"
+# Where buyers' tracker links point, so they work from any copy of the page
+SITE_URL = "https://lasting-oasis.github.io/impact-business-solutions/"
 
 # Monthly plans page: the monthly services grouped by the job they do (title, line under it, monthly IDs)
 PLAN_GOALS = [

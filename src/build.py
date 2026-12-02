@@ -573,6 +573,7 @@ def build(out_dir, local_font=None, local_three=None):
         "{{PLAN_SETS}}": plan_sets(),
         "{{N_PLANS}}": str(len(D.MONTHLY)),
         "{{RELAY_URL}}": attr(D.RELAY_URL),
+        "{{SITE_URL}}": attr(D.SITE_URL),
         "{{ADS}}": "\n".join(ads),
         "{{THREE}}": three,
         "{{HERO}}": (HERE / "hero.js").read_text(encoding="utf-8").rstrip(),
