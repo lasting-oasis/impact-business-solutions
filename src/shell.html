@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Impact Business Solutions</title>
+<meta name="description" content="{{N_SERVICES}} small-business services and {{N_BUNDLES}} bundles from Impact Business Solutions, each listed with what you get and a starter price.">
+<script>document.documentElement.className+=' js';</script>
+{{FONTS}}
+<style>
+:root{
+  /* A phone-directory brand: yellow paper, black ink, white boxed ads, ballpoint-blue pen marks, halftone dots.
+     Layout: full-bleed bands in paper, sheet, ink and pen; left aligned; one sticky header; views routed on the hash. */
+  --paper:#FFDB1F;
+  --paper-shade:#F1C900;
+  --ink:#000000;
+  --ink-soft:#3F3700;
+  --sheet:#FFFFFF;
+  --pen:#1838B4;
+  --bad:#A30D0D;
+  --display:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --text:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --gutter:1.25rem;
+  --head-h:3.5rem;
+  --stick:4.5rem;
+  color-scheme:light;
+}
+@media(min-width:48rem){:root{--gutter:2.5rem}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;line-height:1.45;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:74rem;margin-inline:auto;padding-inline:var(--gutter)}
+.d{font-family:var(--display);font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.js .view{display:none}
+.js .view.is-on{display:block}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.75rem;padding:.55rem 1.1rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--ink);color:var(--paper);font-size:1rem;font-weight:700;line-height:1.1;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pen);border-color:var(--pen);color:var(--sheet)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.y{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn.y:hover{background:var(--sheet);border-color:var(--sheet);color:var(--ink)}
+
+/* Header */
+.head{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--paper)}
+.head-in{display:flex;align-items:center;gap:.75rem;min-height:3.5rem}
+.brand{display:flex;align-items:center;gap:.55rem;margin-right:auto;text-decoration:none}
+.mark{width:2rem;height:2rem;flex:none}
+.brand-name{display:grid}
+.brand-name b{font-size:1.5rem;line-height:.85}
+.brand-name span{font-size:.6875rem;font-weight:600;line-height:1.25;white-space:nowrap}
+.nav{display:none}
+.nav a{padding:.45rem .75rem;border-radius:.5rem;font-size:.9375rem;font-weight:600;text-decoration:none}
+.nav a:hover{background:rgba(255,219,31,.2)}
+.nav a[aria-current]{background:var(--paper);color:var(--ink)}
+.head .btn{min-height:2.25rem;padding:.35rem .8rem;border-width:2px;font-size:.9375rem;white-space:nowrap}
+@media(max-width:24.4rem){.head-in{gap:.5rem}.head .btn{padding-inline:.6rem;font-size:.875rem}}
+@media(max-width:21.9rem){.head .btn{display:none}}
+.menu-btn{display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:2px solid var(--paper);border-radius:.5rem;background:transparent;color:var(--paper);cursor:pointer}
+.menu-btn .ico{width:1.25rem;height:1.25rem}
+.menu-btn[aria-expanded="true"] .i-open,.menu-btn[aria-expanded="false"] .i-shut{display:none}
+.menu{position:absolute;inset:100% 0 auto;display:grid;padding:.25rem var(--gutter) 1rem;border-top:2px solid rgba(255,219,31,.3);background:var(--ink);box-shadow:0 1rem 1.5rem rgba(0,0,0,.3)}
+.menu a{padding:.8rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.75rem;line-height:1;text-decoration:none}
+.menu a[aria-current]{color:var(--sheet)}
+.head :focus-visible{outline-color:var(--paper)}
+@media(min-width:54rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
+
+/* Bands */
+.band{padding-block:3rem}
+.band.sheet{background:var(--sheet)}
+.band.ink{background:var(--ink);color:var(--paper)}
+.band.pen{background:var(--pen);color:var(--sheet)}
+.band.ink :focus-visible,.band.pen :focus-visible{outline-color:var(--paper)}
+.band-head{display:grid;gap:.6rem;max-width:44rem;margin-bottom:1.5rem}
+.band-head h2{font-size:clamp(2.25rem,8vw,3.5rem);line-height:.92;letter-spacing:-.018em}
+.band-head p{font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+.more{margin-top:1.5rem}
+@media(min-width:64rem){
+  .band.b-areas{background:var(--sheet);--tile:var(--paper)}
+  .band.b-costs{background:var(--paper)}
+}
+.pad{padding-block:1.5rem 3rem}
+
+/* Home: hero. On a phone the parts stack: headline, the field, then the search on white.
+   On a wide screen the search sits beside the headline as a boxed ad. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);overflow:hidden}
+.hero-top{display:contents}
+.hero h1{order:1;padding:2rem var(--gutter) 0;font-size:clamp(3rem,13.2vw,8.25rem);line-height:.9;letter-spacing:-.022em}
+.hero h1 span{display:block}
+.hero-sub{order:2;padding:0 var(--gutter) .5rem}
+.field{order:3}
+.finder{order:4;padding:3rem var(--gutter);background:var(--sheet)}
+@media(min-width:64rem){
+  .hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);column-gap:3rem;align-items:center;padding-block:2.25rem 1.25rem}
+  .hero h1{grid-column:1;grid-row:1;padding:0;font-size:clamp(4.75rem,7.8vw,6.5rem)}
+  .hero-sub{grid-column:1;grid-row:2;padding:0}
+  .finder{grid-column:2;grid-row:1/span 2;padding:1.25rem 1.25rem 1.4rem;border:3px solid var(--ink);border-radius:.75rem}
+  .finder .ask{font-size:1.875rem}
+}
+.lede{max-width:35rem;margin-top:1.125rem;font-size:1.125rem;line-height:1.38;font-weight:450}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.25rem}
+.field{position:relative;height:clamp(17rem,30vw,23rem);background:radial-gradient(circle,var(--ink) 0 26%,transparent 28%) 0 0/1.75rem 1.75rem;-webkit-mask-image:linear-gradient(to bottom,transparent 5%,#000 75%);mask-image:linear-gradient(to bottom,transparent 5%,#000 75%)}
+.field.is-live{background:none;-webkit-mask-image:none;mask-image:none}
+.field canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.hint{position:absolute;left:var(--gutter);bottom:.75rem;z-index:2;padding:.25rem .65rem;border:2px solid var(--ink);border-radius:99rem;background:var(--sheet);font-size:.8125rem;font-weight:600;pointer-events:none}
+.field:not(.is-live) .hint{display:none}
+
+/* Home: search */
+.ask{display:block;font-size:clamp(1.75rem,6.5vw,2.75rem);line-height:1}
+.find-row{display:flex;gap:.5rem;max-width:42rem;margin-top:1rem}
+.inp{width:100%;min-width:0;min-height:3rem;padding:.55rem .8rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);color:var(--ink);font-size:1.0625rem;font-weight:500;-webkit-appearance:none;appearance:none}
+.inp::placeholder{color:var(--ink-soft);opacity:.75}
+.inp:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.inp::-webkit-search-cancel-button,.inp::-webkit-search-decoration{-webkit-appearance:none;display:none}
+textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
+.starts{margin-top:1.25rem}
+.starts p{font-size:.9375rem;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.chip{padding:.38rem .95rem .42rem;border:2px solid var(--pen);border-radius:50%;background:transparent;color:var(--pen);font-size:.875rem;font-weight:600;line-height:1.2;cursor:pointer}
+.chip:hover{background:var(--pen);color:var(--sheet)}
+
+/* Home: area tiles */
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media(min-width:44rem){.areas{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
+.areas>li,.minis>li{display:grid}
+.area{display:grid;align-content:start;gap:.45rem;height:100%;padding:1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--tile,var(--sheet));text-decoration:none}
+.area:hover{background:var(--ink);color:var(--paper)}
+.area .ico{width:2.5rem;height:2.5rem}
+.area h3{font-size:1.5rem;line-height:.95}
+.area p{font-size:.875rem;line-height:1.3}
+.area .intro{display:none}
+.area .num{font-weight:700}
+@media(min-width:44rem){.area .intro{display:block}}
+.dots{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.2rem}
+.dots i{width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.dots i.m{width:1.1rem;border-radius:99rem;background:var(--pen)}
+.dots i.b{border-radius:1px}
+.area.inv{background:var(--ink);color:var(--paper)}
+.area.inv:hover{border-color:var(--pen);background:var(--pen);color:var(--sheet)}
+
+/* Home: starting-price dot histogram */
+.split{display:grid;gap:1.5rem}
+@media(min-width:56rem){.split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end;gap:3rem}.split .band-head{margin-bottom:0}}
+.histo{display:grid;gap:.5rem}
+.bins,.vals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:.5rem}
+.bins{align-items:end;padding-bottom:.4rem;border-bottom:3px solid var(--ink)}
+.bin{display:grid;justify-items:center;gap:.35rem}
+.bin b{font-size:1.25rem;line-height:1}
+.stack{display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:3px;width:100%;max-width:calc(3*.5rem + 6px)}
+.stack i{width:.5rem;height:.5rem;border-radius:50%;background:var(--ink)}
+.vals{font-size:.875rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.histo figcaption{margin-top:.25rem;font-size:.875rem;color:var(--ink-soft)}
+@media(min-width:44rem){.stack{gap:4px;max-width:calc(5*.75rem + 16px)}.stack i{width:.75rem;height:.75rem}}
+
+/* Bundles: small cards on the home page */
+.minis{display:grid;gap:.75rem}
+@media(min-width:36rem){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:66rem){.minis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;gap:.6rem .6rem;height:100%;padding:1rem;border:3px solid var(--sheet);background:var(--sheet);color:var(--ink);text-decoration:none}
+.mini:hover{border-color:var(--pen)}
+.mini .id{align-self:center}
+.mini h3{align-self:center;font-size:1.625rem;line-height:.95}
+.mini>p,.mini>.save,.mini>.cost{grid-column:1/-1}
+.mini>p{font-size:.875rem;line-height:1.35}
+
+/* Savings bars and price */
+.save{display:grid;gap:.3rem;font-size:.75rem;font-weight:600}
+.save>span{display:grid;grid-template-columns:4.75rem minmax(0,1fr);align-items:center;column-gap:.5rem}
+.sv{position:relative;height:.75rem}
+.sv::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dotted var(--ink);opacity:.4}
+.sv::after{content:"";position:absolute;inset-block:0;border-radius:99rem}
+.sv-sep::after{border:2px solid var(--ink);background:var(--sheet)}
+.sv-bun::after{background:var(--ink)}
+.cost{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;padding-top:.7rem;border-top:2px dotted var(--ink)}
+.cost strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.cost strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
+.saved{padding:.2rem .6rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.cost .sep{flex-basis:100%;font-size:.8125rem;font-weight:600}
+
+/* Steps */
+.flow{position:relative;display:grid;gap:1.5rem;counter-reset:step}
+.flow::before{content:"";position:absolute;top:1.75rem;bottom:1.75rem;left:calc(1.75rem - 1.5px);border-left:3px dotted var(--ink)}
+.flow li{counter-increment:step;position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.9rem;row-gap:.2rem;align-items:start}
+.flow-ico{grid-row:1/span 2;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:50%;background:var(--ink);color:var(--paper)}
+.flow-ico .ico{width:1.75rem;height:1.75rem}
+.flow h3{font-size:1.125rem;font-weight:700;line-height:1.2}
+.flow h3::before{content:counter(step) ". ";color:var(--pen)}
+.flow p{grid-column:2;font-size:.9375rem;line-height:1.4;color:var(--ink-soft)}
+@media(min-width:60rem){
+  .flow{grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
+  .flow::before{top:calc(1.75rem - 1.5px);bottom:auto;left:1.75rem;right:20%;border-left:0;border-top:3px dotted var(--ink)}
+  .flow li{grid-template-columns:minmax(0,1fr);row-gap:.5rem}
+  .flow-ico{grid-row:auto}
+  .flow p{grid-column:1}
+}
+.cta-band{display:grid;gap:1.25rem;align-items:center}
+.cta-band h2{font-size:clamp(2.25rem,8vw,4rem);line-height:.92;letter-spacing:-.018em}
+.cta-band p{max-width:34rem;margin-top:.6rem;font-size:1.0625rem;font-weight:500}
+.cta-band .btn{justify-self:start;border-color:var(--paper);background:var(--paper);color:var(--ink)}
+.cta-band .btn:hover{border-color:var(--sheet);background:var(--sheet);color:var(--ink)}
+@media(min-width:54rem){.cta-band{grid-template-columns:minmax(0,1fr) auto}}
+
+/* Inner page heads */
+.page-head{position:relative;overflow:hidden;padding-block:2rem 1.25rem}
+.page-head::after{content:"";position:absolute;top:0;right:0;width:46%;height:7.5rem;background:radial-gradient(circle,var(--ink) 0 26%,transparent 28%) 0 0/1.25rem 1.25rem;-webkit-mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 70%);mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 70%)}
+.page-head .wrap{position:relative;z-index:1}
+.page-head h1{font-size:clamp(3rem,12vw,6rem);line-height:.9;letter-spacing:-.02em}
+.page-head h1:focus{outline:0}
+.page-head p{max-width:38rem;margin-top:.75rem;font-size:1.0625rem;font-weight:500;text-wrap:pretty}
+@media(min-width:48rem){.page-head::after{width:38%;height:12rem;background-size:1.5rem 1.5rem}}
+
+/* Services: search, key, index */
+.search{display:flex;align-items:center;gap:.5rem;min-width:0;max-width:40rem;margin-top:1.1rem;padding-inline:.75rem .4rem;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet)}
+.search:focus-within{outline:3px solid var(--pen);outline-offset:2px}
+.search .ico{width:1.25rem;height:1.25rem}
+.search input{flex:1 1 0;width:0;min-width:0;height:2.75rem;padding:0;border:0;background:transparent;font-size:1.0625rem;font-weight:500;-webkit-appearance:none;appearance:none}
+.search input:focus{outline:0}
+.search input::placeholder{color:var(--ink-soft);opacity:.8}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.count{font-size:.8125rem;font-weight:600;white-space:nowrap}
+.clear{padding:.4rem .8rem;border:0;border-radius:99rem;background:var(--ink);color:var(--paper);font-size:.875rem;font-weight:700;cursor:pointer}
+.hits{margin-top:.75rem;font-size:.9375rem;font-weight:500}
+.hits a{color:var(--pen);font-weight:700}
+.key{display:grid;gap:.4rem 1.75rem;margin-top:1rem;font-size:.875rem;font-weight:500}
+.key li{display:flex;align-items:center;gap:.5rem}
+.key .id{font-size:1.25rem}
+.key .id.m{font-size:.9375rem}
+@media(min-width:40rem){.key{display:flex;flex-wrap:wrap}}
+.index{position:sticky;top:var(--head-h);z-index:20;border-block:3px solid var(--ink);background:var(--paper)}
+.tabs{position:relative;display:flex;gap:.125rem;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gutter)*-1);padding:.4rem var(--gutter);scroll-padding-inline:var(--gutter)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:.4rem .65rem;border-radius:.5rem;font-size:.9375rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:var(--paper-shade)}
+.tabs a[aria-current]{background:var(--ink);color:var(--paper)}
+.none{display:grid;gap:.75rem;justify-items:start;margin-top:1.5rem;padding:1rem 1.125rem;border:3px solid var(--ink);background:var(--sheet)}
+
+/* The ID shows the kind: a bare number is one-time, a pill is monthly, a box is a bundle */
+.id{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:.95;font-variant-numeric:tabular-nums;justify-self:start}
+.id.m,.id.b{padding:.3rem .45rem .32rem;background:var(--ink);color:var(--paper);font-size:1.125rem;line-height:1}
+.id.m{padding-inline:.6rem;border-radius:99rem}
+
+/* Services: sections and listings */
+.sec{padding-top:2.5rem;scroll-margin-top:calc(var(--stick) - 2rem)}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .9rem;padding-top:.75rem;border-top:8px solid var(--ink)}
+.sec-ico{grid-row:1/span 2;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:.75rem;background:var(--ink);color:var(--paper)}
+.sec-ico .ico{width:2rem;height:2rem}
+.sec-head h2{font-size:clamp(2.25rem,8vw,3.25rem);line-height:.92;letter-spacing:-.018em}
+.sec-head p{font-size:.9375rem;font-weight:500;line-height:1.35;text-wrap:pretty}
+.list{margin-top:.5rem}
+@media(min-width:58rem){.list{columns:2;column-gap:3.5rem}}
+.listing{display:grid;grid-template-columns:2.3rem minmax(0,1fr) auto;column-gap:.6rem;row-gap:.3rem;align-items:start;padding:.8rem 0 .9rem;border-bottom:2px dotted var(--ink);break-inside:avoid;scroll-margin-top:var(--stick)}
+.listing .id{grid-row:1/span 2}
+.listing h3{grid-column:2;font-size:1.0625rem;font-weight:700;line-height:1.22}
+.price{grid-column:3;grid-row:1;min-width:4.75rem;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.3125rem;line-height:1.05;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.price small{display:block;margin-top:.15rem;font-family:var(--text);font-stretch:100%;font-size:.75rem;font-weight:600}
+.pbar{display:block;position:relative;width:4.75rem;height:.4rem;margin:.4rem 0 0 auto;border-radius:99rem;background:var(--paper-shade)}
+.key .pbar{width:3rem;margin:0}
+.pbar::after{content:"";position:absolute;inset-block:0;min-width:.4rem;border-radius:99rem;background:var(--ink)}
+.blurb{grid-column:2/-1;font-size:.9375rem;line-height:1.4;color:var(--ink-soft)}
+.blurb b{font-weight:650;color:var(--ink)}
+.also{grid-column:2/-1;font-size:.8125rem;line-height:1.45;color:var(--ink-soft)}
+.also a{color:var(--pen);font-weight:600}
+.list.monthly .listing{grid-template-columns:3.4rem minmax(0,1fr) auto}
+@media(min-width:48rem){.listing{grid-template-columns:2.75rem minmax(0,1fr) auto;column-gap:.75rem}}
+.is-target{outline:3px solid var(--pen);outline-offset:.4rem;border-radius:.6rem}
+.after{padding-block:2rem 3rem;font-weight:500}
+.after a{color:var(--pen);font-weight:700}
+
+/* Bundles page: boxed display ads */
+.ads{display:grid;gap:.875rem;padding-block:.5rem 3rem}
+@media(min-width:44rem){.ads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:70rem){.ads{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-items:start;gap:.7rem .625rem;padding:1rem 1rem 1.05rem;border:3px solid var(--ink);background:var(--sheet);scroll-margin-top:var(--stick)}
+.ad .id{align-self:center}
+.ad h3{align-self:center;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:.95;letter-spacing:-.01em}
+.ad>p,.ad>ul,.ad>.save,.ad>.cost{grid-column:1/-1}
+.ad .pitch{font-size:.9375rem;line-height:1.4}
+.parts{display:flex;flex-wrap:wrap;align-content:start;gap:.35rem}
+.parts a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.25rem .6rem;border:2px solid var(--ink);border-radius:99rem;font-size:.8125rem;font-weight:600;line-height:1.25;text-decoration:none}
+.parts a:hover{background:var(--ink);color:var(--paper)}
+.parts b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:.9375rem}
+.parts .all{padding:.25rem 0;font-size:.875rem;font-weight:600}
+.ad.wide{grid-column:1/-1}
+.ad.wide .pitch{max-width:44rem}
+
+/* How it works: cards and terms */
+.cards{display:grid;gap:.875rem}
+@media(min-width:48rem){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:grid;align-content:start;gap:.5rem;padding:1.1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--paper)}
+.card .ico{width:2.5rem;height:2.5rem;color:var(--pen)}
+.card h3{font-size:1.5rem;line-height:1}
+.card p{font-size:.9375rem;line-height:1.4}
+.terms{display:grid;gap:.7rem;max-width:46rem;padding-left:1.2rem;list-style:disc;font-size:1rem;line-height:1.4}
+
+/* Book a call */
+.demo{max-width:46rem;margin-bottom:1.25rem;padding:.75rem .9rem;border:2px dashed var(--pen);border-radius:.5rem;background:var(--sheet);font-size:.9375rem}
+.booker{display:grid;gap:1rem;align-items:start}
+@media(min-width:62rem){.booker{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem}}
+.panel{padding:1.1rem;border:3px solid var(--ink);border-radius:.75rem;background:var(--sheet)}
+.bk-pick{display:grid;gap:1.5rem}
+.step-h{display:flex;align-items:baseline;gap:.45rem;font-size:1.625rem;line-height:1}
+.step-h i{font-style:normal;color:var(--pen)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.9rem}
+.cal-title{font-size:1.375rem;line-height:1}
+.cal-nav{display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:3px solid var(--ink);border-radius:.5rem;background:var(--sheet);cursor:pointer}
+.cal-nav:hover{background:var(--paper)}
+.cal-nav:disabled{opacity:.3;cursor:default;background:var(--sheet)}
+.cal-nav .ico{width:1.1rem;height:1.1rem}
+.cal-dow,.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.cal-dow{margin-top:.8rem;font-size:.75rem;font-weight:700;text-align:center;color:var(--ink-soft)}
+.cal-grid{margin-top:.4rem}
+.day{display:grid;place-items:center;min-height:2.6rem;padding:0;border:2px solid transparent;border-radius:.5rem;background:transparent;font-size:1rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.day.off{opacity:.5}
+button.day{border-color:var(--ink);background:var(--paper);color:var(--ink);font-weight:700;cursor:pointer}
+button.day:hover{background:var(--paper-shade)}
+button.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.day.today{box-shadow:inset 0 -.25rem 0 var(--pen)}
+.slot-day{margin-top:.75rem;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-top:.6rem}
+@media(min-width:30rem){.slots{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.slot{min-height:2.75rem;padding:.3rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--sheet);font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.slot:hover{background:var(--paper)}
+.slot[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.slot:disabled{border-style:dashed;border-color:var(--ink-soft);background:var(--sheet);color:var(--ink-soft);opacity:.5;text-decoration:line-through;cursor:default}
+.tz{margin-top:.75rem;font-size:.8125rem;color:var(--ink-soft)}
+.bk-form{display:grid;gap:.35rem}
+.bk-form label{margin-top:.65rem;font-size:.875rem;font-weight:700}
+.bk-form label span{font-weight:500;color:var(--ink-soft)}
+.err{font-size:.8125rem;font-weight:700;color:var(--bad)}
+.inp[aria-invalid="true"]{border-color:var(--bad)}
+.picked{margin-top:.9rem;padding:.7rem .8rem;border:2px dashed var(--ink);border-radius:.5rem;font-weight:500}
+.picked.is-set{border-style:solid;background:var(--paper);font-weight:700}
+.bk-form .btn{justify-self:start;margin-top:.75rem}
+.small{font-size:.8125rem;color:var(--ink-soft)}
+.done{display:grid;gap:.9rem;justify-items:start;grid-column:1/-1;max-width:44rem}
+.done h2{font-size:clamp(2rem,7vw,3rem);line-height:.95}
+.done h2:focus{outline:0}
+.done .when{font-size:1.25rem;font-weight:700;line-height:1.25}
+.done dl{display:grid;gap:.5rem;width:100%;padding-block:.9rem;border-block:2px dotted var(--ink)}
+.done dt{font-size:.75rem;font-weight:700;color:var(--ink-soft)}
+.done dd{font-weight:500;overflow-wrap:anywhere}
+.done-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.done textarea{font-size:.875rem}
+
+/* Listing actions and details */
+.acts{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.2rem}
+.ad>.acts{grid-column:1/-1;margin-top:0}
+.pick,.tog{min-height:2rem;padding:.25rem .8rem;border:2px solid var(--ink);border-radius:99rem;background:transparent;font-size:.8125rem;font-weight:700;line-height:1.1;cursor:pointer}
+.pick:hover{background:var(--ink);color:var(--paper)}
+.pick[aria-pressed="true"]{border-color:var(--pen);background:var(--pen);color:var(--sheet)}
+.tog{padding-inline:.5rem;border-color:transparent;text-decoration:underline;text-underline-offset:.18em}
+.tog[aria-expanded="true"]{border-color:var(--ink);text-decoration:none}
+.det{grid-column:2/-1;margin-top:.2rem;padding:.65rem .8rem .75rem;border:2px solid var(--ink);background:var(--sheet);font-size:.875rem;line-height:1.4}
+.det ul{display:grid;gap:.2rem;margin-top:.25rem;padding-left:1.1rem;list-style:disc}
+.det .also{margin-top:.55rem}
+
+/* The hero's answers */
+.answers{margin-top:1rem}
+.ans-h{font-size:.9375rem;font-weight:600}
+.ans{margin-top:.45rem;border-top:2px dotted var(--ink)}
+.ans a{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:2px dotted var(--ink);text-decoration:none}
+.ans a:hover .ans-n{text-decoration:underline}
+.ans .id{font-size:1.5rem}
+.ans .id.m{padding-inline:.45rem;font-size:.875rem}
+.ans-n{font-size:.9375rem;font-weight:650;line-height:1.2}
+.ans-p{font-size:1.125rem;line-height:1.05;white-space:nowrap;text-align:right}
+.ans-p small,.pr small{display:block;font-family:var(--text);font-stretch:100%;font-size:.6875rem;font-weight:600;letter-spacing:0}
+.ans-acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.ans-acts .btn{min-height:2.5rem;padding:.4rem .9rem;font-size:.9375rem}
+
+/* My list */
+.n{display:inline-block;min-width:1.35rem;margin-left:.35rem;padding:.05rem .35rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-family:var(--text);font-stretch:100%;font-size:.75rem;font-weight:700;line-height:1.3;letter-spacing:0;text-align:center;vertical-align:middle}
+.ml{display:grid;gap:1rem;align-items:start}
+@media(min-width:62rem){.ml{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.ml-rows{margin-top:.5rem}
+.ml-row{display:grid;grid-template-columns:2.6rem minmax(0,1fr) auto 2rem;align-items:center;gap:.3rem .6rem;padding:.6rem 0;border-bottom:2px dotted var(--ink)}
+.ml-row:last-child{border-bottom:0}
+.ml-row .id{font-size:1.5rem}
+.ml-row .id.m,.ml-row .id.b{padding-inline:.45rem;font-size:.875rem}
+.ml-row.in{margin-left:.5rem;padding-left:.7rem;border-left:4px solid var(--ink)}
+.nm{font-weight:650;line-height:1.25;text-decoration:none}
+a.nm:hover{text-decoration:underline}
+.pr{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.25rem;line-height:1.05;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.rm{display:grid;place-items:center;width:2rem;height:2rem;padding:0;border:2px solid var(--ink);border-radius:50%;background:transparent;cursor:pointer}
+.rm:hover{background:var(--ink);color:var(--paper)}
+.rm .ico{width:.8rem;height:.8rem}
+.tot{display:grid;gap:.6rem;margin-top:.9rem}
+.tot div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1rem;padding-bottom:.6rem;border-bottom:2px dotted var(--ink)}
+.tot dt{font-weight:600}
+.tot dd{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:1;font-variant-numeric:tabular-nums}
+.tot dd small{font-family:var(--text);font-stretch:100%;font-size:.8125rem;font-weight:600;letter-spacing:0}
+.tot .cut dd{font-size:1.25rem;color:var(--pen)}
+.tips{display:grid;gap:.6rem;margin-top:.9rem}
+.tip{display:grid;gap:.5rem;justify-items:start;padding:.7rem .8rem;border:2px dashed var(--pen);border-radius:.5rem;font-size:.9375rem}
+.ml-sum .small{margin-top:.7rem}
+.ml-sum .done-actions{margin-top:1rem}
+.ml-sum textarea{margin-top:.6rem;font-size:.875rem}
+.bk-list{margin-top:.9rem;padding:.6rem .8rem;border:2px dashed var(--pen);border-radius:.5rem;font-size:.9375rem}
+.bk-list a{color:var(--pen);font-weight:700}
+
+/* The list follows you between pages */
+.bar{position:fixed;inset:auto 0 0;z-index:25;padding-bottom:env(safe-area-inset-bottom);border-top:3px solid var(--paper);background:var(--ink);color:var(--paper)}
+.bar-in{display:flex;align-items:center;gap:.75rem;min-height:3.75rem;padding-block:.5rem}
+.bar-t{display:grid;margin-right:auto;font-size:.9375rem;font-weight:700;line-height:1.25}
+.bar-t span{font-size:.8125rem;font-weight:500}
+.bar .btn{min-height:2.5rem;padding:.4rem .9rem;font-size:.9375rem;white-space:nowrap}
+.bar :focus-visible{outline-color:var(--paper)}
+.has-bar .foot .wrap{padding-bottom:6.5rem}
+
+/* Motion that shows something: the chart stacks up, the savings bars draw, the list bar nods */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes bump{40%{transform:translateY(-.3rem)}}
+  .bar.bump .bar-t{animation:bump .35s}
+  .histo.anim .stack i{transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
+  .histo.anim:not(.is-in) .stack i{transform:scale(0)}
+  .save.anim .sv::after{transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .save.anim .sv-bun::after{transition-delay:.18s}
+  .save.anim:not(.is-in) .sv::after{transform:scaleX(0)}
+}
+
+/* Footer */
+.foot{background:var(--ink);color:var(--paper)}
+.foot .wrap{display:grid;gap:1.75rem;padding-block:2.75rem 2rem}
+.foot h2{font-size:1.375rem;line-height:1}
+.foot ul{display:grid;gap:.45rem;margin-top:.7rem;font-weight:500}
+.foot p{max-width:24rem;margin-top:.7rem;font-size:.9375rem}
+.foot dl{display:grid;gap:.8rem;margin-top:.7rem}
+.foot dt{font-size:.8125rem;font-weight:600}
+.foot dd{margin-top:.3rem}
+.todo{display:inline-block;padding:.3rem .65rem;border:2px dashed var(--paper);font-size:.9375rem;font-weight:600}
+.fine{max-width:none!important;margin-top:0!important;padding-top:1rem;border-top:2px dotted var(--paper);font-size:.8125rem!important}
+.foot :focus-visible{outline-color:var(--paper)}
+@media(min-width:54rem){.foot .wrap{grid-template-columns:1.3fr 1fr 1.3fr}.fine{grid-column:1/-1}}
+
+/* Generated: price bars and savings bars */
+{{GEN_CSS}}
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-website" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M5 17h38M27 25h10M27 32h7"/><circle cx="11" cy="12.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="16" cy="12.5" r="1.4" fill="currentColor" stroke="none"/><rect x="11" y="23" width="11" height="11" rx="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-brand-and-print" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4"/><circle cx="16" cy="24" r="5.5" fill="currentColor" stroke="none"/><path d="M27 19h10M27 25h10M27 31h6"/></symbol>
+  <symbol id="i-local-visibility" viewBox="0 0 48 48"><path d="M24 43c8-8.5 13-15.6 13-22a13 13 0 0 0-26 0c0 6.4 5 13.5 13 22z"/><circle cx="24" cy="21" r="4.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sales" viewBox="0 0 48 48"><path d="M8 9h15l18 18-14 14L9 23z"/><circle cx="17" cy="17" r="2.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-operations" viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="33" rx="4"/><rect x="17" y="5" width="14" height="8" rx="2.5" fill="currentColor" stroke="none"/><path d="M15 23l3 3 5-6M27 23h7M15 33l3 3 5-6M27 33h7"/></symbol>
+  <symbol id="i-books" viewBox="0 0 48 48"><path d="M10 7h24a4 4 0 0 1 4 4v30H14a4 4 0 0 1-4-4z"/><path d="M10 37a4 4 0 0 1 4-4h24M17 15h14M17 22h9"/></symbol>
+  <symbol id="i-automation" viewBox="0 0 48 48"><path d="M27 4 10 27h11l-2 17 19-25H27z" fill="currentColor"/></symbol>
+  <symbol id="i-monthly" viewBox="0 0 48 48"><path d="M39 22a15 15 0 0 0-27.5-7M9 26a15 15 0 0 0 27.5 7M10 6v9h9M38 42v-9h-9"/></symbol>
+  <symbol id="i-bundle" viewBox="0 0 48 48"><path d="M24 5l17 8v22l-17 8-17-8V13z"/><path d="M7 13l17 8 17-8M24 21v22"/></symbol>
+  <symbol id="i-call" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M14 18h20M14 25h12"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 48 48"><path d="M12 5h17l9 9v26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/><path d="M28 5v10h10M16 24h16M16 31h16M16 37h9"/></symbol>
+  <symbol id="i-deposit" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 7a17 17 0 0 1 0 34z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="8"/><path d="M23 24h20M36 24v7M42 24v5"/></symbol>
+  <symbol id="i-approve" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M15 24.5l6.5 6.5L34 18"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M24 13.5l2.3 4.7 5.2.7-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.7z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-search" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 48 48"><path d="M7 13h34M7 24h34M7 35h34"/></symbol>
+  <symbol id="i-close" viewBox="0 0 48 48"><path d="M10 10l28 28M38 10L10 38"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16"/></symbol>
+  <symbol id="i-next" viewBox="0 0 48 48"><path d="M18 8l16 16-16 16"/></symbol>
+</svg>
+
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#home" aria-label="Impact Business Solutions, home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="16" r="5.5" fill="currentColor"/></svg>
+      <span class="brand-name"><b class="d">Impact</b><span>Business Solutions</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#bundles" data-nav="bundles">Bundles</a>
+      <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+      <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
+    </nav>
+    <a class="btn y" href="#book">Book a call</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
+      <span class="vh">Menu</span>
+    </button>
+  </div>
+  <nav class="menu d" id="menu" aria-label="Menu" hidden>
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#services" data-nav="services">Services</a>
+    <a href="#bundles" data-nav="bundles">Bundles</a>
+    <a href="#how-it-works" data-nav="how-it-works">How it works</a>
+    <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
+    <a href="#book" data-nav="book">Book a call</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- Home -->
+<section class="view is-on" id="home" data-view>
+  <div class="hero">
+    <div class="wrap hero-top">
+      <h1 class="d"><span>Name the problem.</span> <span>See the price.</span></h1>
+      <div class="hero-sub">
+        <p class="lede">Impact Business Solutions fixes what slows a small business down. All {{N_SERVICES}} services and {{N_BUNDLES}} bundles are listed with what you get and a starter price.</p>
+        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#book">Book a call</a></p>
+      </div>
+      <div class="finder">
+        <label class="d ask" for="find-q">What’s getting in your way?</label>
+        <form class="find-row" id="find" role="search">
+          <input class="inp" id="find-q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Such as missed calls">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div class="answers" id="answers" hidden>
+          <p class="ans-h" id="ans-h" role="status"></p>
+          <ul class="ans" id="ans"></ul>
+          <p class="ans-acts"><a class="btn" id="ans-all" href="#services">See all in Services</a><button class="btn alt" id="ans-clear" type="button">Clear</button></p>
+        </div>
+        <div class="starts" id="starts">
+          <p id="starts-label">Or start with a common one</p>
+          <ul class="chips" aria-labelledby="starts-label">
+{{CHIPS}}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="field" id="field"><p class="hint" aria-hidden="true">Tap or click the dots</p></div>
+  </div>
+
+  <div class="band b-areas">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="d">Browse by area</h2>
+        <p>{{N_SERVICES}} services in seven areas. Each dot is a one-time service, and each blue pill is a monthly one.</p>
+      </div>
+      <ul class="areas">
+{{AREA_TILES}}
+      </ul>
+    </div>
+  </div>
+
+  <div class="band sheet b-costs">
+    <div class="wrap split">
+      <div class="band-head">
+        <h2 class="d">What it costs to start</h2>
+        <p>{{HISTO_FACT}}</p>
+        <p><a class="btn alt" href="#services">See every price</a></p>
+      </div>
+{{HISTO}}
+    </div>
+  </div>
+
+  <div class="band ink">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="d">Start with a bundle</h2>
+        <p>Listed services sold together for 10–20% less than buying each one.</p>
+      </div>
+      <ul class="minis">
+{{HOME_BUNDLES}}
+      </ul>
+      <p class="more"><a class="btn y" href="#bundles">See all {{N_BUNDLES}} bundles</a></p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 class="d">How it works</h2>
+        <p>From the first call to the finished work.</p>
+      </div>
+{{FLOW}}
+      <p class="more"><a class="btn alt" href="#how-it-works">More on how it works</a></p>
+    </div>
+  </div>
+
+  <div class="band pen">
+    <div class="wrap cta-band">
+      <div>
+        <h2 class="d">Start with a 15 to 20 minute call</h2>
+        <p>Tell us what’s getting in your way. We follow up with a written quote.</p>
+      </div>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="view" id="services" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">Services</h1>
+      <p>All {{N_SERVICES}}, grouped by area. Search by the problem you have, or jump to an area.</p>
+      <form class="search" id="search" role="search">
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="vh" for="q">Search services</label>
+        <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" placeholder="Type a problem or a service">
+        <span class="count" id="q-count" role="status" aria-live="polite"></span>
+        <button class="clear" id="q-clear" type="button" hidden>Clear</button>
+      </form>
+      <p class="hits" id="hits" hidden></p>
+      <ul class="key" aria-label="How to read the list">
+        <li><span class="id">23</span> A number is a one-time service, paid once.</li>
+        <li><span class="id m">M3</span> M is a monthly service, billed monthly.</li>
+        <li><span class="pbar pb-key" aria-hidden="true"></span> The bar under a price shows how it compares with the rest.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="index" id="index">
+    <div class="wrap">
+      <nav class="tabs" id="tabs" aria-label="Areas">
+{{TABS}}
+      </nav>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="none" id="none" hidden>
+      <p><b>Nothing matches “<span id="none-term"></span>”.</b> Try one plain word, such as invoices, reviews or website.</p>
+      <button class="clear" id="none-clear" type="button">Clear the search</button>
+    </div>
+
+{{AREAS}}
+
+{{MONTHLY}}
+    <p class="after">Buying several? <a href="#bundles">Bundles</a> take 10–20% off.</p>
+  </div>
+</section>
+
+<!-- Bundles -->
+<section class="view" id="bundles" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">Bundles</h1>
+      <p>Listed services sold together for 10–20% less than buying each one. Every part is also listed on its own.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="ads">
+{{ADS}}
+    </ul>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="view" id="how-it-works" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">How it works</h1>
+      <p>From the first call to the finished work, in four steps.</p>
+    </div>
+  </div>
+  <div class="wrap pad">
+{{FLOW}}
+  </div>
+  <div class="band sheet">
+    <div class="wrap">
+      <div class="band-head"><h2 class="d">What stays yours</h2></div>
+      <ul class="cards">
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg><h3 class="d">Your accounts</h3><p>Forms, booking, payments, email lists, analytics and ad accounts are set up in your name and belong to you.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-approve"/></svg><h3 class="d">Your approval</h3><p>Nothing is published, printed or sent until you approve the final wording.</p></li>
+        <li class="card"><svg class="ico" aria-hidden="true"><use href="#i-voice"/></svg><h3 class="d">Your customers’ words</h3><p>Reviews and testimonials come from your real customers. We never write them for you.</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="band ink">
+    <div class="wrap">
+      <div class="band-head"><h2 class="d">Good to know</h2></div>
+      <ul class="terms">
+        <li>Prices are starter ranges in US dollars. Your written quote gives the exact price.</li>
+        <li>The smallest one-time order is $100.</li>
+        <li>Monthly services include a set number of hours. Work beyond that is quoted as a one-time service.</li>
+        <li>Domain, hosting, software, printing and ad spend are billed separately, at cost or with a 10–20% markup shown on your quote.</li>
+        <li>Tax filing and legal review stay with your CPA or attorney.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="band pen">
+    <div class="wrap cta-band">
+      <div>
+        <h2 class="d">Ready to talk it through?</h2>
+        <p>Pick a time for a 15 to 20 minute call.</p>
+      </div>
+      <a class="btn" href="#book">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<!-- My list -->
+<section class="view" id="my-list" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">My list</h1>
+      <p>Pick services and see a starter price for the lot. Bundles are applied for you. Bring the list to your call.</p>
+    </div>
+  </div>
+  <div class="wrap pad">
+    <div class="panel" id="ml-empty">
+      <p><b>Your list is empty.</b> Add services from the Services page, or start from a bundle.</p>
+      <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#bundles">See bundles</a></p>
+    </div>
+    <div class="ml" id="ml" hidden>
+      <div class="panel">
+        <h2 class="d step-h" id="ml-count"></h2>
+        <ul class="ml-rows" id="ml-rows"></ul>
+      </div>
+      <div class="panel ml-sum">
+        <h2 class="d step-h">Starter price</h2>
+        <dl class="tot" id="ml-tot"></dl>
+        <p class="small" id="ml-min" hidden>The smallest one-time order is $100.</p>
+        <p class="small">Starter ranges in US dollars. Your written quote gives the exact price.</p>
+        <ul class="tips" id="ml-tips"></ul>
+        <div class="done-actions">
+          <a class="btn" href="#book">Book a call about this list</a>
+          <button class="btn alt" id="ml-copy" type="button">Copy the list</button>
+          <button class="btn alt" id="ml-clear" type="button">Clear the list</button>
+        </div>
+        <p class="small" id="ml-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
+        <textarea class="inp" id="ml-copy-text" rows="6" readonly hidden aria-label="My list"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Book a call -->
+<section class="view" id="book" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">Book a call</h1>
+      <p>Pick a time for a 15 to 20 minute call. Tell us what’s getting in your way, and we follow up with a written quote.</p>
+    </div>
+  </div>
+  <div class="wrap pad">
+    <p class="demo"><b>This calendar is a demo.</b> The times are examples, and nothing is sent when you book.</p>
+    <div class="booker">
+      <div class="panel bk-pick" id="bk-pick">
+        <div>
+          <h2 class="d step-h"><i>1.</i> Pick a day</h2>
+          <div class="cal-head">
+            <button class="cal-nav" id="cal-prev" type="button" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
+            <p class="d cal-title" id="cal-title" aria-live="polite"></p>
+            <button class="cal-nav" id="cal-next" type="button" aria-label="Next month"><svg class="ico" aria-hidden="true"><use href="#i-next"/></svg></button>
+          </div>
+          <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <div class="cal-grid" id="cal-grid" role="group" aria-labelledby="cal-title"></div>
+        </div>
+        <div>
+          <h2 class="d step-h"><i>2.</i> Pick a time</h2>
+          <p class="slot-day" id="slot-day"></p>
+          <div class="slots" id="slots" role="group" aria-labelledby="slot-day"></div>
+          <p class="tz" id="tz"></p>
+        </div>
+      </div>
+
+      <form class="panel bk-form" id="bk-form" novalidate>
+        <h2 class="d step-h"><i>3.</i> Your details</h2>
+        <label for="bk-name">Your name</label>
+        <input class="inp" id="bk-name" type="text" autocomplete="name" aria-describedby="bk-name-err">
+        <p class="err" id="bk-name-err" hidden>Enter your name.</p>
+        <label for="bk-biz">Business name <span>(optional)</span></label>
+        <input class="inp" id="bk-biz" type="text" autocomplete="organization">
+        <label for="bk-email">Email</label>
+        <input class="inp" id="bk-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="bk-email-err">
+        <p class="err" id="bk-email-err" hidden>Enter an email address, such as name@example.com.</p>
+        <label for="bk-note">What’s getting in your way? <span>(optional)</span></label>
+        <textarea class="inp" id="bk-note" rows="3"></textarea>
+        <p class="bk-list" id="bk-list" hidden></p>
+        <p class="picked" id="bk-picked" aria-live="polite"></p>
+        <p class="err" id="bk-time-err" hidden>Pick a time first.</p>
+        <button class="btn" type="submit">Book this time</button>
+        <p class="small">Demo only. Nothing is sent.</p>
+      </form>
+
+      <div class="panel done" id="bk-done" hidden>
+        <span class="saved">Demo booking</span>
+        <h2 class="d" id="bk-done-h" tabindex="-1">Booked in demo mode</h2>
+        <p class="when" id="bk-when"></p>
+        <dl id="bk-facts"></dl>
+        <p>This calendar is a demo, so nothing was sent and no call is scheduled. The details are saved in this browser only.</p>
+        <div class="done-actions">
+          <button class="btn" id="bk-copy" type="button">Copy the details</button>
+          <button class="btn alt" id="bk-cancel" type="button">Cancel and pick again</button>
+        </div>
+        <p class="small" id="bk-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
+        <textarea class="inp" id="bk-copy-text" rows="6" readonly hidden aria-label="Booking details"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2 class="d">Impact Business Solutions</h2>
+      <p>{{N_SERVICES}} services and {{N_BUNDLES}} bundles for small businesses, each with a starter price.</p>
+    </div>
+    <div>
+      <h2 class="d">Pages</h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#bundles">Bundles</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#my-list">My list</a></li>
+        <li><a href="#book">Book a call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="d">Contact</h2>
+      <dl>
+        <div><dt>Phone</dt><dd><span class="todo">[Phone number: to be added]</span></dd></div>
+        <div><dt>Email</dt><dd><span class="todo">[Email address: to be added]</span></dd></div>
+      </dl>
+    </div>
+    <p class="fine">Starter prices in US dollars as of {{AS_OF}}.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap bar-in">
+    <p class="bar-t"><b id="bar-n"></b><span id="bar-p"></span></p>
+    <a class="btn y" href="#my-list">View my list</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  function $(id){return document.getElementById(id);}
+  function all(sel,ctx){return [].slice.call((ctx||document).querySelectorAll(sel));}
+  var calm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var head=$('head'),index=$('index');
+
+  /* ---------- Search ---------- */
+  var q=$('q'),count=$('q-count'),clear=$('q-clear'),none=$('none'),noneTerm=$('none-term'),hits=$('hits');
+  var tabs=$('tabs'),tabLinks=all('a',tabs);
+  var items=all('.listing[data-hay]'),groups=all('[data-group]'),ads=all('.ad[data-hay]');
+
+  function norm(s){
+    return s.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').trim();
+  }
+
+  /* Show only the listings that contain every word typed. */
+  function apply(){
+    var term=norm(q.value);
+    var words=term?term.split(/\s+/):[];
+    var shown=0;
+    function has(el){
+      var hay=el.getAttribute('data-hay');
+      return words.every(function(w){return hay.indexOf(w)!==-1;});
+    }
+    items.forEach(function(el){
+      var ok=has(el);
+      el.hidden=!ok;
+      if(ok){shown++;}
+    });
+    groups.forEach(function(g){
+      var any=!!g.querySelector('.listing:not([hidden])');
+      g.hidden=!any;
+      var link=tabs.querySelector('a[href="#'+g.id+'"]');
+      if(link){link.hidden=!any;}
+    });
+    var active=words.length>0;
+    count.innerHTML=active?(shown+' of '+items.length+'<span class="vh"> services shown</span>'):'';
+    clear.hidden=!active;
+    none.hidden=!(active&&shown===0);
+    index.hidden=active&&shown===0;
+    noneTerm.textContent=q.value.trim();
+    var links=active?ads.filter(has).map(function(ad){
+      return '<a href="#'+ad.id+'">'+ad.getAttribute('data-label')+'</a>';
+    }):[];
+    hits.hidden=links.length===0;
+    hits.innerHTML=links.length?('Bundles that match: '+links.join(', ')):'';
+  }
+
+  function search(term){
+    q.value=term;
+    apply();
+    if(location.hash==='#services'){route();window.scrollTo(0,0);}else{location.hash='#services';}
+  }
+  function resetSearch(){q.value='';apply();q.focus();}
+
+  q.addEventListener('input',apply);
+  $('search').addEventListener('submit',function(e){e.preventDefault();q.blur();});
+  clear.addEventListener('click',resetSearch);
+  $('none-clear').addEventListener('click',resetSearch);
+
+  /* ---------- The hero answers: name the problem, see the price ---------- */
+  var findQ=$('find-q'),answers=$('answers'),starts=$('starts'),ansAll=$('ans-all'),picNow;
+  function picture(key){
+    if(key===picNow){return;}
+    picNow=key;window.__ibsPicture=key;
+    try{document.dispatchEvent(new CustomEvent('ibs:picture',{detail:key}));}catch(e){}
+  }
+  function answer(){
+    var term=norm(findQ.value),ws=term?term.split(/\s+/):[];
+    if(!ws.length){answers.hidden=true;starts.hidden=false;picture(null);return;}
+    var hit=items.filter(function(el){
+      var hay=el.getAttribute('data-hay');
+      return ws.every(function(w){return hay.indexOf(w)!==-1;});
+    });
+    var n=hit.length;
+    $('ans-h').textContent=n?(n+(n===1?' service matches.':' services match.')+(n>3?' The first three:':''))
+      :('Nothing matches \u201c'+findQ.value.trim()+'\u201d. Try one plain word, such as invoices.');
+    $('ans').innerHTML=hit.slice(0,3).map(function(el){
+      var s=svc[el.getAttribute('data-key')];
+      return '<li><a href="#'+el.id+'">'+idHtml(s.key)+'<span class="ans-n">'+esc(s.name)+'</span><span class="ans-p d">'+range(s.lo,s.hi)+per(s)+'</span></a></li>';
+    }).join('');
+    ansAll.hidden=n<=3;
+    ansAll.textContent='See all '+n+' in Services';
+    answers.hidden=false;starts.hidden=true;
+    picture(n?svc[hit[0].getAttribute('data-key')].area:null);
+  }
+  var ansTimer=0;
+  findQ.addEventListener('input',function(){clearTimeout(ansTimer);ansTimer=setTimeout(answer,140);});
+  $('find').addEventListener('submit',function(e){e.preventDefault();search(findQ.value.trim());});
+  ansAll.addEventListener('click',function(e){e.preventDefault();search(findQ.value.trim());});
+  $('ans-clear').addEventListener('click',function(){
+    findQ.value='';answer();
+    try{findQ.focus({preventScroll:true});}catch(e){}
+  });
+  all('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      findQ.value=c.getAttribute('data-q');
+      answer();
+      /* On a phone the dot field sits above the search: bring the field and the answer into view together. */
+      var f=$('field').getBoundingClientRect(),h=head.querySelector('.head-in').offsetHeight;
+      if(f.top<h||answers.getBoundingClientRect().bottom>window.innerHeight){
+        window.scrollTo({top:Math.max(0,f.top+window.pageYOffset-h),behavior:calm?'auto':'smooth'});
+      }
+      var first=$('ans').querySelector('a')||$('ans-clear');
+      try{first.focus({preventScroll:true});}catch(e){}
+    });
+  });
+
+  /* ---------- Catalog, read from the page ---------- */
+  var svc={},order=[];
+  items.forEach(function(el){
+    var k=el.getAttribute('data-key');
+    svc[k]={key:k,el:el,name:el.querySelector('h3').textContent,lo:+el.getAttribute('data-lo'),hi:+el.getAttribute('data-hi'),
+      monthly:k.charAt(0)==='M',area:el.closest('[data-group]').id};
+    order.push(k);
+  });
+  var bundles=ads.filter(function(a){return a.hasAttribute('data-parts');}).map(function(a){
+    var label=a.getAttribute('data-label'),cut=label.indexOf(' ');
+    return {id:a.id,tag:label.slice(0,cut),name:label.slice(cut+1),parts:a.getAttribute('data-parts').split(' '),
+      lo:+a.getAttribute('data-lo'),hi:+a.getAttribute('data-hi'),slo:+a.getAttribute('data-slo'),shi:+a.getAttribute('data-shi'),
+      monthly:a.hasAttribute('data-monthly')};
+  });
+  var bySaving=bundles.slice().sort(function(a,b){return (b.shi-b.hi)-(a.shi-a.hi);});
+  function bundleById(id){
+    for(var i=0;i<bundles.length;i++){if(bundles[i].id===id){return bundles[i];}}
+    return null;
+  }
+  function money(n){return '$'+n.toLocaleString('en-US');}
+  function range(lo,hi){return money(lo)+'\u2013'+money(hi);}
+  function per(s){return s.monthly?'<small> a month</small>':'';}
+  function idHtml(k){
+    var c=k.charAt(0);
+    return '<span class="id'+(c==='M'?' m':c==='B'?' b':'')+'">'+k+'</span>';
+  }
+
+  /* ---------- My list: a running starter price, with bundles applied ---------- */
+  var LIST_KEY='ibs-list',list=[],bar=$('bar');
+  function onList(k){return list.indexOf(k)!==-1;}
+  /* A bundle applies when every part is on the list. A service counts toward one bundle only, the bigger saving first. */
+  function plan(){
+    var used={},applied=[],tips=[];
+    bySaving.forEach(function(b){
+      if(b.parts.every(function(p){return onList(p)&&!used[p];})){
+        applied.push(b);
+        b.parts.forEach(function(p){used[p]=1;});
+      }
+    });
+    var rest=list.filter(function(k){return !used[k];});
+    var t={one:[0,0],mon:[0,0],cutOne:[0,0],cutMon:[0,0]};
+    applied.forEach(function(b){
+      var a=b.monthly?t.mon:t.one,c=b.monthly?t.cutMon:t.cutOne;
+      a[0]+=b.lo;a[1]+=b.hi;c[0]+=b.slo-b.lo;c[1]+=b.shi-b.hi;
+    });
+    rest.forEach(function(k){
+      var s=svc[k],a=s.monthly?t.mon:t.one;
+      a[0]+=s.lo;a[1]+=s.hi;
+    });
+    bundles.forEach(function(b){
+      if(applied.indexOf(b)!==-1){return;}
+      var missing=b.parts.filter(function(p){return !onList(p);});
+      var free=b.parts.filter(function(p){return onList(p)&&!used[p];});
+      if(missing.length===1&&free.length===b.parts.length-1){tips.push({b:b,add:missing[0]});}
+    });
+    return {applied:applied,rest:rest,t:t,tips:tips};
+  }
+  function priceLine(t){
+    var parts=[];
+    if(t.one[1]){parts.push(range(t.one[0],t.one[1]));}
+    if(t.mon[1]){parts.push(range(t.mon[0],t.mon[1])+' a month');}
+    return parts.join(' and ');
+  }
+  function listLines(p){
+    p=p||plan();
+    var lines=[];
+    p.applied.forEach(function(b){
+      lines.push(b.tag+' '+b.name+' bundle ('+b.parts.join(', ')+'): '+range(b.lo,b.hi)+(b.monthly?' a month':''));
+    });
+    p.rest.forEach(function(k){
+      var s=svc[k];
+      lines.push(k+' '+s.name+': '+range(s.lo,s.hi)+(s.monthly?' a month':''));
+    });
+    return lines;
+  }
+  function row(k,inBundle){
+    var s=svc[k];
+    return '<li class="ml-row'+(inBundle?' in':'')+'">'+idHtml(k)+'<a class="nm" href="#'+s.el.id+'">'+esc(s.name)+'</a>'+
+      '<span class="pr">'+(inBundle?'':range(s.lo,s.hi)+per(s))+'</span>'+
+      '<button class="rm" type="button" data-drop="'+k+'" aria-label="Remove '+esc(s.name)+'"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></li>';
+  }
+  function drawBar(){
+    var show=list.length>0&&(!shownView||shownView.id!=='my-list');
+    bar.hidden=!show;
+    root.classList.toggle('has-bar',show);
+  }
+  function drawBookList(p){
+    var el=$('bk-list'),n=list.length;
+    el.hidden=!n;
+    if(n){
+      p=p||plan();
+      el.innerHTML='Your list comes with this booking: '+n+(n===1?' service':' services')+', '+priceLine(p.t)+'. <a href="#my-list">Edit the list</a>';
+    }
+  }
+  function drawList(bump){
+    var p=plan(),n=list.length,count=n+(n===1?' service':' services'),t=p.t;
+    all('[data-pick]').forEach(function(b){
+      var on=onList(b.getAttribute('data-pick'));
+      b.setAttribute('aria-pressed',String(on));
+      b.firstChild.textContent=on?'On my list':'Add to my list';
+    });
+    all('[data-bundle]').forEach(function(b){
+      var on=bundleById(b.getAttribute('data-bundle')).parts.every(onList);
+      b.setAttribute('aria-pressed',String(on));
+      b.firstChild.textContent=on?'On my list':'Add all to my list';
+    });
+    all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
+    $('bar-n').textContent=count+' on my list';
+    $('bar-p').textContent=priceLine(t);
+    drawBar();
+    if(bump&&n){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
+    $('ml-empty').hidden=n>0;
+    $('ml').hidden=!n;
+    $('ml-count').textContent=count;
+    var rows='';
+    p.applied.forEach(function(b){
+      rows+='<li class="ml-row ml-b">'+idHtml(b.tag)+'<a class="nm" href="#'+b.id+'">'+esc(b.name)+' bundle</a><span class="pr">'+range(b.lo,b.hi)+
+        '<small>'+(b.monthly?'a month, ':'')+'instead of '+range(b.slo,b.shi)+'</small></span><span></span></li>';
+      b.parts.forEach(function(k){rows+=row(k,true);});
+    });
+    p.rest.forEach(function(k){rows+=row(k,false);});
+    $('ml-rows').innerHTML=rows;
+    var tot='',cut=[];
+    if(t.one[1]){tot+='<div><dt>One-time</dt><dd>'+range(t.one[0],t.one[1])+'</dd></div>';}
+    if(t.mon[1]){tot+='<div><dt>Monthly</dt><dd>'+range(t.mon[0],t.mon[1])+'<small> a month</small></dd></div>';}
+    if(t.cutOne[1]){cut.push(range(t.cutOne[0],t.cutOne[1]));}
+    if(t.cutMon[1]){cut.push(range(t.cutMon[0],t.cutMon[1])+' a month');}
+    if(cut.length){tot+='<div class="cut"><dt>Bundle savings, already taken off</dt><dd>'+cut.join(' and ')+'</dd></div>';}
+    $('ml-tot').innerHTML=tot;
+    $('ml-min').hidden=!(t.one[0]>0&&t.one[0]<100);
+    $('ml-tips').innerHTML=p.tips.map(function(tip){
+      var s=svc[tip.add],b=tip.b;
+      return '<li class="tip"><span>Add <b>'+tip.add+' '+esc(s.name)+'</b> ('+range(s.lo,s.hi)+(s.monthly?' a month':'')+') to complete the <b>'+esc(b.name)+
+        '</b> bundle. Together they cost '+range(b.lo,b.hi)+' instead of '+range(b.slo,b.shi)+(b.monthly?' a month':'')+'.</span>'+
+        '<button class="pick" type="button" data-pick="'+tip.add+'" aria-pressed="false"><span>Add to my list</span><span class="vh">: '+esc(s.name)+'</span></button></li>';
+    }).join('');
+    $('ml-copy').textContent='Copy the list';
+    $('ml-copy-note').hidden=true;
+    $('ml-copy-text').hidden=true;
+    drawBookList(p);
+  }
+  function setList(keys,bump){
+    list=keys.filter(function(k,i){return svc[k]&&keys.indexOf(k)===i;}).sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
+    try{localStorage.setItem(LIST_KEY,JSON.stringify(list));}catch(e){}
+    drawList(bump);
+  }
+  function copyOut(text,btn,note,box){
+    function fallback(){
+      box.value=text;box.hidden=false;note.hidden=false;
+      box.focus();box.select();
+    }
+    try{
+      navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';},fallback);
+    }catch(err){fallback();}
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest){return;}
+    var b=e.target.closest('[data-pick]'),k;
+    if(b){
+      k=b.getAttribute('data-pick');
+      setList(onList(k)?list.filter(function(x){return x!==k;}):list.concat(k),true);
+      return;
+    }
+    b=e.target.closest('[data-bundle]');
+    if(b){
+      var parts=bundleById(b.getAttribute('data-bundle')).parts;
+      setList(parts.every(onList)?list.filter(function(x){return parts.indexOf(x)===-1;}):list.concat(parts),true);
+      return;
+    }
+    b=e.target.closest('[data-drop]');
+    if(b){
+      var at=all('.rm').indexOf(b);
+      k=b.getAttribute('data-drop');
+      setList(list.filter(function(x){return x!==k;}));
+      var left=all('.rm'),next=left[Math.min(at,left.length-1)]||$('my-list').querySelector('h1');
+      try{next.focus();}catch(err){}
+      return;
+    }
+    b=e.target.closest('.tog');
+    if(b){
+      var open=b.getAttribute('aria-expanded')!=='true';
+      b.setAttribute('aria-expanded',String(open));
+      $(b.getAttribute('aria-controls')).hidden=!open;
+    }
+  });
+  $('ml-copy').addEventListener('click',function(){
+    var p=plan();
+    copyOut(['My list from Impact Business Solutions (starter prices)'].concat(listLines(p),['Total: '+priceLine(p.t)]).join('\n'),this,$('ml-copy-note'),$('ml-copy-text'));
+  });
+  $('ml-clear').addEventListener('click',function(){
+    setList([]);
+    try{$('my-list').querySelector('h1').focus();}catch(e){}
+  });
+
+  /* ---------- Menu ---------- */
+  var menu=$('menu'),menuBtn=$('menu-btn');
+  function setMenu(open){
+    menu.hidden=!open;
+    menuBtn.setAttribute('aria-expanded',String(open));
+  }
+  menuBtn.addEventListener('click',function(){setMenu(menu.hidden);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus();}
+  });
+
+  /* ---------- Pages: one view at a time, routed on the hash ---------- */
+  var views=all('[data-view]'),navs=all('[data-nav]');
+  var shownView=null,flash=null,booted=false;
+
+  function measure(){
+    var h=head.querySelector('.head-in').offsetHeight;
+    var extra=(shownView&&shownView.id==='services')?index.offsetHeight:0;
+    root.style.setProperty('--head-h',h+'px');
+    root.style.setProperty('--stick',(h+extra+12)+'px');
+    return h+extra+12;
+  }
+
+  function route(){
+    var id=location.hash.replace(/^#/,'')||'home';
+    var target=document.getElementById(id);
+    var view=target&&target.closest?target.closest('[data-view]'):null;
+    if(!view){view=$('home');target=view;}
+    var changed=view!==shownView;
+    views.forEach(function(v){v.classList.toggle('is-on',v===view);});
+    shownView=view;
+    navs.forEach(function(a){
+      if(a.getAttribute('data-nav')===view.id){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    setMenu(false);
+    if(flash){flash.classList.remove('is-target');flash=null;}
+    var stick=measure();
+    if(target===view){
+      window.scrollTo({top:0,behavior:(changed||calm)?'auto':'smooth'});
+      if(changed){
+        var h1=view.querySelector('h1[tabindex]');
+        if(h1&&booted){try{h1.focus({preventScroll:true});}catch(e){h1.focus();}}
+      }
+      if(view.id==='services'){mark('');}
+    }else{
+      /* Coming from another page to an area or a service shows it in full, without an old search. */
+      if(view.id==='services'&&q.value&&(changed||target.hidden||(target.closest('[data-group]')||{}).hidden)){q.value='';apply();stick=measure();}
+      var extra=target.classList.contains('sec')?-32:0;
+      var y=target.getBoundingClientRect().top+window.pageYOffset-stick-extra;
+      window.scrollTo({top:Math.max(0,y),behavior:(changed||calm)?'auto':'smooth'});
+      if(target.classList.contains('listing')||target.classList.contains('ad')){
+        target.classList.add('is-target');
+        flash=target;
+      }
+    }
+    if(changed){
+      try{document.dispatchEvent(new CustomEvent('ibs:view',{detail:view.id}));}catch(e){}
+    }
+    drawBar();
+    booted=true;
+  }
+  window.addEventListener('hashchange',route);
+  window.addEventListener('resize',measure);
+  /* A second tap on the link for the place you are already at still scrolls there. */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a&&a.getAttribute('href')===location.hash){route();}
+  });
+
+  /* Mark the area being read in the index. */
+  var current='';
+  function mark(id){
+    if(id===current){return;}
+    current=id;
+    tabLinks.forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){
+        a.setAttribute('aria-current','location');
+        var left=a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2;
+        tabs.scrollTo({left:Math.max(0,left),behavior:calm?'auto':'smooth'});
+      }else{
+        a.removeAttribute('aria-current');
+      }
+    });
+    if(!id){tabs.scrollTo({left:0,behavior:'auto'});}
+  }
+  if('IntersectionObserver' in window){
+    /* Charts build once, the first time they are seen. */
+    var once=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('is-in');once.unobserve(e.target);}
+      });
+    },{threshold:0.35});
+    all('.histo,.save').forEach(function(el){el.classList.add('anim');once.observe(el);});
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){mark(e.target.id);}});
+    },{rootMargin:'-32% 0px -63% 0px'});
+    groups.forEach(function(g){spy.observe(g);});
+  }
+
+  /* ---------- Demo booking: works in this browser, sends nothing ---------- */
+  var KEY='ibs-demo-booking';
+  var calGrid=$('cal-grid'),calTitle=$('cal-title'),calPrev=$('cal-prev'),calNext=$('cal-next');
+  var slotsEl=$('slots'),slotDay=$('slot-day'),picked=$('bk-picked');
+  var form=$('bk-form'),pick=$('bk-pick'),done=$('bk-done');
+  var fName=$('bk-name'),fBiz=$('bk-biz'),fEmail=$('bk-email'),fNote=$('bk-note');
+  var today=new Date();today.setHours(0,0,0,0);
+  var firstDay=plus(today,1),lastDay=plus(today,56);
+  var bk={month:null,date:null,min:null};
+  var booking=null;
+
+  function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
+  function two(n){return n<10?'0'+n:''+n;}
+  function key(d){return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());}
+  function fromKey(k){var p=k.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function isOpen(d){var w=d.getDay();return w>=1&&w<=5&&d>=firstDay&&d<=lastDay;}
+  function sayDate(d){return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+  function sayTime(m){return new Date(2000,0,1,Math.floor(m/60),m%60).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});}
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+  /* Example availability: half-hour starts from 9:00 to 4:30, with a steady share shown as taken. */
+  function daySlots(k){
+    var out=[];
+    for(var m=540;m<1020;m+=30){out.push({min:m,taken:hash(k+':'+m)%100<38});}
+    return out;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+  function drawCal(){
+    var y=bk.month.getFullYear(),mo=bk.month.getMonth();
+    calTitle.textContent=bk.month.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+    var lead=new Date(y,mo,1).getDay(),n=new Date(y,mo+1,0).getDate(),html='',tk=key(today);
+    for(var b=0;b<lead;b++){html+='<span class="day"></span>';}
+    for(var d=1;d<=n;d++){
+      var date=new Date(y,mo,d),k=key(date),cls='day'+(k===tk?' today':'');
+      if(isOpen(date)){
+        html+='<button type="button" class="'+cls+'" data-date="'+k+'" aria-pressed="'+(k===bk.date)+'" aria-label="'+sayDate(date)+'">'+d+'</button>';
+      }else{
+        html+='<span class="'+cls+' off">'+d+'</span>';
+      }
+    }
+    calGrid.innerHTML=html;
+    calPrev.disabled=(y*12+mo)<=(firstDay.getFullYear()*12+firstDay.getMonth());
+    calNext.disabled=(y*12+mo)>=(lastDay.getFullYear()*12+lastDay.getMonth());
+  }
+  function drawSlots(){
+    slotDay.textContent=sayDate(fromKey(bk.date));
+    slotsEl.innerHTML=daySlots(bk.date).map(function(s){
+      var t=sayTime(s.min);
+      return s.taken
+        ?'<button type="button" class="slot" disabled aria-label="'+t+', taken">'+t+'</button>'
+        :'<button type="button" class="slot" data-min="'+s.min+'" aria-pressed="'+(s.min===bk.min)+'">'+t+'</button>';
+    }).join('');
+    drawPicked();
+  }
+  function drawPicked(){
+    var day=sayDate(fromKey(bk.date));
+    picked.textContent=bk.min==null?('Pick a time on '+day+'.'):(day+' at '+sayTime(bk.min));
+    picked.classList.toggle('is-set',bk.min!=null);
+    if(bk.min!=null){$('bk-time-err').hidden=true;}
+  }
+  function setDate(k){bk.date=k;bk.min=null;drawCal();drawSlots();}
+
+  calGrid.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-date]');
+    if(b){setDate(b.getAttribute('data-date'));}
+  });
+  slotsEl.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-min]');
+    if(!b){return;}
+    bk.min=+b.getAttribute('data-min');
+    all('button[data-min]',slotsEl).forEach(function(s){s.setAttribute('aria-pressed',String(s===b));});
+    drawPicked();
+  });
+  function turn(n){bk.month=new Date(bk.month.getFullYear(),bk.month.getMonth()+n,1);drawCal();}
+  calPrev.addEventListener('click',function(){turn(-1);});
+  calNext.addEventListener('click',function(){turn(1);});
+
+  function check(input,errId,ok){
+    $(errId).hidden=ok;
+    if(ok){input.removeAttribute('aria-invalid');}else{input.setAttribute('aria-invalid','true');}
+    return ok;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var okName=check(fName,'bk-name-err',fName.value.trim().length>0);
+    var okEmail=check(fEmail,'bk-email-err',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim()));
+    var okTime=bk.min!=null;
+    $('bk-time-err').hidden=okTime;
+    if(!okName){fName.focus();return;}
+    if(!okEmail){fEmail.focus();return;}
+    if(!okTime){slotsEl.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return;}
+    booking={date:bk.date,min:bk.min,name:fName.value.trim(),biz:fBiz.value.trim(),email:fEmail.value.trim(),note:fNote.value.trim(),list:listLines()};
+    try{localStorage.setItem(KEY,JSON.stringify(booking));}catch(err){}
+    showDone(true);
+  });
+
+  function bookingText(){
+    var lines=['Call with Impact Business Solutions (demo booking, not sent)',
+      sayDate(fromKey(booking.date))+' at '+sayTime(booking.min),
+      'Name: '+booking.name];
+    if(booking.biz){lines.push('Business: '+booking.biz);}
+    lines.push('Email: '+booking.email);
+    if(booking.note){lines.push('Notes: '+booking.note);}
+    if(booking.list&&booking.list.length){lines.push('List: '+booking.list.join('; '));}
+    return lines.join('\n');
+  }
+  function showDone(move){
+    $('bk-when').textContent=sayDate(fromKey(booking.date))+' at '+sayTime(booking.min);
+    var rows=[['Name',booking.name]];
+    if(booking.biz){rows.push(['Business',booking.biz]);}
+    rows.push(['Email',booking.email]);
+    if(booking.note){rows.push(['What’s getting in your way',booking.note]);}
+    if(booking.list&&booking.list.length){rows.push(['Your list',booking.list.join('; ')]);}
+    $('bk-facts').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('');
+    $('bk-copy').textContent='Copy the details';
+    $('bk-copy-note').hidden=true;
+    $('bk-copy-text').hidden=true;
+    pick.hidden=true;form.hidden=true;done.hidden=false;
+    if(move){
+      var top=done.getBoundingClientRect().top+window.pageYOffset-measure();
+      window.scrollTo({top:Math.max(0,top),behavior:calm?'auto':'smooth'});
+      try{$('bk-done-h').focus({preventScroll:true});}catch(err){}
+    }
+  }
+  $('bk-copy').addEventListener('click',function(){
+    copyOut(bookingText(),this,$('bk-copy-note'),$('bk-copy-text'));
+  });
+  $('bk-cancel').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY);}catch(err){}
+    booking=null;
+    done.hidden=true;pick.hidden=false;form.hidden=false;
+    bk.min=null;drawCal();drawSlots();
+  });
+
+  function startBooking(saved){
+    var d=firstDay;
+    while(!isOpen(d)){d=plus(d,1);}
+    bk.date=key(d);
+    bk.min=null;
+    if(saved&&saved.date&&isOpen(fromKey(saved.date))){
+      bk.date=saved.date;
+      if(typeof saved.min==='number'){bk.min=saved.min;}
+    }
+    var shown=fromKey(bk.date);
+    bk.month=new Date(shown.getFullYear(),shown.getMonth(),1);
+    drawCal();drawSlots();
+    var zone='';
+    try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(err){}
+    $('tz').textContent='Times are shown in your time zone'+(zone?' ('+zone.replace(/_/g,' ')+')':'')+'.';
+    try{
+      var kept=JSON.parse(localStorage.getItem(KEY)||'null');
+      if(kept&&kept.date&&typeof kept.min==='number'&&fromKey(kept.date)>=today){booking=kept;showDone(false);}
+    }catch(err){}
+  }
+
+  /* ---------- Start, keeping a viewer's place across a republish ---------- */
+  function start(kept){
+    kept=kept||{};
+    if(typeof kept.q==='string'){q.value=kept.q;}
+    var f=kept.form||{};
+    if(f.name){fName.value=f.name;}
+    if(f.biz){fBiz.value=f.biz;}
+    if(f.email){fEmail.value=f.email;}
+    if(f.note){fNote.value=f.note;}
+    if(typeof kept.find==='string'){findQ.value=kept.find;}
+    var keys=kept.list;
+    if(!keys){try{keys=JSON.parse(localStorage.getItem(LIST_KEY)||'[]');}catch(e){keys=[];}}
+    list=(keys&&keys.filter?keys:[]).filter(function(k){return svc[k];});
+    apply();
+    drawList();
+    answer();
+    startBooking(kept.bk);
+    route();
+  }
+  var hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot){
+    hot.snapshot(function(){
+      return {q:q.value,find:findQ.value,list:list,bk:{date:bk.date,min:bk.min},form:{name:fName.value,biz:fBiz.value,email:fEmail.value,note:fNote.value}};
+    });
+  }
+  if(hot&&hot.ready){hot.ready(start);}else{start(hot&&hot.data);}
+})();
+</script>
+{{THREE}}
+<script>
+{{HERO}}
+</script>
+</body>
+</html>

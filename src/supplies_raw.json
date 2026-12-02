@@ -1,0 +1,198 @@
+[
+[
+"Business phone number [Phone number: to be confirmed]",
+"1, 18, 20, 23, 24, 36, 39, 64, 70"
+],
+[
+"Business email address [Email: to be confirmed]",
+"1, 24, 48, 65"
+],
+[
+"Office hours [Hours: to be confirmed]",
+"1, 23, 24"
+],
+[
+"Confirm which towns [Client] serves (proposed, to be confirmed)",
+"1, 23, 26"
+],
+[
+"Real photos of the team, vehicles or workplace and finished jobs, with everyone's permission",
+"1, 22, 23, 27, M3, M4, M5"
+],
+[
+"A form service account in [Client]'s name (Formspree, Web3Forms or the Apps Script web app) and its form address ( form_endpoint ) [Not set yet]",
+"3, 16, 63"
+],
+[
+"A booking page link from [Client]'s own Calendly or Cal.com account ( booking_url ) [Not set yet]",
+"3"
+],
+[
+"A decision on [Client]'s own web address and email provider, registered in [Client]'s name",
+"5, 10"
+],
+[
+"Which products to sell online (up to 20) and their prices",
+"7"
+],
+[
+"Payment links from [Client]'s own Stripe or Square account ( payment_links ) [Not set yet]",
+"7, 41, 46, 66"
+],
+[
+"The seasonal offer and its price, if [Client] wants one",
+"8, 31"
+],
+[
+"A Google Analytics (GA4) property in [Client]'s name and its measurement ID ( ga4_measurement_id ) [Not set yet]",
+"9, M8"
+],
+[
+"Google Search Console for [Client]'s site and its verification code ( search_console_verification ) [Not set yet]",
+"9, 11"
+],
+[
+"One native Spanish speaker's review of the Spanish pages before launch",
+"13"
+],
+[
+"[Client]'s own logo files, if it has one (the current mark is a working mark)",
+"14, 17, 27"
+],
+[
+"A check that the FAQ answers match how [Client] works",
+"15, 35"
+],
+[
+"[Client]'s Google review link ( google_review_url ) [Not set yet]",
+"16, 25"
+],
+[
+"North Carolina [service type] license number and class, if the trade requires one (printed only once [Client] sends it) [License number and class: to be confirmed]",
+"18, 37"
+],
+[
+"Name and title for the business card [Name and title: to be added]",
+"18"
+],
+[
+"[Client]'s own customer prices, or an OK to show none",
+"19, 37, 38, 46, 56, 71"
+],
+[
+"The vehicle's year, make and model for the wrap [Vehicle year, make and model: to be confirmed]",
+"20"
+],
+[
+"Which local shows or community events [Client] will attend",
+"21"
+],
+[
+"Manager access to [Client]'s Google Business Profile, or a new profile created in [Client]'s name ( google_business_profile_url ) [Not set yet]",
+"23, 25, 26, 68, M3, M8"
+],
+[
+"Street or mailing address (Google hides the street address of a business that works at customers' homes) [Street address: to be confirmed; hidden on Google for a service-area business]",
+"24, 28, 39"
+],
+[
+"Admin access to [Client]'s Facebook, Instagram and Nextdoor pages, or an OK to create them in [Client]'s name",
+"27, 69, M4, M5"
+],
+[
+"A signup form link from [Client]'s own MailerLite or Mailchimp account ( email_signup_url ) [Not set yet]",
+"28, M7"
+],
+[
+"[Client]'s own Google Ads, Local Services and Meta ad accounts, and a monthly ad budget",
+"29"
+],
+[
+"The referral partners [Client] already knows",
+"30"
+],
+[
+"Customers who agree to an interview, each with a signed story and photo release",
+"32"
+],
+[
+"A review by [Client]'s own North Carolina attorney or CPA before use",
+"32, 37, 43, 45, 51, 52, 57, 58, 59, 60, 61, 64, 70"
+],
+[
+"A Google account in [Client]'s name for the sheets and automations",
+"33, 47, 63, 67, 71, M12"
+],
+[
+"[Client]'s current customer and lead list, if any, imported into [Client]'s own sheet (never into the template)",
+"33, 34"
+],
+[
+"A business texting provider in [Client]'s name, with its A2P 10DLC registration",
+"36, 64"
+],
+[
+"[Client]'s service plan, if it offers one: visits, price, renewal and cancellation terms",
+"40, 45"
+],
+[
+"The thank-you [Client] gives for a referral, or none [Thank-you for referrals: to be confirmed]",
+"40"
+],
+[
+"An interview on how [Client] runs its jobs, routine visits and complaints today",
+"42"
+],
+[
+"[Client]'s policy decisions for the handbook (pay periods, time off, vehicles, tools)",
+"43"
+],
+[
+"Each team member's working days and hours, entered in [Client]'s own copy",
+"44"
+],
+[
+"Sales tax registration and rates confirmed with [Client]'s CPA",
+"46, 60"
+],
+[
+"The office's recurring tasks and who does each one",
+"49, M9"
+],
+[
+"The parts and supplies [Client] stocks and current counts in the warehouse and vehicles",
+"50"
+],
+[
+"[Client]'s suppliers, account terms and price lists",
+"51"
+],
+[
+"License, vehicle, filing and insurance policy renewal dates",
+"52"
+],
+[
+"Access to [Client]'s own bookkeeping file (QuickBooks Online or Wave) and statements; the work stays in [Client]'s accounts and none of [Client]'s figures go into the template",
+"53, 54, 55, 56, 57, 58, 61, 66, 67, M10, M11"
+],
+[
+"[Client]'s choice of payroll provider and each employee's details, entered in the provider, not in the template",
+"59"
+],
+[
+"A 45-minute interview about the office's repeat tasks",
+"62"
+],
+[
+"The questions customers ask [Client] most often",
+"69, M2"
+],
+[
+"[Client]'s choice of phone answering service, if any, in [Client]'s name",
+"70"
+],
+[
+"Raw phone footage from jobs, with the customer's permission",
+"M5, M6"
+]
+]

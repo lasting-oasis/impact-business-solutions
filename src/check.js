@@ -1,0 +1,479 @@
+// Behavior checks plus one look at every page, on a phone and on a desktop.
+// Usage: node check.js <url> <out_dir>
+const { chromium } = require('/opt/npm-tools/node_modules/playwright');
+const fs = require('fs');
+
+(async () => {
+  const [url, out] = process.argv.slice(2);
+  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch({
+    executablePath: '/usr/bin/google-chrome',
+    args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
+  });
+
+  let fails = 0;
+  const errors = [];
+  const ok = (name, cond, extra) => {
+    if (!cond) fails++;
+    console.log((cond ? 'PASS  ' : 'FAIL  ') + name + (extra !== undefined ? '   [' + extra + ']' : ''));
+  };
+
+  async function open(viewport, mobile, motion, hash) {
+    const ctx = await browser.newContext({
+      viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, reducedMotion: motion,
+    });
+    const page = await ctx.newPage();
+    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    page.on('pageerror', (e) => errors.push('page: ' + e.message));
+    await page.goto(url + (hash || ''), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    return page;
+  }
+  const settle = async (page) => {
+    let last = -1;
+    for (let i = 0; i < 20; i++) {
+      const y = await page.evaluate(() => Math.round(window.pageYOffset));
+      if (y === last) return;
+      last = y;
+      await page.waitForTimeout(120);
+    }
+  };
+  const go = async (page, hash) => {
+    await page.evaluate((h) => { location.hash = h; }, hash);
+    await page.waitForTimeout(250);
+    await settle(page);
+  };
+  const viewOn = (page) => page.evaluate(() => [...document.querySelectorAll('[data-view]')]
+    .filter((v) => getComputedStyle(v).display !== 'none').map((v) => v.id).join(','));
+  const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const shown = (page, sel) => page.evaluate((s) => {
+    const el = document.querySelector(s);
+    return !!el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+  }, sel);
+  const box = (page, sel) => page.evaluate((s) => {
+    const r = document.querySelector(s).getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) };
+  }, sel);
+  const stickBottom = (page) => page.evaluate(() => {
+    const h = document.querySelector('.head-in').getBoundingClientRect().bottom;
+    const i = document.getElementById('index');
+    const on = getComputedStyle(document.getElementById('services')).display !== 'none';
+    return Math.round(on ? Math.max(h, Math.min(i.getBoundingClientRect().bottom, h + i.offsetHeight)) : h);
+  });
+  const tap = (page, sel) => page.evaluate((s) => document.querySelector(s).click(), sel);
+  const txt = async (page, sel) => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();
+  const shot = async (page, name) => { await page.screenshot({ path: `${out}/${name}.png` }); };
+  const scrollShots = async (page, prefix, max) => {
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    const vh = page.viewportSize().height;
+    const step = vh - 70;
+    let n = 0;
+    for (let y = 0; y < total - 80 && n < max; y += step, n++) {
+      await page.evaluate((to) => window.scrollTo(0, to), y);
+      await page.waitForTimeout(140);
+      await shot(page, `${prefix}${n + 1}`);
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    return { total, n };
+  };
+
+  // ---------------- Phone, motion on ----------------
+  const m = await open({ width: 390, height: 780 }, true, 'no-preference');
+  ok('phone: font loaded', await m.evaluate(() => document.fonts.check('800 20px "Bricolage Grotesque"')));
+  ok('phone: opens on Home', (await viewOn(m)) === 'home', await viewOn(m));
+  ok('hero: canvas is live', await m.evaluate(() => !!document.querySelector('#field.is-live canvas')));
+  await m.waitForTimeout(1300);
+  const paint = await m.evaluate(() => new Promise((res) => requestAnimationFrame(() => {
+    const c = document.querySelector('#field canvas');
+    if (!c) { res({ painted: 0, blue: 0 }); return; }
+    const t = document.createElement('canvas'); t.width = 200; t.height = 120;
+    const x = t.getContext('2d'); x.drawImage(c, 0, 0, 200, 120);
+    const d = x.getImageData(0, 0, 200, 120).data; let n = 0; let blue = 0;
+    for (let i = 0; i < d.length; i += 4) { if (d[i + 3] > 128) { n++; if (d[i + 2] > d[i] + 40) blue++; } }
+    res({ painted: n, blue });
+  })));
+  ok('hero: dots are drawn', paint.painted > 800, JSON.stringify(paint));
+  ok('hero: blue (ball or crest) is drawn', paint.blue > 20, paint.blue);
+  const f1 = await m.evaluate(() => new Promise((res) => requestAnimationFrame((a) => requestAnimationFrame((b) => res(b - a)))));
+  ok('hero: animating', f1 > 0 && f1 < 200, Math.round(f1) + 'ms a frame');
+  ok('phone home: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  const homeInfo = await scrollShots(m, 'm-home-', 9);
+  console.log('      phone home height', homeInfo.total, 'shots', homeInfo.n);
+  ok('chart: dots stack in once it has been seen', await m.evaluate(() => document.querySelector('.histo').classList.contains('is-in')));
+
+  // Tap the dots: a drop starts where you tap
+  await m.evaluate(() => window.scrollTo(0, 0));
+  const fb = await box(m, '#field');
+  await m.mouse.click(Math.round((fb.left + fb.right) / 2) + 60, Math.round(fb.top + (fb.bottom - fb.top) * 0.62));
+  await m.waitForTimeout(900);
+  await shot(m, 'm-hero-tap');
+
+  // Menu
+  await m.click('#menu-btn');
+  ok('menu: opens', await shown(m, '#menu'));
+  ok('menu: button says expanded', (await m.getAttribute('#menu-btn', 'aria-expanded')) === 'true');
+  await shot(m, 'm-menu');
+  await m.click('#menu a[href="#bundles"]');
+  await m.waitForTimeout(300);
+  ok('menu: link goes to Bundles', (await viewOn(m)) === 'bundles', await viewOn(m));
+  ok('menu: closes after choosing', !(await shown(m, '#menu')));
+  ok('menu: marks the current page', (await m.getAttribute('#menu a[href="#bundles"]', 'aria-current')) === 'page');
+  ok('page change: starts at the top', (await m.evaluate(() => window.pageYOffset)) === 0);
+  ok('phone bundles: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await scrollShots(m, 'm-bundles-', 4);
+
+  // Search from the home page
+  await go(m, '#home');
+  ok('back to Home', (await viewOn(m)) === 'home');
+  await m.fill('#find-q', 'invoice');
+  await m.press('#find-q', 'Enter');
+  await m.waitForTimeout(300);
+  ok('home search: lands on Services', (await viewOn(m)) === 'services', await viewOn(m));
+  ok('home search: carries the words over', (await m.inputValue('#q')) === 'invoice');
+  const c1 = await m.textContent('#q-count');
+  const vis1 = await m.evaluate(() => document.querySelectorAll('.listing:not([hidden])').length);
+  ok('search: count matches what is shown', /^\d+ of 83/.test(c1) && parseInt(c1, 10) === vis1 && vis1 > 0 && vis1 < 83, `${c1} / ${vis1} visible`);
+  ok('search: empty areas are hidden', await m.evaluate(() => [...document.querySelectorAll('[data-group]')]
+    .every((g) => g.hidden === !g.querySelector('.listing:not([hidden])'))));
+  await shot(m, 'm-search');
+  await m.fill('#q', 'zzz');
+  await m.waitForTimeout(120);
+  ok('search: says when nothing matches', await shown(m, '#none'), await m.textContent('#q-count'));
+  await shot(m, 'm-none');
+  await m.click('#none-clear');
+  ok('search: clearing shows all 83', (await m.evaluate(() => document.querySelectorAll('.listing:not([hidden])').length)) === 83);
+  ok('search: clearing empties the box', (await m.inputValue('#q')) === '');
+
+  // The hero answers in place: a starter chip, typing, and the dot picture
+  await go(m, '#home');
+  if (await shown(m, '#ans-clear')) await m.click('#ans-clear');
+  await m.evaluate(() => document.querySelector('.chip[data-q="missed calls"]').scrollIntoView({ block: 'center' }));
+  await m.waitForTimeout(200);
+  await m.click('.chip[data-q="missed calls"]');
+  await m.waitForTimeout(1900); await settle(m);
+  ok('chip: answers in the hero, starters step aside', (await viewOn(m)) === 'home' && (await shown(m, '#answers')) && !(await shown(m, '#starts'))
+    && (await m.evaluate(() => document.querySelectorAll('#ans a').length)) === 1, await txt(m, '#ans-h'));
+  ok('chip: the answer names the service and its price', /Missed-call text-back/.test(await txt(m, '#ans')) && /\$100–\$200/.test(await txt(m, '#ans')), await txt(m, '#ans'));
+  const hs = await m.evaluate(() => window.__ibsHero && window.__ibsHero.state());
+  ok('chip: the dots draw the Sales picture from overhead', !!hs && hs.key === 'sales' && hs.mix === 1, JSON.stringify(hs));
+  const fb2 = await box(m, '#field'); const ab = await box(m, '#answers');
+  ok('chip: the field and the answer are on screen together', fb2.top >= 50 && fb2.top < 220 && ab.bottom <= 780, `field top ${fb2.top}, answers bottom ${ab.bottom}`);
+  await shot(m, 'm-answer');
+  await m.click('#ans a');
+  await m.waitForTimeout(300); await settle(m);
+  ok('answer link: opens that service', (await viewOn(m)) === 'services' && (await m.evaluate(() => document.getElementById('s36').classList.contains('is-target'))));
+  await go(m, '#home');
+  await m.fill('#find-q', 'website');
+  await m.waitForTimeout(450);
+  ok('typing: shows the first three and offers the rest', (await m.evaluate(() => document.querySelectorAll('#ans a').length)) === 3 && (await shown(m, '#ans-all'))
+    && (await m.evaluate(() => window.__ibsPicture)) === 'website', await txt(m, '#ans-all'));
+  await m.click('#ans-all');
+  await m.waitForTimeout(300);
+  ok('see all: carries the words to Services', (await viewOn(m)) === 'services' && (await m.inputValue('#q')) === 'website');
+  await go(m, '#home');
+  await m.fill('#find-q', 'zzz');
+  await m.waitForTimeout(450);
+  ok('typing nonsense: says nothing matches, picture off', /Nothing matches/.test(await txt(m, '#ans-h')) && (await m.evaluate(() => window.__ibsPicture)) === null);
+  await m.click('#ans-clear');
+  await m.waitForTimeout(1300);
+  const hs2 = await m.evaluate(() => window.__ibsHero.state());
+  ok('clear: starters return and the camera comes back down', (await shown(m, '#starts')) && !(await shown(m, '#answers')) && hs2.key === null && hs2.mix === 0, JSON.stringify(hs2));
+  await go(m, '#services');
+
+  // Bundles that match, and the links between pages
+  await m.fill('#q', 'website');
+  await m.waitForTimeout(120);
+  ok('search: offers matching bundles', await shown(m, '#hits a[href="#b2"]'), await m.textContent('#hits'));
+  await m.click('#hits a[href="#b2"]');
+  await m.waitForTimeout(300); await settle(m);
+  let b = await box(m, '#b2');
+  ok('bundle link: opens Bundles at B2', (await viewOn(m)) === 'bundles' && b.top >= 40 && b.top < 500, JSON.stringify(b));
+  ok('bundle link: B2 is marked', await m.evaluate(() => document.getElementById('b2').classList.contains('is-target')));
+  await shot(m, 'm-b2-target');
+  await m.click('#b2 .parts a[href="#s1"]');
+  await m.waitForTimeout(300); await settle(m);
+  b = await box(m, '#s1');
+  let sb = await stickBottom(m);
+  ok('part link: opens Services at 1', (await viewOn(m)) === 'services' && b.top >= sb && b.top < 600, `top ${b.top}, sticky ${sb}`);
+  await shot(m, 'm-s1-target');
+  await m.fill('#q', 'invoice');
+  await go(m, '#s3');
+  b = await box(m, '#s3');
+  sb = await stickBottom(m);
+  ok('deep link: clears a search that hides the target', (await m.inputValue('#q')) === '' && (await shown(m, '#s3')) && b.top >= sb - 2 && b.top < 600, `top ${b.top}`);
+  await m.fill('#q', 'zzz');
+  ok('search: area index hides when nothing matches', !(await shown(m, '#index')));
+  await m.fill('#q', 'invoice');
+  ok('search: area index returns', await shown(m, '#index'));
+
+  // Area tile, with the old search still typed in
+  await go(m, '#home');
+  await m.evaluate(() => document.querySelector('.area[href="#books"]').scrollIntoView({ block: 'center' }));
+  await m.click('.area[href="#books"]');
+  await m.waitForTimeout(300); await settle(m);
+  b = await box(m, '#books .sec-head');
+  sb = await stickBottom(m);
+  ok('area tile: opens Services at Books', (await viewOn(m)) === 'services' && b.top >= sb - 2 && b.top < sb + 80, `head top ${b.top}, sticky ${sb}`);
+  const booksShown = await m.evaluate(() => document.querySelectorAll('#books .listing:not([hidden])').length);
+  ok('area tile: shows the whole area, not an old search', booksShown === 9 && (await m.inputValue('#q')) === '', `${booksShown} of 9 shown`);
+  await m.waitForTimeout(400);
+  ok('area index: marks Books', (await m.getAttribute('#tabs a[href="#books"]', 'aria-current')) === 'location');
+  await shot(m, 'm-books');
+  await go(m, '#monthly');
+  await shot(m, 'm-monthly');
+  await go(m, '#services');
+  await m.waitForTimeout(400);
+  ok('nav to Services: goes to the top and resets the area index', (await m.evaluate(() => window.pageYOffset)) === 0
+    && (await m.evaluate(() => !document.querySelector('#tabs a[aria-current]') && document.getElementById('tabs').scrollLeft === 0)));
+  await shot(m, 'm-services-top');
+  await go(m, '#website');
+  await shot(m, 'm-website');
+  ok('phone services: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await go(m, '#nope');
+  ok('unknown address: falls back to Home', (await viewOn(m)) === 'home');
+
+  // How it works
+  await go(m, '#how-it-works');
+  ok('phone how-it-works: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await scrollShots(m, 'm-how-', 3);
+
+  // Booking
+  await go(m, '#book');
+  ok('book: shows the calendar', (await viewOn(m)) === 'book' && (await m.textContent('#cal-title')).length > 5, await m.textContent('#cal-title'));
+  const days = await m.evaluate(() => document.querySelectorAll('#cal-grid button[data-date]').length);
+  ok('book: open days this month', days > 0, days);
+  ok('book: first open day is chosen', (await m.evaluate(() => document.querySelectorAll('#cal-grid button[aria-pressed="true"]').length)) === 1);
+  const slots = await m.evaluate(() => [document.querySelectorAll('#slots button').length, document.querySelectorAll('#slots button:disabled').length]);
+  ok('book: 16 times, some taken', slots[0] === 16 && slots[1] > 0 && slots[1] < 16, slots.join(' / '));
+  ok('phone book: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await shot(m, 'm-book-1');
+  await m.evaluate(() => document.getElementById('slot-day').scrollIntoView({ block: 'start' }));
+  await m.evaluate(() => window.scrollBy(0, -120));
+  await m.waitForTimeout(150);
+  await shot(m, 'm-book-2');
+  await m.click('#bk-form button[type="submit"]');
+  ok('book: asks for a name', (await shown(m, '#bk-name-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-name');
+  await m.fill('#bk-name', 'Maria Lopez');
+  await m.fill('#bk-email', 'maria');
+  await m.click('#bk-form button[type="submit"]');
+  ok('book: asks for a real email', (await shown(m, '#bk-email-err')) && !(await shown(m, '#bk-name-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-email');
+  await m.waitForTimeout(150);
+  await shot(m, 'm-book-errors');
+  await m.fill('#bk-email', 'maria@example.com');
+  await m.fill('#bk-biz', 'Lopez Landscaping');
+  await m.fill('#bk-note', 'Quotes take days and invoices go out late.');
+  await m.click('#bk-form button[type="submit"]');
+  ok('book: asks for a time', (await shown(m, '#bk-time-err')) && !(await shown(m, '#bk-done')));
+  // another day, then a time
+  await m.evaluate(() => document.querySelectorAll('#cal-grid button[data-date]')[2].click());
+  const dayText = await m.textContent('#slot-day');
+  ok('book: choosing a day updates the times', (await m.evaluate(() => document.querySelectorAll('#cal-grid button[aria-pressed="true"]').length)) === 1 && /^Pick a time on /.test(await m.textContent('#bk-picked')), dayText);
+  const nextOff = await m.evaluate(() => document.getElementById('cal-next').disabled);
+  const title1 = await m.textContent('#cal-title');
+  if (!nextOff) {
+    await m.evaluate(() => document.getElementById('cal-next').click());
+    const title2 = await m.textContent('#cal-title');
+    await m.evaluate(() => document.getElementById('cal-prev').click());
+    ok('book: month buttons work', title2 !== title1 && (await m.textContent('#cal-title')) === title1, `${title1} -> ${title2}`);
+  }
+  ok('book: cannot go before this month', await m.evaluate(() => {
+    const p = document.getElementById('cal-prev'); let n = 0;
+    while (!p.disabled && n < 6) { p.click(); n++; }
+    const off = p.disabled; const nx = document.getElementById('cal-next');
+    for (let i = 0; i < n; i++) nx.click();
+    return off;
+  }));
+  const slotText = await m.evaluate(() => { const s = document.querySelector('#slots button[data-min]'); s.click(); return s.textContent; });
+  ok('book: choosing a time shows it', (await m.textContent('#bk-picked')) === `${dayText} at ${slotText}` && !(await shown(m, '#bk-time-err')), await m.textContent('#bk-picked'));
+  await m.evaluate(() => document.getElementById('bk-picked').scrollIntoView({ block: 'center' }));
+  await m.waitForTimeout(150);
+  await shot(m, 'm-book-ready');
+  await m.click('#bk-form button[type="submit"]');
+  await m.waitForTimeout(300); await settle(m);
+  ok('book: confirms', (await shown(m, '#bk-done')) && !(await shown(m, '#bk-form')) && !(await shown(m, '#bk-pick')));
+  ok('book: confirmation repeats the time', (await m.textContent('#bk-when')) === `${dayText} at ${slotText}`, await m.textContent('#bk-when'));
+  ok('book: confirmation says it is a demo', /demo/i.test(await m.textContent('#bk-done')) && /nothing was sent/i.test(await m.textContent('#bk-done')));
+  const stored = await m.evaluate(() => { try { return localStorage.getItem('ibs-demo-booking'); } catch (e) { return 'ERR ' + e.message; } });
+  ok('book: saved in this browser', !!stored && stored.includes('Maria Lopez'), stored && stored.slice(0, 60));
+  await shot(m, 'm-book-done');
+  await m.click('#bk-copy');
+  await m.waitForTimeout(250);
+  const copyState = await m.evaluate(() => [document.getElementById('bk-copy').textContent, !document.getElementById('bk-copy-text').hidden, document.getElementById('bk-copy-text').value.split('\n').length]);
+  ok('book: copy works or offers the text', copyState[0] === 'Copied' || (copyState[1] && copyState[2] >= 4), copyState.join(' / '));
+  await m.reload({ waitUntil: 'load' });
+  await m.waitForTimeout(400);
+  ok('book: still booked after a reload', (await viewOn(m)) === 'book' && (await shown(m, '#bk-done')) && (await m.textContent('#bk-when')) === `${dayText} at ${slotText}`);
+  await m.click('#bk-cancel');
+  ok('book: cancel brings the calendar back', (await shown(m, '#bk-form')) && (await shown(m, '#bk-pick')) && !(await shown(m, '#bk-done')));
+  ok('book: cancel forgets the booking', (await m.evaluate(() => localStorage.getItem('ibs-demo-booking'))) === null);
+
+  // ---------------- My list: the quote builder ----------------
+  await go(m, '#s1');
+  await tap(m, '#s1 [data-pick]');
+  ok('list: adding marks the button and brings up the bar', (await m.getAttribute('#s1 [data-pick]', 'aria-pressed')) === 'true' && /On my list/.test(await txt(m, '#s1 [data-pick]'))
+    && (await shown(m, '#bar')) && /^1 service on my list/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$250–$500', await txt(m, '#bar'));
+  await tap(m, '#s1 .tog');
+  ok('details: opens what you bring', (await shown(m, '#d-s1')) && /You bring/.test(await txt(m, '#d-s1')) && /business phone number/.test(await txt(m, '#d-s1')) && (await m.getAttribute('#s1 .tog', 'aria-expanded')) === 'true');
+  await m.waitForTimeout(250);
+  await shot(m, 'm-details');
+  await tap(m, '#s1 .tog');
+  ok('details: closes again', !(await shown(m, '#d-s1')));
+  for (const sel of ['#s23 [data-pick]', '#s25 [data-pick]', '#m10 [data-pick]']) await tap(m, sel);
+  ok('list: a complete bundle is priced as the bundle', /^4 services on my list/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$400–$750 and $150–$400 a month', await txt(m, '#bar-p'));
+  ok('list: nav shows the count', (await m.evaluate(() => document.querySelector('#menu [data-count]').textContent)) === '4');
+  await tap(m, '#bar a');
+  await m.waitForTimeout(350);
+  ok('list page: opens, and the bar steps aside', (await viewOn(m)) === 'my-list' && !(await shown(m, '#bar')));
+  ok('list page: shows the bundle with its three parts', /Get Found bundle/.test(await txt(m, '#ml-rows')) && (await m.evaluate(() => document.querySelectorAll('#ml-rows .ml-row.in').length)) === 3, await txt(m, '#ml-count'));
+  ok('list page: totals and savings', /One-time\s*\$400–\$750/.test(await txt(m, '#ml-tot')) && /Monthly\s*\$150–\$400/.test(await txt(m, '#ml-tot')) && /\$50–\$150$/.test(await txt(m, '#ml-tot .cut')), await txt(m, '#ml-tot'));
+  ok('list page: tip to finish Back Office', /M11 Financial review call/.test(await txt(m, '#ml-tips')) && /\$200–\$450 instead of \$225–\$550 a month/.test(await txt(m, '#ml-tips')), await txt(m, '#ml-tips'));
+  ok('phone list: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await shot(m, 'm-list-1');
+  await tap(m, '#ml-tips [data-pick="M11"]');
+  ok('list page: taking the tip applies the monthly bundle', /Monthly\s*\$200–\$450/.test(await txt(m, '#ml-tot')) && /\$50–\$150 and \$25–\$100 a month$/.test(await txt(m, '#ml-tot .cut'))
+    && (await m.evaluate(() => document.querySelectorAll('#ml-tips li').length)) === 0, await txt(m, '#ml-tot'));
+  await tap(m, '[data-drop="25"]');
+  ok('list page: removing a part drops the bundle price and offers it back', /One-time\s*\$350–\$700/.test(await txt(m, '#ml-tot')) && /Add 25 Review system/.test(await txt(m, '#ml-tips')), await txt(m, '#ml-tot'));
+  await m.evaluate(() => window.scrollTo(0, 330));
+  await m.waitForTimeout(150);
+  await shot(m, 'm-list-2');
+  await m.reload({ waitUntil: 'load' });
+  await m.waitForTimeout(400);
+  ok('list: kept after a reload', (await viewOn(m)) === 'my-list' && (await m.evaluate(() => document.querySelectorAll('#ml-rows .rm').length)) === 4);
+  await go(m, '#book');
+  ok('book: says the list comes along', (await shown(m, '#bk-list')) && /4 services, \$350–\$700 and \$200–\$450 a month/.test(await txt(m, '#bk-list')), await txt(m, '#bk-list'));
+  await m.fill('#bk-name', 'Maria Lopez');
+  await m.fill('#bk-email', 'maria@example.com');
+  await tap(m, '#slots button[data-min]');
+  await tap(m, '#bk-form button[type="submit"]');
+  await m.waitForTimeout(300);
+  ok('book: the confirmation carries the list', /Your list/.test(await txt(m, '#bk-facts')) && /B7 Back Office bundle \(M10, M11\): \$200–\$450 a month/.test(await txt(m, '#bk-facts')), (await txt(m, '#bk-facts')).slice(-150));
+  await tap(m, '#bk-cancel');
+  await go(m, '#bundles');
+  await tap(m, '#b3 [data-bundle]');
+  ok('bundle button: adds every part', /^7 services on my list/.test(await txt(m, '#bar-n')) && (await m.getAttribute('#b3 [data-bundle]', 'aria-pressed')) === 'true', await txt(m, '#bar'));
+  await m.evaluate(() => document.getElementById('b3').scrollIntoView({ block: 'center' }));
+  await m.waitForTimeout(250);
+  await shot(m, 'm-bundle-added');
+  ok('bundles: savings bars have drawn', await m.evaluate(() => document.querySelector('#b3 .save').classList.contains('is-in')));
+  await tap(m, '#b3 [data-bundle]');
+  ok('bundle button: a second tap takes them off', /^4 services on my list/.test(await txt(m, '#bar-n')));
+  await go(m, '#my-list');
+  await tap(m, '#ml-clear');
+  ok('list: clearing empties it', (await shown(m, '#ml-empty')) && !(await shown(m, '#ml')) && (await m.evaluate(() => localStorage.getItem('ibs-list'))) === '[]'
+    && (await m.evaluate(() => document.querySelectorAll('[data-pick][aria-pressed="true"]').length)) === 0);
+
+  // Deep link on a fresh load
+  const dl = await open({ width: 390, height: 780 }, true, 'reduce', '#m10');
+  b = await box(dl, '#m10');
+  sb = await stickBottom(dl);
+  ok('fresh load on a service link: opens it', (await viewOn(dl)) === 'services' && b.top >= sb - 2 && b.top < 600 && (await dl.evaluate(() => document.getElementById('m10').classList.contains('is-target'))), `top ${b.top}, sticky ${sb}`);
+  await dl.context().close();
+
+  // ---------------- Other widths: nothing runs off the side ----------------
+  for (const w of [320, 344, 360, 768, 1024]) {
+    const p = await open({ width: w, height: 800 }, w < 700, 'reduce');
+    const res = [];
+    for (const h of ['#home', '#services', '#bundles', '#how-it-works', '#my-list', '#book']) {
+      await go(p, h);
+      res.push(await overflow(p));
+    }
+    ok(`${w}px: no sideways overflow on any page`, res.every((v) => v <= 0), res.join(','));
+    await go(p, '#home');
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(150);
+    await shot(p, `w${w}-home`);
+    if (w === 1024) {
+      const g = await p.evaluate(() => {
+        const h = document.querySelector('.hero h1').getBoundingClientRect();
+        const f = document.querySelector('.finder').getBoundingClientRect();
+        const fs = parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize);
+        return { lines: Math.round(h.height / (fs * 0.9)), beside: f.left > h.left + 300 && f.top < h.bottom, right: Math.round(window.innerWidth - f.right) };
+      });
+      ok('1024px hero: headline on two lines with the search beside it', g.lines === 2 && g.beside, JSON.stringify(g));
+    }
+    await p.context().close();
+  }
+
+  // ---------------- Desktop, reduced motion ----------------
+  const d = await open({ width: 1280, height: 800 }, false, 'reduce');
+  ok('desktop: nav is shown, menu button is not', (await shown(d, '.nav')) && !(await shown(d, '#menu-btn')));
+  ok('desktop hero: still frame is live', await d.evaluate(() => !!document.querySelector('#field.is-live canvas')));
+  const hg = await d.evaluate(() => {
+    const h = document.querySelector('.hero h1').getBoundingClientRect();
+    const f = document.querySelector('.finder').getBoundingClientRect();
+    const fs = parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize);
+    const fld = document.getElementById('field').getBoundingClientRect();
+    return { lines: Math.round(h.height / (fs * 0.9)), beside: f.left > h.left + 300 && f.top < h.bottom, fieldTop: Math.round(fld.top), fieldBottom: Math.round(fld.bottom) };
+  });
+  ok('desktop hero: headline on two lines with the search beside it', hg.lines === 2 && hg.beside, JSON.stringify(hg));
+  ok('desktop home: no sideways overflow', (await overflow(d)) <= 0, await overflow(d));
+  const dh = await scrollShots(d, 'd-home-', 6);
+  console.log('      desktop home height', dh.total, 'shots', dh.n);
+  await d.click('.nav a[href="#services"]');
+  await d.waitForTimeout(300);
+  ok('desktop nav: opens Services and marks it', (await viewOn(d)) === 'services' && (await d.getAttribute('.nav a[href="#services"]', 'aria-current')) === 'page');
+  await go(d, '#monthly');
+  await d.click('.nav a[href="#services"]');
+  await d.waitForTimeout(300); await settle(d);
+  ok('desktop nav: Services from deep in the list returns to the top', (await d.evaluate(() => window.pageYOffset)) === 0);
+  await shot(d, 'd-services-1');
+  await go(d, '#local-visibility');
+  await shot(d, 'd-services-2');
+  ok('desktop services: no sideways overflow', (await overflow(d)) <= 0, await overflow(d));
+  await go(d, '#bundles');
+  await shot(d, 'd-bundles-1');
+  await d.evaluate(() => window.scrollTo(0, 620));
+  await d.waitForTimeout(120);
+  await shot(d, 'd-bundles-2');
+  await go(d, '#how-it-works');
+  await shot(d, 'd-how-1');
+  await d.evaluate(() => window.scrollTo(0, 640));
+  await d.waitForTimeout(120);
+  await shot(d, 'd-how-2');
+  await go(d, '#book');
+  await shot(d, 'd-book-1');
+  await d.fill('#bk-name', 'Maria Lopez');
+  await d.fill('#bk-email', 'maria@example.com');
+  await d.evaluate(() => document.querySelector('#slots button[data-min]').click());
+  await d.click('#bk-form button[type="submit"]');
+  await d.waitForTimeout(300);
+  ok('desktop book: confirms', await shown(d, '#bk-done'));
+  await shot(d, 'd-book-2');
+
+  // Desktop: the hero answering (still picture under reduced motion), and the list
+  await tap(d, '#bk-cancel');
+  await go(d, '#home');
+  await d.fill('#find-q', 'reviews');
+  await d.waitForTimeout(500);
+  const ds = await d.evaluate(() => window.__ibsHero.state());
+  ok('desktop, reduced motion: the picture appears without a camera move', ds.key === 'local-visibility' && ds.mix === 1 && (await shown(d, '#answers')), JSON.stringify(ds));
+  await shot(d, 'd-answer');
+  await d.click('#ans-clear');
+  await go(d, '#services');
+  for (const sel of ['#s5 [data-pick]', '#s1 [data-pick]', '#s17 [data-pick]', '#s23 [data-pick]', '#s27 [data-pick]', '#s36 [data-pick]', '#m1 [data-pick]', '#m3 [data-pick]']) await tap(d, sel);
+  await go(d, '#website');
+  await shot(d, 'd-services-picked');
+  await go(d, '#my-list');
+  ok('desktop list: Launch Kit applied, tip for Monthly Growth', /Launch Kit bundle/.test(await txt(d, '#ml-rows')) && /One-time\s*\$650–\$1,400/.test(await txt(d, '#ml-tot')) && /M4 Social media lite/.test(await txt(d, '#ml-tips')), await txt(d, '#ml-tot'));
+  ok('desktop list: no sideways overflow', (await overflow(d)) <= 0, await overflow(d));
+  await shot(d, 'd-list');
+  await tap(d, '#ml-clear');
+
+  // Desktop with motion: the live hero, then the picture
+  const dm = await open({ width: 1280, height: 800 }, false, 'no-preference');
+  await dm.waitForTimeout(1500);
+  await shot(dm, 'd-hero-live');
+  await dm.click('.chip[data-q="receipts"]');
+  await dm.waitForTimeout(650);
+  await shot(dm, 'd-picture-mid');
+  await dm.waitForTimeout(1300);
+  await shot(dm, 'd-picture-live');
+  await dm.context().close();
+
+  ok('no errors in the console', errors.length === 0, errors.slice(0, 5).join(' | '));
+  console.log(fails ? `\n${fails} CHECK(S) FAILED` : '\nALL CHECKS PASSED');
+  await browser.close();
+  process.exit(fails ? 1 : 0);
+})().catch((e) => { console.error('SCRIPT ERROR', e); process.exit(2); });
