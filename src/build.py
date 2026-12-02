@@ -487,8 +487,8 @@ def verify(page):
     assert not (idset & reserved) and not any(i.startswith("comment-") for i in idset)
     for i in idset:
         assert re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", i), f"id {i!r}"
-    assert page.count("data-view") - page.count("[data-view]") == 7, "seven pages"
-    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "book"):
+    assert page.count("data-view") - page.count("[data-view]") == 8, "eight pages"
+    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "orders", "book"):
         assert re.search(rf'<section class="view[^"]*" id="{view}" data-view>', page), view
     assert len(re.findall(r'<li class="listing"', page)) == len(D.ONE_TIME) + len(D.MONTHLY)
     assert len(re.findall(r'<li class="ad', page)) == len(D.BUNDLES) + 1
@@ -574,6 +574,7 @@ def build(out_dir, local_font=None, local_three=None):
         "{{N_PLANS}}": str(len(D.MONTHLY)),
         "{{RELAY_URL}}": attr(D.RELAY_URL),
         "{{SITE_URL}}": attr(D.SITE_URL),
+        "{{GOOGLE_CLIENT_ID}}": attr(D.GOOGLE_CLIENT_ID),
         "{{ADS}}": "\n".join(ads),
         "{{THREE}}": three,
         "{{HERO}}": (HERE / "hero.js").read_text(encoding="utf-8").rstrip(),

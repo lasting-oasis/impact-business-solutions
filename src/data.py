@@ -117,6 +117,8 @@ MONTHLY = [
 RELAY_URL = "https://ibs-relay.blueoceanlegacies.workers.dev"
 # Where buyers' tracker links point, so they work from any copy of the page
 SITE_URL = "https://lasting-oasis.github.io/impact-business-solutions/"
+# Google sign-in: the Web OAuth client ID (public). Empty hides the Google button.
+GOOGLE_CLIENT_ID = ""
 
 # Monthly plans page: the monthly services grouped by the job they do (title, line under it, monthly IDs)
 PLAN_GOALS = [

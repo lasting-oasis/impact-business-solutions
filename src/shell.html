@@ -153,6 +153,45 @@ button,input,textarea{font:inherit;color:inherit}
 .set-parts .id.m{padding:.2rem .45rem;font-size:.75rem}
 @media(prefers-reduced-motion:reduce){.slip-rows .new{animation:none}.plan,.set{transition:none}}
 
+/* My orders: the cart in the header. A ring of six segments fills with the active order's stage;
+   a blue "!" pulses when something waits for the buyer's review; a check when everything is delivered. */
+.cart{position:relative;display:grid;place-items:center;width:2.75rem;height:2.75rem;flex:none;border-radius:50%;color:var(--paper);text-decoration:none}
+.cart .ico{width:1.35rem;height:1.35rem;stroke-width:3.4}
+.cart .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cart .ring path{fill:none;stroke-width:3.2;stroke-linecap:round}
+.cart .ring .off{stroke:rgba(255,219,31,.28)}
+.cart .ring .on{stroke:var(--paper)}
+.cart:hover,.cart[aria-current]{background:rgba(255,219,31,.18)}
+.cart-badge{position:absolute;top:-.15rem;right:-.3rem;min-width:1.25rem;height:1.25rem;padding:0 .3rem;border-radius:99rem;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:800;line-height:1.25rem;text-align:center;border:2px solid var(--ink)}
+.cart[data-state="review"] .cart-badge{background:var(--pen);color:var(--sheet);animation:nudge 1.6s infinite}
+.cart[data-state="review"] .ring .on{stroke:#8fa6ff}
+.cart[data-state="done"] .cart-badge{background:var(--sheet)}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(143,166,255,.7)}60%{box-shadow:0 0 0 .5rem rgba(143,166,255,0)}}
+@media(prefers-reduced-motion:reduce){.cart[data-state="review"] .cart-badge{animation:none}}
+.signin{max-width:36rem;display:grid;gap:.8rem}
+.signin .row{display:flex;gap:.5rem}
+.signin .row .inp{flex:1}
+.signin .code{letter-spacing:.35em;font-size:1.375rem;font-weight:700;max-width:12rem}
+.g-wrap{display:grid;gap:.8rem}
+.or{display:flex;align-items:center;gap:.8rem;font-size:.875rem;font-weight:700;color:var(--ink-soft)}
+.or::before,.or::after{content:"";flex:1;border-top:2px dotted var(--ink)}
+.link{padding:0;border:0;background:none;color:var(--pen);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.mo-who{margin-bottom:1rem;font-weight:500}
+.mo-list{display:grid;gap:1rem}
+@media(min-width:54rem){.mo-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mo-card{display:grid;gap:.7rem;padding:1.1rem;border:3px solid var(--ink);background:var(--sheet)}
+.mo-card.review{border-color:var(--pen);box-shadow:.45rem .45rem 0 var(--pen)}
+.mo-card.done{background:var(--paper)}
+.mo-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.mo-top b{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.75rem;line-height:1}
+.mo-top span{font-size:.875rem;font-weight:600;color:var(--ink-soft)}
+.mo-stage{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2.25rem;line-height:.95;color:var(--pen)}
+.mo-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.mo-bar i{height:.6rem;border:2px solid var(--ink);border-radius:99rem}
+.mo-bar i.on{background:var(--ink)}.mo-bar i.cur{background:var(--pen);border-color:var(--pen)}
+.mo-last{font-size:.9375rem}
+.mo-flag{justify-self:start;padding:.2rem .7rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700}
+
 /* Bands */
 .band{padding-block:3rem}
 .band.sheet{background:var(--sheet)}
@@ -557,6 +596,7 @@ a.nm:hover{text-decoration:underline}
   <symbol id="i-search" viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11"/></symbol>
   <symbol id="i-menu" viewBox="0 0 48 48"><path d="M7 13h34M7 24h34M7 35h34"/></symbol>
   <symbol id="i-close" viewBox="0 0 48 48"><path d="M10 10l28 28M38 10L10 38"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 48 48"><path d="M10 16h28l-2 24H12z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/></symbol>
   <symbol id="i-prev" viewBox="0 0 48 48"><path d="M30 8L14 24l16 16"/></symbol>
   <symbol id="i-next" viewBox="0 0 48 48"><path d="M18 8l16 16-16 16"/></symbol>
 </svg>
@@ -574,6 +614,11 @@ a.nm:hover{text-decoration:underline}
       <a href="#how-it-works" data-nav="how-it-works">How it works</a>
       <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
     </nav>
+    <a class="cart" id="cart" href="#orders" data-nav="orders" data-state="none" aria-label="My orders">
+      <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><g id="cart-ring"></g></svg>
+      <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
+      <span class="cart-badge" id="cart-badge" hidden></span>
+    </a>
     <a class="btn y" href="#book">Book a call</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -588,6 +633,7 @@ a.nm:hover{text-decoration:underline}
     <a href="#plans" data-nav="plans">Monthly plans</a>
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
     <a href="#my-list" data-nav="my-list">My list<span class="n" data-count hidden></span></a>
+    <a href="#orders" data-nav="orders">My orders</a>
     <a href="#book" data-nav="book">Book a call</a>
   </nav>
 </header>
@@ -908,6 +954,41 @@ a.nm:hover{text-decoration:underline}
       <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
     </div>
     <p class="od-last" id="od-last" hidden></p>
+  </div>
+</section>
+
+<!-- My orders -->
+<section class="view" id="orders" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">My orders</h1>
+      <p id="mo-lede">Sign in to see every order you’ve placed and follow each one, step by step.</p>
+    </div>
+  </div>
+  <div class="wrap pad" id="mo" data-relay="{{RELAY_URL}}" data-google="{{GOOGLE_CLIENT_ID}}" data-site="{{SITE_URL}}">
+    <div class="panel signin" id="mo-in">
+      <h2 class="d step-h">Sign in</h2>
+      <p class="small">Use the email you ordered with. New here? Signing in also fills in the order form for you.</p>
+      <div class="g-wrap" id="g-wrap" hidden><div id="g-btn"></div><p class="or"><span>or</span></p></div>
+      <form class="bk-form" id="mo-email" novalidate>
+        <label for="mo-addr">Email me a sign-in code</label>
+        <div class="row"><input class="inp" id="mo-addr" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com">
+        <button class="btn" type="submit" id="mo-send">Send code</button></div>
+      </form>
+      <form class="bk-form" id="mo-code" novalidate hidden>
+        <label for="mo-digits">Enter the 6-digit code we sent to <b id="mo-to"></b></label>
+        <div class="row"><input class="inp code" id="mo-digits" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+        <button class="btn" type="submit" id="mo-check">Sign in</button></div>
+        <p class="small">It can take a minute. Check your spam folder too. <button class="link" type="button" id="mo-back">Use a different email</button></p>
+      </form>
+      <p class="err" id="mo-err" role="alert" hidden></p>
+    </div>
+    <div id="mo-out" hidden>
+      <p class="mo-who">Signed in as <b id="mo-email-shown"></b> · <button class="link" type="button" id="mo-signout">Sign out</button></p>
+      <div class="panel" id="mo-none" hidden><p><b>No orders yet.</b> Build a list and place an order, and it shows up here.</p>
+        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#plans">Monthly plans</a></p></div>
+      <ul class="mo-list" id="mo-list"></ul>
+    </div>
   </div>
 </section>
 
@@ -1309,6 +1390,110 @@ a.nm:hover{text-decoration:underline}
     if(slipSeen&&fresh.length){$('slip-say').textContent='Added to your month. Each month: '+range(t.mon[0],t.mon[1])+'.';}
     slipSeen=now;
   }
+  /* ---------- My orders: sign-in, the order cards, and the cart icon in the header ---------- */
+  var mo=$('mo'),SESS_KEY='ibs-session',me=null,STAGE_NAMES=['Order received','Quote sent','Deposit in','In the works','Your review','Delivered'];
+  var moRelay=(mo.getAttribute('data-relay')||'').replace(/\/$/,''),moSite=mo.getAttribute('data-site')||location.href;
+  function sess(){try{return JSON.parse(localStorage.getItem(SESS_KEY)||'null');}catch(e){return null;}}
+  function setSess(s){try{if(s){localStorage.setItem(SESS_KEY,JSON.stringify(s));}else{localStorage.removeItem(SESS_KEY);}}catch(e){}}
+  function api(path,opts){
+    opts=opts||{};var h={'Content-Type':'application/json'},s=sess();
+    if(s&&s.token){h.Authorization='Bearer '+s.token;}
+    return fetch(moRelay+path,{method:opts.method||'GET',headers:h,body:opts.body?JSON.stringify(opts.body):undefined})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok,status:r.status,b:b};});});
+  }
+  function moErr(t){var e=$('mo-err');e.textContent=t||'';e.hidden=!t;}
+  function signedIn(s){setSess(s);moErr('');loadMe();}
+  function arc(i,on){
+    var a0=(-90+i*60+4)*Math.PI/180,a1=(-90+(i+1)*60-4)*Math.PI/180,r=20,c=22;
+    return '<path class="'+(on?'on':'off')+'" d="M'+(c+r*Math.cos(a0)).toFixed(2)+' '+(c+r*Math.sin(a0)).toFixed(2)+' A'+r+' '+r+' 0 0 1 '+(c+r*Math.cos(a1)).toFixed(2)+' '+(c+r*Math.sin(a1)).toFixed(2)+'"/>';
+  }
+  function drawCart(){
+    var cart=$('cart'),badge=$('cart-badge'),orders=(me&&me.orders)||[];
+    var active=orders.filter(function(o){return o.stage<5;}),review=orders.filter(function(o){return o.review;});
+    var state=!orders.length?'none':review.length?'review':active.length?'active':'done';
+    cart.setAttribute('data-state',state);
+    var lead=review[0]||active.slice().sort(function(a,b){return b.stage-a.stage;})[0]||orders[0],filled=lead?(lead.stage>=5?6:lead.stage+1):0,html='';
+    for(var i=0;i<6;i++){html+=arc(i,i<filled);}
+    $('cart-ring').innerHTML=orders.length?html:'';
+    badge.hidden=!orders.length;
+    badge.textContent=state==='review'?'!':state==='done'?'✓':String(active.length);
+    cart.setAttribute('aria-label','My orders'+(state==='review'?': something is ready for your review':state==='active'?': '+active.length+' in progress, '+lead.id+' is at '+STAGE_NAMES[lead.stage]:state==='done'?': all delivered':''));
+  }
+  function trackUrl(t){return new URL(t,moSite).href;}
+  function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'short',day:'numeric'});}
+  function drawOrders(){
+    var s=sess(),orders=(me&&me.orders)||[];
+    $('mo-in').hidden=!!s;$('mo-out').hidden=!s;
+    $('mo-lede').textContent=s?'Every order you’ve placed, and where each one stands right now.':'Sign in to see every order you’ve placed and follow each one, step by step.';
+    if(!s){return;}
+    $('mo-email-shown').textContent=s.email;
+    $('mo-none').hidden=!!orders.length||!me;
+    $('mo-list').innerHTML=orders.map(function(o){
+      var bar='';for(var i=0;i<6;i++){bar+='<i class="'+(i<o.stage||o.stage===5?'on':i===o.stage?'cur':'')+'"></i>';}
+      var names=o.items.map(function(k){if(svc[k]){return k+' '+svc[k].name;}for(var i=0;i<bundles.length;i++){if(bundles[i].tag===k){return k+' '+bundles[i].name+' bundle';}}return k;}).slice(0,4).join(', ')+(o.items.length>4?'…':'');
+      return '<li class="mo-card'+(o.review?' review':o.stage>=5?' done':'')+'"><div class="mo-top"><b>'+esc(o.id)+'</b><span>Placed '+esc(when(o.created))+'</span></div>'+
+        '<div class="mo-stage">'+STAGE_NAMES[o.stage]+'</div><span class="mo-bar" aria-hidden="true">'+bar+'</span>'+
+        (o.review?'<span class="mo-flag">Ready for your review</span>':'')+
+        '<p class="mo-last">'+esc(o.last)+'</p><p class="small">'+esc(names)+'</p>'+
+        '<p><a class="btn'+(o.review?'':' alt')+'" href="'+esc(trackUrl(o.track))+'">'+(o.review?'Review it now':o.files?'Get your files':'Open the tracker')+'</a></p></li>';
+    }).join('');
+  }
+  function prefill(){
+    var s=sess();if(!s){return;}
+    if(!$('od-email').value){$('od-email').value=s.email;}
+    if(s.name&&!$('od-name').value){$('od-name').value=s.name;}
+  }
+  function loadMe(){
+    var s=sess();
+    if(!s||!moRelay){me=null;drawCart();drawOrders();return;}
+    api('/api/me').then(function(r){
+      if(r.status===401){setSess(null);me=null;}else if(r.ok){me=r.b;}
+      drawCart();drawOrders();prefill();
+    }).catch(function(){drawCart();drawOrders();});
+  }
+  $('mo-email').addEventListener('submit',function(e){
+    e.preventDefault();var addr=$('mo-addr').value.trim(),btn=$('mo-send');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(addr)){moErr('Enter an email address, such as name@example.com.');$('mo-addr').focus();return;}
+    btn.disabled=true;btn.textContent='Sending…';moErr('');
+    api('/auth/email/start',{method:'POST',body:{email:addr}}).then(function(r){
+      if(!r.ok||!r.b.ok){moErr(r.b.error||'We couldn’t send the code. Try again.');return;}
+      $('mo-to').textContent=addr;$('mo-email').hidden=true;$('mo-code').hidden=false;$('mo-digits').value='';$('mo-digits').focus();
+    }).catch(function(){moErr('We couldn’t reach the sign-in service. Check your connection.');})
+      .then(function(){btn.disabled=false;btn.textContent='Send code';});
+  });
+  $('mo-code').addEventListener('submit',function(e){
+    e.preventDefault();var code=$('mo-digits').value.replace(/\D/g,''),btn=$('mo-check');
+    if(code.length!==6){moErr('The code has 6 digits.');return;}
+    btn.disabled=true;moErr('');
+    api('/auth/email/verify',{method:'POST',body:{email:$('mo-to').textContent,code:code}}).then(function(r){
+      if(!r.ok||!r.b.ok){moErr(r.b.error||'That code didn’t work.');return;}
+      signedIn({token:r.b.token,email:r.b.email,name:r.b.name});
+      $('mo-code').hidden=true;$('mo-email').hidden=false;
+    }).catch(function(){moErr('We couldn’t reach the sign-in service. Check your connection.');})
+      .then(function(){btn.disabled=false;});
+  });
+  $('mo-back').addEventListener('click',function(){$('mo-code').hidden=true;$('mo-email').hidden=false;moErr('');$('mo-addr').focus();});
+  $('mo-signout').addEventListener('click',function(){api('/auth/logout',{method:'POST',body:{}}).catch(function(){});setSess(null);me=null;drawCart();drawOrders();});
+  var GID=mo.getAttribute('data-google')||'';
+  if(GID&&moRelay){
+    var gs=document.createElement('script');gs.src='https://accounts.google.com/gsi/client';gs.async=true;
+    gs.onload=function(){
+      try{
+        google.accounts.id.initialize({client_id:GID,callback:function(resp){
+          api('/auth/google',{method:'POST',body:{credential:resp.credential}}).then(function(r){
+            if(!r.ok||!r.b.ok){moErr(r.b.error||'Google sign-in didn’t go through.');return;}
+            signedIn({token:r.b.token,email:r.b.email,name:r.b.name});
+          });
+        }});
+        google.accounts.id.renderButton($('g-btn'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',width:300});
+        $('g-wrap').hidden=false;
+      }catch(err){}
+    };
+    document.head.appendChild(gs);
+  }
+  setInterval(function(){if(sess()&&!document.hidden){loadMe();}},60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&sess()){loadMe();}});
+
   /* ---------- Place an order: sent to the relay; the reply carries the tracker link ---------- */
   var odForm=$('od-form'),RELAY=(odForm.getAttribute('data-relay')||'').replace(/\/$/,''),LAST_KEY='ibs-last-order';
   function lastOrder(){try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null');}catch(e){return null;}}
@@ -1327,7 +1512,8 @@ a.nm:hover{text-decoration:underline}
     if(!okName||!okMail){(okName?mail:name).focus();return;}
     var go=$('od-go'),err=$('od-err');
     go.disabled=true;go.textContent='Sending…';err.hidden=true;
-    fetch(RELAY+'/order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    var sh={'Content-Type':'application/json'},ss=sess();if(ss&&ss.token){sh.Authorization='Bearer '+ss.token;}
+    fetch(RELAY+'/order',{method:'POST',headers:sh,body:JSON.stringify({
       name:name.value.trim(),business:$('od-biz').value.trim(),email:mail.value.trim(),phone:$('od-phone').value.trim(),
       note:$('od-note').value.trim(),website:$('od-web').value,items:list.slice()})})
     .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
@@ -1340,6 +1526,7 @@ a.nm:hover{text-decoration:underline}
       odForm.reset();
       setList([]);
       $('ml-empty').hidden=true;$('od-done').hidden=false;$('od-last').hidden=true;
+      if(sess()){setTimeout(loadMe,1500);}
       try{$('od-done-h').focus();}catch(x){}
     })
     .catch(function(x){
@@ -1681,6 +1868,7 @@ a.nm:hover{text-decoration:underline}
     answer();
     startBooking(kept.bk);
     route();
+    loadMe();
   }
   var hot=window.claude&&window.claude.hot;
   if(hot&&hot.snapshot){
