@@ -183,6 +183,8 @@ def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, h
 def one_time_li(s):
     n, area, name, lo, hi, unit, problem, get = s
     also = []
+    if n in D.ONE_BUILDS:
+        also.append("Builds on " + join([ref(k) for k in D.ONE_BUILDS[n]]) + ".")
     if n in follow:
         also.append("Keep it going with " + join([ref(f"M{m}") for m in follow[n]], "or") + ".")
     if str(n) in in_bundle:
@@ -216,6 +218,50 @@ def section(sec_id, icon_name, title, intro, body):
         f"      </header>\n"
         f"{body}\n"
         f"    </section>"
+    )
+
+
+# ---------- Areas with a page of their own ----------
+
+NUMBER_WORDS = dict(enumerate("zero one two three four five six seven eight nine ten eleven twelve".split()))
+
+
+def area_href(aid):
+    """Where an area's tile and tab lead: its own page, or its section on the Services page."""
+    return D.OWN_PAGES[aid][0] if aid in D.OWN_PAGES else aid
+
+
+def pointer(aid, aname, intro, view, rows):
+    """On the Services page, where an area with its own page would be listed: a short section that leads there."""
+    return (
+        f'    <section class="sec away" id="to-{view}" data-spy aria-labelledby="h-to-{view}">\n'
+        f'      <header class="sec-head">\n'
+        f'        <span class="sec-ico">{icon(aid)}</span>\n'
+        f'        <h2 class="d" id="h-to-{view}">{esc(aname)}</h2>\n'
+        f"        <p>{esc(intro)} Services {rows[0][0]} to {rows[-1][0]} have a page of their own.</p>\n"
+        f"      </header>\n"
+        f'      <p class="away-go"><a class="btn" href="#{view}">See {esc(aname)}</a></p>\n'
+        f"    </section>"
+    )
+
+
+def own_page(view, title, lede, sec):
+    """A page for one area, built from the same section and listings as the areas on the Services page."""
+    return (
+        f"<!-- {esc(title)} -->\n"
+        f'<section class="view" id="{view}" data-view>\n'
+        '  <div class="page-head">\n'
+        '    <div class="wrap">\n'
+        f'      <h1 class="d" tabindex="-1">{esc(title)}</h1>\n'
+        f"      <p>{esc(lede)}</p>\n"
+        "    </div>\n"
+        "  </div>\n"
+        '  <div class="wrap">\n'
+        f"{sec}\n"
+        '    <p class="after">Buying several? Every one-time service, these included, is part of '
+        '<a href="#b1">B1 Turnkey</a> at 10–20% less than buying each one.</p>\n'
+        "  </div>\n"
+        "</section>"
     )
 
 
@@ -356,7 +402,7 @@ def area_tile(aid, aname, intro):
     count = f"{ones} one-time" + (f", {mons} monthly" if mons else "")
     dots = "<i></i>" * ones + '<i class="m"></i>' * mons
     return (
-        f'        <li><a class="area" href="#{aid}">\n'
+        f'        <li><a class="area" href="#{area_href(aid)}">\n'
         f"          {icon(aid)}\n"
         f'          <h3 class="d">{esc(aname)}</h3>\n'
         f'          <p class="intro">{esc(intro)}</p>\n'
@@ -433,7 +479,7 @@ def flow():
 
 def check():
     ids = [s[0] for s in D.ONE_TIME]
-    assert ids == list(range(1, 72)), "one-time IDs must run 1 to 71"
+    assert ids == list(range(1, 79)), "one-time IDs must run 1 to 78"
     assert [m[0] for m in D.MONTHLY] == list(range(1, 13)), "monthly IDs must run M1 to M12"
     assert len(D.BUNDLES) + 1 == 7, "seven bundles"
     # areas are contiguous blocks in catalog order
@@ -442,6 +488,9 @@ def check():
         if not seen or seen[-1] != s[1]:
             seen.append(s[1])
     assert seen == [a[0] for a in D.AREAS], "areas out of order"
+    for n, deps in D.ONE_BUILDS.items():
+        assert n in ONE and deps and all(int(k) in ONE and int(k) < n for k in deps), f"{n} must come after what it builds on"
+    assert set(D.OWN_PAGES) <= set(AREA_NAME), "a page of its own for an area that doesn't exist"
     lo = sum(s[3] for s in D.ONE_TIME)
     hi = sum(s[4] for s in D.ONE_TIME)
     t = D.TURNKEY
@@ -489,10 +538,22 @@ def verify(page):
     assert not (idset & reserved) and not any(i.startswith("comment-") for i in idset)
     for i in idset:
         assert re.fullmatch(r"[A-Za-z][A-Za-z0-9-]*", i), f"id {i!r}"
-    assert page.count("data-view") - page.count("[data-view]") == 7, "seven pages"
+    assert page.count("data-view") - page.count("[data-view]") == 8, "eight pages"
     assert 'id="orders"' in page and 'id="sign-in"' in page, "orders and sign-in sit on the cart page"
-    for view in ("home", "services", "bundles", "plans", "how-it-works", "my-list", "book"):
+    for view in ("home", "services", "ai", "bundles", "plans", "how-it-works", "my-list", "book"):
         assert re.search(rf'<section class="view[^"]*" id="{view}" data-view>', page), view
+    # An area with a page of its own: its services are listed there and nowhere else, and every way in leads there
+    for area, (view, _) in D.OWN_PAGES.items():
+        start = page.index(f'<section class="view" id="{view}" data-view>')
+        end = page.index('<section class="view"', start + 1)
+        keys = re.findall(r'<li class="listing" id="[^"]+" data-hay="[^"]*" data-key="(\w+)"', page[start:end])
+        want = [str(s[0]) for s in D.ONE_TIME if s[1] == area] + [f"M{m[0]}" for m in D.MONTHLY if m[1] == area]
+        assert keys == want, f"the {view} page lists {keys}, not {want}"
+        assert page.count(f'<a href="#{view}" data-nav="{view}">') == 2, f"{view}: one link in the header nav and one in the menu"
+        assert f'<li><a class="area" href="#{view}">' in page, f"{view}: the Home tile leads to the page"
+        assert re.search(rf'<a href="#{view}" data-mark="to-{view}">{re.escape(esc(AREA_NAME[area]))}</a>', page), f"{view}: the Services area index leads to the page"
+    n_areas = f"services in {NUMBER_WORDS[len(D.AREAS)]} areas"
+    assert n_areas in page, n_areas
     assert len(re.findall(r'<li class="listing"', page)) == len(D.ONE_TIME) + len(D.MONTHLY)
     assert len(re.findall(r'<li class="ad', page)) == len(D.BUNDLES) + 1
     for cls in set(re.findall(r'class="pbar ([a-z]+-[0-9a-z-]+)"', page)) | set(re.findall(r'sv (?:sv-sep|sv-bun) (sv-b\d[sb])', page)):
@@ -506,19 +567,31 @@ def build(out_dir, local_font=None, local_three=None):
     n_services = len(D.ONE_TIME) + len(D.MONTHLY)
     n_bundles = len(D.BUNDLES) + 1
 
-    tabs = [f'        <a href="#{a[0]}">{esc(a[1])}</a>' for a in D.AREAS]
+    tabs = [f'        <a href="#{a[0]}">{esc(a[1])}</a>' if a[0] not in D.OWN_PAGES else
+            f'        <a href="#{area_href(a[0])}" data-mark="to-{area_href(a[0])}">{esc(a[1])}</a>' for a in D.AREAS]
     tabs.append('        <a href="#monthly">Monthly</a>')
+    own = [(D.OWN_PAGES[a[0]][0], a[1]) for a in D.AREAS if a[0] in D.OWN_PAGES]
+    nav_pages = "".join(f'\n      <a href="#{v}" data-nav="{v}">{esc(t)}</a>' for v, t in own)
+    menu_pages = "".join(f'\n    <a href="#{v}" data-nav="{v}">{esc(t)}</a>' for v, t in own)
+    foot_pages = "".join(f'\n        <li><a href="#{v}">{esc(t)}</a></li>' for v, t in own)
+    own_note = "".join(f", with {esc(t)} on a page of their own" for v, t in own)
 
     chips = [
         f'          <li><button class="chip" type="button" data-q="{attr(q)}">{esc(label)}</button></li>'
         for label, q in D.STARTERS
     ]
 
-    areas = []
+    areas, own_views = [], []
     for aid, aname, intro in D.AREAS:
         rows = [s for s in D.ONE_TIME if s[1] == aid]
         body = '      <ul class="list">\n' + "\n".join(one_time_li(s) for s in rows) + "\n      </ul>"
-        areas.append(section(aid, aid, aname, f"{intro} Services {rows[0][0]} to {rows[-1][0]}.", body))
+        if aid in D.OWN_PAGES:
+            view, lede = D.OWN_PAGES[aid]
+            areas.append(pointer(aid, aname, intro, view, rows))
+            own_views.append(own_page(view, aname, lede, section(
+                aid, aid, "Step by step", f"{intro} Services {rows[0][0]} to {rows[-1][0]}, each after the ones it builds on.", body)))
+        else:
+            areas.append(section(aid, aid, aname, f"{intro} Services {rows[0][0]} to {rows[-1][0]}.", body))
 
     monthly = section(
         "monthly", "monthly", "Monthly services",
@@ -571,6 +644,12 @@ def build(out_dir, local_font=None, local_three=None):
         "{{FLOW}}": flow(),
         "{{TABS}}": "\n".join(tabs),
         "{{AREAS}}": "\n\n".join(areas),
+        "{{OWN_VIEWS}}": "\n\n".join(own_views),
+        "{{NAV_PAGES}}": nav_pages,
+        "{{MENU_PAGES}}": menu_pages,
+        "{{FOOT_PAGES}}": foot_pages,
+        "{{OWN_NOTE}}": own_note,
+        "{{N_AREAS}}": NUMBER_WORDS[len(D.AREAS)],
         "{{MONTHLY}}": monthly,
         "{{PLANS}}": plan_groups(),
         "{{PLAN_SETS}}": plan_sets(),

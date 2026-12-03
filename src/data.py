@@ -1,10 +1,10 @@
 """Catalog content for the Impact Business Solutions page.
 
-Names, prices and IDs follow the Service Guide Template (1-71, M1-M12, B1-B7).
+Names, prices and IDs follow the Service Guide Template (1-78, M1-M12, B1-B7).
 Problem and deliverable wording follows the service catalog in Drive.
 """
 
-AS_OF = "November 27, 2026"
+AS_OF = "December 3, 2026"
 
 AREAS = [
     ("website", "Website", "Your site and everything built into it."),
@@ -14,7 +14,13 @@ AREAS = [
     ("operations", "Operations", "How the work gets done and written down."),
     ("books", "Books", "The money, from cleanup to year end."),
     ("automation", "Automation", "Work you stop doing by hand."),
+    ("ai-systems", "AI systems", "AI that knows your business and works alongside your team."),
 ]
+
+# Areas shown on a page of their own instead of on the Services page: area -> (page id, line under the page title)
+OWN_PAGES = {
+    "ai-systems": ("ai", "An assistant that knows how you work, agents that take on routine jobs, and one place to see it all. Each service builds on the ones before it, so they're listed in the order to do them."),
+}
 
 # (id, area, name, low, high, unit, problem, what you get)
 ONE_TIME = [
@@ -95,7 +101,24 @@ ONE_TIME = [
     (69, "automation", "AI content pipeline", 150, 300, "", "Social posts take hours?", "A prompt pack, templates and a one-month queue."),
     (70, "automation", "AI phone answering setup", 150, 300, "setup", "Phone rings constantly?", "Call answering with FAQs and a booking hand-off. The tool's subscription is separate."),
     (71, "automation", "Document automation", 150, 300, "", "Documents filled in by hand?", "Quotes, contracts and intake documents generated from a form."),
+
+    (72, "ai-systems", "AI assistant configuration", 150, 300, "", "Paying for AI but barely using it?", "Your chosen AI assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. The tool's subscription is separate."),
+    (73, "ai-systems", "Business knowledge engineering", 200, 500, "", "AI gives generic answers about your business?", "Your procedures, prices, policies and FAQs organized into one knowledge base your AI tools can use, with a guide to keeping it current."),
+    (74, "ai-systems", "Automated Discord development", 250, 500, "", "No single place to run the business from?", "A private Discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. Hosting is separate."),
+    (75, "ai-systems", "Multichannel integration", 200, 400, "", "Messages scattered across calls, email, texts and DMs?", "Calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel."),
+    (76, "ai-systems", "AI agent development", 250, 500, "", "Need help but not ready to hire?", "Up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples."),
+    (77, "ai-systems", "AI environment deployment", 400, 800, "", "AI tools that don't work together?", "Your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. Hardware or hosting is separate."),
+    (78, "ai-systems", "AI security and permissions", 150, 300, "", "Not sure what your AI can see or do?", "Each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map."),
 ]
+
+# One-time services that build on others: they are listed after what they need (key -> the keys it builds on)
+ONE_BUILDS = {
+    73: ["72"],
+    75: ["74"],
+    76: ["72", "73"],
+    77: ["74", "75", "76"],
+    78: ["76", "77"],
+}
 
 # (id, area, name, low, high, problem, what you get each month, builds on)
 MONTHLY = [
@@ -147,8 +170,8 @@ BUNDLES = [
 TURNKEY = {
     "id": 1,
     "name": "Turnkey",
-    "low": 7000, "high": 17100,
-    "sep_low": 8750, "sep_high": 19000,
+    "low": 8280, "high": 20070,
+    "sep_low": 10350, "sep_high": 22300,
     "pitch": "Everything at once: every one-time service that fits your business, as one package priced 10–20% below the parts. Services that don't fit are left out and taken off the price.",
 }
 

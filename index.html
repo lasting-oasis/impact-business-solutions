@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Impact Business Solutions</title>
-<meta name="description" content="83 small-business services and 7 bundles from Impact Business Solutions, each listed with what you get and a starter price.">
+<meta name="description" content="90 small-business services and 7 bundles from Impact Business Solutions, each listed with what you get and a starter price.">
 <script>document.documentElement.className+=' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,7 +77,7 @@ button,input,textarea{font:inherit;color:inherit}
 .menu a{padding:.8rem 0;border-bottom:2px dotted rgba(255,219,31,.45);font-size:1.75rem;line-height:1;text-decoration:none}
 .menu a[aria-current]{color:var(--sheet)}
 .head :focus-visible{outline-color:var(--paper)}
-@media(min-width:54rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
+@media(min-width:64rem){.nav{display:flex;gap:.125rem}.menu-btn{display:none}.menu{display:none!important}}
 
 /* Monthly plans: a wall calendar's bill day, plans as boxed ads grouped by the job they do,
    and a till slip that fills as plans are added. */
@@ -385,6 +385,7 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 
 /* Services: sections and listings */
 .sec{padding-top:2.5rem;scroll-margin-top:calc(var(--stick) - 2rem)}
+.away-go{padding:1rem 0 .25rem}
 .sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.2rem .9rem;padding-top:.75rem;border-top:8px solid var(--ink)}
 .sec-ico{grid-row:1/span 2;display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:.75rem;background:var(--ink);color:var(--paper)}
 .sec-ico .ico{width:2rem;height:2rem}
@@ -647,8 +648,8 @@ a.nm:hover{text-decoration:underline}
 .pm-300-600::after{left:50%;width:50%}
 .pm-50-150::after{left:8.33%;width:16.67%}
 .pm-75-150::after{left:12.5%;width:12.5%}
-.sv-b1b::after{left:36.84%;right:10%}
-.sv-b1s::after{left:46.05%;right:0%}
+.sv-b1b::after{left:37.13%;right:10%}
+.sv-b1s::after{left:46.41%;right:0%}
 .sv-b2b::after{left:44.44%;right:16.67%}
 .sv-b2s::after{left:50%;right:0%}
 .sv-b3b::after{left:41.67%;right:16.67%}
@@ -673,6 +674,7 @@ a.nm:hover{text-decoration:underline}
   <symbol id="i-operations" viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="33" rx="4"/><rect x="17" y="5" width="14" height="8" rx="2.5" fill="currentColor" stroke="none"/><path d="M15 23l3 3 5-6M27 23h7M15 33l3 3 5-6M27 33h7"/></symbol>
   <symbol id="i-books" viewBox="0 0 48 48"><path d="M10 7h24a4 4 0 0 1 4 4v30H14a4 4 0 0 1-4-4z"/><path d="M10 37a4 4 0 0 1 4-4h24M17 15h14M17 22h9"/></symbol>
   <symbol id="i-automation" viewBox="0 0 48 48"><path d="M27 4 10 27h11l-2 17 19-25H27z" fill="currentColor"/></symbol>
+  <symbol id="i-ai-systems" viewBox="0 0 48 48"><path d="M20 6c1.7 9.3 5.7 13.3 15 15-9.3 1.7-13.3 5.7-15 15-1.7-9.3-5.7-13.3-15-15 9.3-1.7 13.3-5.7 15-15z"/><path d="M37 29c.9 4.2 2.8 6.1 7 7-4.2.9-6.1 2.8-7 7-.9-4.2-2.8-6.1-7-7 4.2-.9 6.1-2.8 7-7z"/></symbol>
   <symbol id="i-monthly" viewBox="0 0 48 48"><path d="M39 22a15 15 0 0 0-27.5-7M9 26a15 15 0 0 0 27.5 7M10 6v9h9M38 42v-9h-9"/></symbol>
   <symbol id="i-bundle" viewBox="0 0 48 48"><path d="M24 5l17 8v22l-17 8-17-8V13z"/><path d="M7 13l17 8 17-8M24 21v22"/></symbol>
   <symbol id="i-call" viewBox="0 0 48 48"><path d="M8 9h32a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H23l-9 8v-8H8a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M14 18h20M14 25h12"/></symbol>
@@ -697,6 +699,7 @@ a.nm:hover{text-decoration:underline}
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#services" data-nav="services">Services</a>
+      <a href="#ai" data-nav="ai">AI systems</a>
       <a href="#bundles" data-nav="bundles">Bundles</a>
       <a href="#plans" data-nav="plans">Monthly plans</a>
       <a href="#how-it-works" data-nav="how-it-works">How it works</a>
@@ -717,6 +720,7 @@ a.nm:hover{text-decoration:underline}
   <nav class="menu d" id="menu" aria-label="Menu" hidden>
     <a href="#home" data-nav="home">Home</a>
     <a href="#services" data-nav="services">Services</a>
+    <a href="#ai" data-nav="ai">AI systems</a>
     <a href="#bundles" data-nav="bundles">Bundles</a>
     <a href="#plans" data-nav="plans">Monthly plans</a>
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
@@ -734,7 +738,7 @@ a.nm:hover{text-decoration:underline}
     <div class="wrap hero-top">
       <h1 class="d"><span>Name the problem.</span> <span>See the price.</span></h1>
       <div class="hero-sub">
-        <p class="lede">Impact Business Solutions fixes what slows a small business down. All 83 services and 7 bundles are listed with what you get and a starter price.</p>
+        <p class="lede">Impact Business Solutions fixes what slows a small business down. All 90 services and 7 bundles are listed with what you get and a starter price.</p>
         <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#book">Book a call</a></p>
       </div>
       <div class="finder">
@@ -770,7 +774,7 @@ a.nm:hover{text-decoration:underline}
     <div class="wrap">
       <div class="band-head">
         <h2 class="d">Browse by area</h2>
-        <p>83 services in seven areas. Each dot is a one-time service, and each blue pill is a monthly one.</p>
+        <p>90 services in eight areas. Each dot is a one-time service, and each blue pill is a monthly one.</p>
       </div>
       <ul class="areas">
         <li><a class="area" href="#website">
@@ -822,6 +826,13 @@ a.nm:hover{text-decoration:underline}
           <p class="num">10 one-time, 1 monthly</p>
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i></span>
         </a></li>
+        <li><a class="area" href="#ai">
+          <svg class="ico" aria-hidden="true"><use href="#i-ai-systems"/></svg>
+          <h3 class="d">AI systems</h3>
+          <p class="intro">AI that knows your business and works alongside your team.</p>
+          <p class="num">7 one-time</p>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </a></li>
         <li><a class="area inv" href="#bundles">
           <svg class="ico" aria-hidden="true"><use href="#i-bundle"/></svg>
           <h3 class="d">Bundles</h3>
@@ -837,19 +848,19 @@ a.nm:hover{text-decoration:underline}
     <div class="wrap split">
       <div class="band-head">
         <h2 class="d">What it costs to start</h2>
-        <p>64 of the 71 one-time services start at $150 or less.</p>
+        <p>66 of the 78 one-time services start at $150 or less.</p>
         <p><a class="btn alt" href="#services">See every price</a></p>
       </div>
       <figure class="histo">
-        <p class="vh">One-time services by starting price: 3 at $50, 8 at $75, 33 at $100, 20 at $150, 4 at $200, 2 at $250 and 1 at $400.</p>
+        <p class="vh">One-time services by starting price: 3 at $50, 8 at $75, 33 at $100, 22 at $150, 6 at $200, 4 at $250 and 2 at $400.</p>
         <div class="bins" aria-hidden="true">
           <div class="bin"><b class="d">3</b><span class="stack"><i></i><i></i><i></i></span></div>
           <div class="bin"><b class="d">8</b><span class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
           <div class="bin"><b class="d">33</b><span class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <div class="bin"><b class="d">20</b><span class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="bin"><b class="d">22</b><span class="stack"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="bin"><b class="d">6</b><span class="stack"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
           <div class="bin"><b class="d">4</b><span class="stack"><i></i><i></i><i></i><i></i></span></div>
           <div class="bin"><b class="d">2</b><span class="stack"><i></i><i></i></span></div>
-          <div class="bin"><b class="d">1</b><span class="stack"><i></i></span></div>
         </div>
         <div class="vals" aria-hidden="true"><span>$50</span><span>$75</span><span>$100</span><span>$150</span><span>$200</span><span>$250</span><span>$400</span></div>
         <figcaption>Each dot is a one-time service, stacked at the price it starts from. The smallest one-time order is $100.</figcaption>
@@ -929,7 +940,7 @@ a.nm:hover{text-decoration:underline}
   <div class="page-head">
     <div class="wrap">
       <h1 class="d" tabindex="-1">Services</h1>
-      <p>All 83, grouped by area. Search by the problem you have, or jump to an area.</p>
+      <p>All 90, grouped by area, with AI systems on a page of their own. Search by the problem you have, or jump to an area.</p>
       <form class="search" id="search" role="search">
         <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
         <label class="vh" for="q">Search services</label>
@@ -955,6 +966,7 @@ a.nm:hover{text-decoration:underline}
         <a href="#operations">Operations</a>
         <a href="#books">Books</a>
         <a href="#automation">Automation</a>
+        <a href="#ai" data-mark="to-ai">AI systems</a>
         <a href="#monthly">Monthly</a>
       </nav>
     </div>
@@ -1834,6 +1846,15 @@ a.nm:hover{text-decoration:underline}
       </ul>
     </section>
 
+    <section class="sec away" id="to-ai" data-spy aria-labelledby="h-to-ai">
+      <header class="sec-head">
+        <span class="sec-ico"><svg class="ico" aria-hidden="true"><use href="#i-ai-systems"/></svg></span>
+        <h2 class="d" id="h-to-ai">AI systems</h2>
+        <p>AI that knows your business and works alongside your team. Services 72 to 78 have a page of their own.</p>
+      </header>
+      <p class="away-go"><a class="btn" href="#ai">See AI systems</a></p>
+    </section>
+
     <section class="sec" id="monthly" data-group aria-labelledby="h-monthly">
       <header class="sec-head">
         <span class="sec-ico"><svg class="ico" aria-hidden="true"><use href="#i-monthly"/></svg></span>
@@ -1990,6 +2011,110 @@ a.nm:hover{text-decoration:underline}
   </div>
 </section>
 
+<!-- AI systems -->
+<section class="view" id="ai" data-view>
+  <div class="page-head">
+    <div class="wrap">
+      <h1 class="d" tabindex="-1">AI systems</h1>
+      <p>An assistant that knows how you work, agents that take on routine jobs, and one place to see it all. Each service builds on the ones before it, so they’re listed in the order to do them.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="sec" id="ai-systems" data-group aria-labelledby="h-ai-systems">
+      <header class="sec-head">
+        <span class="sec-ico"><svg class="ico" aria-hidden="true"><use href="#i-ai-systems"/></svg></span>
+        <h2 class="d" id="h-ai-systems">Step by step</h2>
+        <p>AI that knows your business and works alongside your team. Services 72 to 78, each after the ones it builds on.</p>
+      </header>
+      <ul class="list">
+      <li class="listing" id="s72" data-hay="72 ai assistant configuration paying for ai but barely using it? your chosen ai assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. the tool&#x27;s subscription is separate. ai systems one-time service" data-key="72" data-lo="150" data-hi="300">
+        <span class="id"><span class="vh">Service </span>72</span>
+        <h3>AI assistant configuration</h3>
+        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
+        <p class="blurb"><b>Paying for AI but barely using it?</b> Your chosen AI assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. The tool’s subscription is separate.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="72" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI assistant configuration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s72">Details<span class="vh">: AI assistant configuration</span></button></p>
+        <div class="det" id="d-s72" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>Your choice of AI assistant, with an account in your name</li><li>A 30-minute interview about the tasks you want help with</li></ul>
+        </div>
+      </li>
+      <li class="listing" id="s73" data-hay="73 business knowledge engineering ai gives generic answers about your business? your procedures, prices, policies and faqs organized into one knowledge base your ai tools can use, with a guide to keeping it current. ai systems one-time service" data-key="73" data-lo="200" data-hi="500">
+        <span class="id"><span class="vh">Service </span>73</span>
+        <h3>Business knowledge engineering</h3>
+        <p class="price">$200–$500<span class="pbar pb-200-500" aria-hidden="true"></span></p>
+        <p class="blurb"><b>AI gives generic answers about your business?</b> Your procedures, prices, policies and FAQs organized into one knowledge base your AI tools can use, with a guide to keeping it current.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="73" aria-pressed="false"><span>Add to cart</span><span class="vh">: Business knowledge engineering</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s73">Details<span class="vh">: Business knowledge engineering</span></button></p>
+        <div class="det" id="d-s73" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>A Google account in your name for the sheets and automations</li><li>Your current procedures, price lists, policies and FAQs, in any form</li></ul>
+          <p class="also">Builds on <a href="#s72">72 AI assistant configuration</a>.</p>
+        </div>
+      </li>
+      <li class="listing" id="s74" data-hay="74 automated discord development no single place to run the business from? a private discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. hosting is separate. ai systems one-time service" data-key="74" data-lo="250" data-hi="500">
+        <span class="id"><span class="vh">Service </span>74</span>
+        <h3>Automated Discord development</h3>
+        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
+        <p class="blurb"><b>No single place to run the business from?</b> A private Discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. Hosting is separate.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="74" aria-pressed="false"><span>Add to cart</span><span class="vh">: Automated Discord development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s74">Details<span class="vh">: Automated Discord development</span></button></p>
+        <div class="det" id="d-s74" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>Your office’s recurring tasks and who does each one</li><li>A Discord account in your name to own the server</li></ul>
+        </div>
+      </li>
+      <li class="listing" id="s75" data-hay="75 multichannel integration messages scattered across calls, email, texts and dms? calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel. ai systems one-time service" data-key="75" data-lo="200" data-hi="400">
+        <span class="id"><span class="vh">Service </span>75</span>
+        <h3>Multichannel integration</h3>
+        <p class="price">$200–$400<span class="pbar pb-200-400" aria-hidden="true"></span></p>
+        <p class="blurb"><b>Messages scattered across calls, email, texts and DMs?</b> Calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="75" aria-pressed="false"><span>Add to cart</span><span class="vh">: Multichannel integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s75">Details<span class="vh">: Multichannel integration</span></button></p>
+        <div class="det" id="d-s75" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>Your business phone number</li><li>Your business email address</li><li>Admin access to your social media pages, or an OK to create them in your name</li><li>A business texting provider in your name</li></ul>
+          <p class="also">Builds on <a href="#s74">74 Automated Discord development</a>.</p>
+        </div>
+      </li>
+      <li class="listing" id="s76" data-hay="76 ai agent development need help but not ready to hire? up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples. ai systems one-time service" data-key="76" data-lo="250" data-hi="500">
+        <span class="id"><span class="vh">Service </span>76</span>
+        <h3>AI agent development</h3>
+        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
+        <p class="blurb"><b>Need help but not ready to hire?</b> Up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="76" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI agent development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s76">Details<span class="vh">: AI agent development</span></button></p>
+        <div class="det" id="d-s76" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>The tasks you want each agent to do, with 3 real examples of each</li><li>Your approval of each agent’s test answers before it goes live</li></ul>
+          <p class="also">Builds on <a href="#s72">72 AI assistant configuration</a> and <a href="#s73">73 Business knowledge engineering</a>.</p>
+        </div>
+      </li>
+      <li class="listing" id="s77" data-hay="77 ai environment deployment ai tools that don&#x27;t work together? your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. hardware or hosting is separate. ai systems one-time service" data-key="77" data-lo="400" data-hi="800">
+        <span class="id"><span class="vh">Service </span>77</span>
+        <h3>AI environment deployment</h3>
+        <p class="price">$400–$800<span class="pbar pb-400-800" aria-hidden="true"></span></p>
+        <p class="blurb"><b>AI tools that don’t work together?</b> Your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. Hardware or hosting is separate.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="77" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI environment deployment</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s77">Details<span class="vh">: AI environment deployment</span></button></p>
+        <div class="det" id="d-s77" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>A small computer or a cloud server in your name to run the system</li></ul>
+          <p class="also">Builds on <a href="#s74">74 Automated Discord development</a>, <a href="#s75">75 Multichannel integration</a> and <a href="#s76">76 AI agent development</a>.</p>
+        </div>
+      </li>
+      <li class="listing" id="s78" data-hay="78 ai security and permissions not sure what your ai can see or do? each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map. ai systems one-time service" data-key="78" data-lo="150" data-hi="300">
+        <span class="id"><span class="vh">Service </span>78</span>
+        <h3>AI security and permissions</h3>
+        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
+        <p class="blurb"><b>Not sure what your AI can see or do?</b> Each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map.</p>
+        <p class="acts"><button class="pick" type="button" data-pick="78" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI security and permissions</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s78">Details<span class="vh">: AI security and permissions</span></button></p>
+        <div class="det" id="d-s78" hidden>
+          <p><b>You bring</b></p>
+          <ul><li>Who on your team may approve what the agents do</li><li>Admin access to the accounts the agents use</li></ul>
+          <p class="also">Builds on <a href="#s76">76 AI agent development</a> and <a href="#s77">77 AI environment deployment</a>.</p>
+        </div>
+      </li>
+      </ul>
+    </section>
+    <p class="after">Buying several? Every one-time service, these included, is part of <a href="#b1">B1 Turnkey</a> at 10–20% less than buying each one.</p>
+  </div>
+</section>
+
 <!-- Bundles -->
 <section class="view" id="bundles" data-view>
   <div class="page-head">
@@ -2084,10 +2209,10 @@ a.nm:hover{text-decoration:underline}
         <h3>Turnkey</h3>
         <p class="pitch">Everything at once: every one-time service that fits your business, as one package priced 10–20% below the parts. Services that don’t fit are left out and taken off the price.</p>
         <ul class="parts" aria-label="Included services">
-          <li><a href="#services"><b>1–71</b> Every one-time service that fits</a></li>
+          <li><a href="#services"><b>1–78</b> Every one-time service that fits</a></li>
         </ul>
         <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b1s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b1b"></i></span></span>
-        <p class="cost"><strong><small>About</small> $7,000–$17,100</strong><span class="saved">Save 10–20%</span><span class="sep">Bought separately: $8,750–$19,000 if all 71 apply</span></p>
+        <p class="cost"><strong><small>About</small> $8,280–$20,070</strong><span class="saved">Save 10–20%</span><span class="sep">Bought separately: $10,350–$22,300 if all 78 apply</span></p>
       </li>
     </ul>
   </div>
@@ -2500,13 +2625,14 @@ a.nm:hover{text-decoration:underline}
   <div class="wrap">
     <div>
       <h2 class="d">Impact Business Solutions</h2>
-      <p>83 services and 7 bundles for small businesses, each with a starter price.</p>
+      <p>90 services and 7 bundles for small businesses, each with a starter price.</p>
     </div>
     <div>
       <h2 class="d">Pages</h2>
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="#ai">AI systems</a></li>
         <li><a href="#bundles">Bundles</a></li>
         <li><a href="#plans">Monthly plans</a></li>
         <li><a href="#how-it-works">How it works</a></li>
@@ -2521,7 +2647,7 @@ a.nm:hover{text-decoration:underline}
         <div><dt>Email</dt><dd><span class="todo">[Email address: to be added]</span></dd></div>
       </dl>
     </div>
-    <p class="fine">Starter prices in US dollars as of November 27, 2026.</p>
+    <p class="fine">Starter prices in US dollars as of December 3, 2026.</p>
   </div>
 </footer>
 
@@ -2545,6 +2671,10 @@ a.nm:hover{text-decoration:underline}
   var q=$('q'),count=$('q-count'),clear=$('q-clear'),none=$('none'),noneTerm=$('none-term'),hits=$('hits');
   var tabs=$('tabs'),tabLinks=all('a',tabs);
   var items=all('.listing[data-hay]'),groups=all('[data-group]'),ads=all('.ad[data-hay]');
+  /* An area with a page of its own is searched from here too: its matches are counted, and listed as links to that page. */
+  var servicesView=$('services');
+  var here=items.filter(function(el){return servicesView.contains(el);}),away=items.filter(function(el){return !servicesView.contains(el);});
+  var awayTabs=all('a[data-mark]',tabs),awaySecs=all('.sec.away');
 
   function norm(s){
     return s.toLowerCase().replace(/[‘’]/g,"'").replace(/[“”]/g,'"').trim();
@@ -2559,28 +2689,43 @@ a.nm:hover{text-decoration:underline}
       var hay=el.getAttribute('data-hay');
       return words.every(function(w){return hay.indexOf(w)!==-1;});
     }
-    items.forEach(function(el){
+    here.forEach(function(el){
       var ok=has(el);
       el.hidden=!ok;
       if(ok){shown++;}
     });
     groups.forEach(function(g){
+      if(!servicesView.contains(g)){return;}
       var any=!!g.querySelector('.listing:not([hidden])');
       g.hidden=!any;
       var link=tabs.querySelector('a[href="#'+g.id+'"]');
       if(link){link.hidden=!any;}
     });
     var active=words.length>0;
-    count.innerHTML=active?(shown+' of '+items.length+'<span class="vh"> services shown</span>'):'';
+    var far=active?away.filter(has):[],found=shown+far.length;
+    awayTabs.forEach(function(a){
+      var page=a.getAttribute('href').slice(1);
+      a.hidden=active&&!far.some(function(el){return el.closest('[data-view]').id===page;});
+    });
+    awaySecs.forEach(function(s){s.hidden=active;});
+    count.innerHTML=active?(found+' of '+items.length+'<span class="vh"> services shown</span>'):'';
     clear.hidden=!active;
-    none.hidden=!(active&&shown===0);
-    index.hidden=active&&shown===0;
+    none.hidden=!(active&&found===0);
+    index.hidden=active&&found===0;
     noneTerm.textContent=q.value.trim();
+    var lines=[],pages={},order=[];
+    far.forEach(function(el){
+      var v=el.closest('[data-view]');
+      if(!pages[v.id]){pages[v.id]={name:v.querySelector('h1').textContent,links:[]};order.push(v.id);}
+      pages[v.id].links.push('<a href="#'+el.id+'">'+el.getAttribute('data-key')+' '+esc(el.querySelector('h3').textContent)+'</a>');
+    });
+    order.forEach(function(id){lines.push('On the '+esc(pages[id].name)+' page: '+pages[id].links.join(', '));});
     var links=active?ads.filter(has).map(function(ad){
       return '<a href="#'+ad.id+'">'+ad.getAttribute('data-label')+'</a>';
     }):[];
-    hits.hidden=links.length===0;
-    hits.innerHTML=links.length?('Bundles that match: '+links.join(', ')):'';
+    if(links.length){lines.push('Bundles that match: '+links.join(', '));}
+    hits.hidden=lines.length===0;
+    hits.innerHTML=lines.join('<br>');
   }
 
   function search(term){
@@ -3134,7 +3279,7 @@ a.nm:hover{text-decoration:underline}
     if(id===current){return;}
     current=id;
     tabLinks.forEach(function(a){
-      if(a.getAttribute('href')==='#'+id){
+      if(a.getAttribute('href')==='#'+id||a.getAttribute('data-mark')===id){
         a.setAttribute('aria-current','location');
         var left=a.offsetLeft-(tabs.clientWidth-a.offsetWidth)/2;
         tabs.scrollTo({left:Math.max(0,left),behavior:calm?'auto':'smooth'});
@@ -3155,7 +3300,7 @@ a.nm:hover{text-decoration:underline}
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(e){if(e.isIntersecting){mark(e.target.id);}});
     },{rootMargin:'-32% 0px -63% 0px'});
-    groups.forEach(function(g){spy.observe(g);});
+    groups.concat(awaySecs).forEach(function(g){if(servicesView.contains(g)){spy.observe(g);}});
   }
 
   /* ---------- Demo booking: works in this browser, sends nothing ---------- */
@@ -3387,6 +3532,7 @@ a.nm:hover{text-decoration:underline}
     'operations':[['f','M8 9h32v36H8z'],['c','M13 16h22v24H13z'],['f','M17 3h14v10H17z'],['s','M18 28l5 5 8-10',5]],
     'books':[['f','M9 4h27a4 4 0 0 1 4 4v37H14a5 5 0 0 1-5-5z'],['c','M16 12h17v7H16z'],['c','M15 35h20v4H15z']],
     'automation':[['f','M30 1 6 28h14l-4 19 26-30H28z']],
+    'ai-systems':[['f','M20 2c2 12 7 17 19 19-12 2-17 7-19 19-2-12-7-17-19-19 12-2 17-7 19-19z'],['f','M38 28c1.2 5.6 3.4 7.8 9 9-5.6 1.2-7.8 3.4-9 9-1.2-5.6-3.4-7.8-9-9 5.6-1.2 7.8-3.4 9-9z']],
     'monthly':[['f','M5 9h38v36H5z'],['c','M10 20h28v20H10z'],['f','M13 3h5v10h-5z'],['f','M30 3h5v10h-5z'],['f','M25 28h9v8h-9z']]
   };
   var masks={},MASK=96;

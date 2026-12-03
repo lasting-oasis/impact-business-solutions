@@ -132,8 +132,9 @@ const fs = require('fs');
   ok('home search: lands on Services', (await viewOn(m)) === 'services', await viewOn(m));
   ok('home search: carries the words over', (await m.inputValue('#q')) === 'invoice');
   const c1 = await m.textContent('#q-count');
-  const vis1 = await m.evaluate(() => document.querySelectorAll('.listing:not([hidden])').length);
-  ok('search: count matches what is shown', /^\d+ of 83/.test(c1) && parseInt(c1, 10) === vis1 && vis1 > 0 && vis1 < 83, `${c1} / ${vis1} visible`);
+  // what is shown: listings on the Services page, plus links to matches on the AI systems page
+  const vis1 = await m.evaluate(() => document.querySelectorAll('#services .listing:not([hidden])').length + document.querySelectorAll('#hits a[href^="#s"]').length);
+  ok('search: count matches what is shown', /^\d+ of 90/.test(c1) && parseInt(c1, 10) === vis1 && vis1 > 0 && vis1 < 90, `${c1} / ${vis1} visible`);
   ok('search: empty areas are hidden', await m.evaluate(() => [...document.querySelectorAll('[data-group]')]
     .every((g) => g.hidden === !g.querySelector('.listing:not([hidden])'))));
   await shot(m, 'm-search');
@@ -142,7 +143,7 @@ const fs = require('fs');
   ok('search: says when nothing matches', await shown(m, '#none'), await m.textContent('#q-count'));
   await shot(m, 'm-none');
   await m.click('#none-clear');
-  ok('search: clearing shows all 83', (await m.evaluate(() => document.querySelectorAll('.listing:not([hidden])').length)) === 83);
+  ok('search: clearing shows all 90', (await m.evaluate(() => document.querySelectorAll('.listing:not([hidden])').length)) === 90);
   ok('search: clearing empties the box', (await m.inputValue('#q')) === '');
 
   // The hero answers in place: a starter chip, typing, and the dot picture
@@ -233,6 +234,57 @@ const fs = require('fs');
   await go(m, '#nope');
   ok('unknown address: falls back to Home', (await viewOn(m)) === 'home');
 
+  // ---------------- AI systems: a page of its own ----------------
+  await m.click('#menu-btn');
+  await m.click('#menu a[href="#ai"]');
+  await m.waitForTimeout(300); await settle(m);
+  ok('menu: AI systems opens its own page', (await viewOn(m)) === 'ai' && (await m.getAttribute('#menu a[href="#ai"]', 'aria-current')) === 'page', await viewOn(m));
+  ok('AI page: services 72 to 78, in order, all shown', (await m.evaluate(() => [...document.querySelectorAll('#ai .listing:not([hidden])')].map((l) => l.id).join(' '))) === 's72 s73 s74 s75 s76 s77 s78');
+  ok('AI page: none of them is also listed on Services', (await m.evaluate(() => document.querySelectorAll('#services [data-key="72"], #services [data-key="78"]').length)) === 0);
+  ok('phone AI page: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  await scrollShots(m, 'm-ai-', 6);
+  // the Home tile and the Services tab lead to the page, at its top
+  await go(m, '#home');
+  await m.evaluate(() => document.querySelector('.area[href="#ai"]').scrollIntoView({ block: 'center' }));
+  await m.click('.area[href="#ai"]');
+  await m.waitForTimeout(300); await settle(m);
+  ok('area tile: AI systems opens its page at the top', (await viewOn(m)) === 'ai' && (await m.evaluate(() => window.pageYOffset)) === 0, await viewOn(m));
+  await go(m, '#services');
+  await tap(m, '#tabs a[href="#ai"]');
+  await m.waitForTimeout(300); await settle(m);
+  ok('area index: the AI systems tab opens its page', (await viewOn(m)) === 'ai', await viewOn(m));
+  // searching on Services finds AI services too, linked to their page
+  await go(m, '#services');
+  await m.fill('#q', 'agents');
+  await m.waitForTimeout(150);
+  const c2 = (await m.textContent('#q-count')) || '';
+  const ai2 = await m.evaluate(() => [...document.querySelectorAll('#hits a[href^="#s"]')].map((a) => a.getAttribute('href')));
+  const here2 = await m.evaluate(() => document.querySelectorAll('#services .listing:not([hidden])').length);
+  ok('search: AI matches are linked to their page and counted', ai2.includes('#s76') && !(await shown(m, '#none')) && (await shown(m, '#hits')) && parseInt(c2, 10) === here2 + ai2.length, `${c2} · here ${here2} · ${ai2.join(' ')}`);
+  ok('search: the AI tab stays while AI services match', await shown(m, '#tabs a[href="#ai"]'));
+  await shot(m, 'm-search-ai');
+  await m.click('#hits a[href="#s76"]');
+  await m.waitForTimeout(300); await settle(m);
+  b = await box(m, '#s76');
+  ok('AI link: opens the AI page at 76 and marks it', (await viewOn(m)) === 'ai' && b.top >= 40 && b.top < 600 && (await m.evaluate(() => document.getElementById('s76').classList.contains('is-target'))), `top ${b.top}`);
+  await go(m, '#services');
+  await m.fill('#q', 'invoice');
+  await m.waitForTimeout(150);
+  ok('search: the AI tab hides when no AI service matches', !(await shown(m, '#tabs a[href="#ai"]')));
+  await m.fill('#q', '');
+  // the hero answers with the AI picture
+  await go(m, '#home');
+  await m.fill('#find-q', 'agents');
+  await m.waitForTimeout(500);
+  ok('typing: an AI answer draws the AI picture', (await m.evaluate(() => window.__ibsPicture)) === 'ai-systems' && /AI agent development/.test(await txt(m, '#ans')), await txt(m, '#ans'));
+  await m.click('#ans-clear');
+  // the cart takes AI services like any other
+  await go(m, '#s72');
+  await tap(m, '#s72 [data-pick]');
+  ok('AI cart: adding 72 shows it in the bar', /^1 service in your cart/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$150–$300', await txt(m, '#bar'));
+  await tap(m, '#s72 [data-pick]');
+  ok('AI cart: a second tap takes it off', (await m.evaluate(() => document.querySelectorAll('[data-pick][aria-pressed="true"]').length)) === 0);
+
   // How it works
   await go(m, '#how-it-works');
   ok('phone how-it-works: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
@@ -311,8 +363,8 @@ const fs = require('fs');
   // ---------------- My list: the quote builder ----------------
   await go(m, '#s1');
   await tap(m, '#s1 [data-pick]');
-  ok('list: adding marks the button and brings up the bar', (await m.getAttribute('#s1 [data-pick]', 'aria-pressed')) === 'true' && /On my list/.test(await txt(m, '#s1 [data-pick]'))
-    && (await shown(m, '#bar')) && /^1 service on my list/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$250–$500', await txt(m, '#bar'));
+  ok('list: adding marks the button and brings up the bar', (await m.getAttribute('#s1 [data-pick]', 'aria-pressed')) === 'true' && /In your cart/.test(await txt(m, '#s1 [data-pick]'))
+    && (await shown(m, '#bar')) && /^1 service in your cart/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$250–$500', await txt(m, '#bar'));
   await tap(m, '#s1 .tog');
   ok('details: opens what you bring', (await shown(m, '#d-s1')) && /You bring/.test(await txt(m, '#d-s1')) && /business phone number/.test(await txt(m, '#d-s1')) && (await m.getAttribute('#s1 .tog', 'aria-expanded')) === 'true');
   await m.waitForTimeout(250);
@@ -320,7 +372,7 @@ const fs = require('fs');
   await tap(m, '#s1 .tog');
   ok('details: closes again', !(await shown(m, '#d-s1')));
   for (const sel of ['#s23 [data-pick]', '#s25 [data-pick]', '#m10 [data-pick]']) await tap(m, sel);
-  ok('list: a complete bundle is priced as the bundle', /^4 services on my list/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$400–$750 and $150–$400 a month', await txt(m, '#bar-p'));
+  ok('list: a complete bundle is priced as the bundle', /^4 services in your cart/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$400–$750 and $150–$400 a month', await txt(m, '#bar-p'));
   ok('list: nav shows the count', (await m.evaluate(() => document.querySelector('#menu [data-count]').textContent)) === '4');
   await tap(m, '#bar a');
   await m.waitForTimeout(350);
@@ -348,17 +400,17 @@ const fs = require('fs');
   await tap(m, '#slots button[data-min]');
   await tap(m, '#bk-form button[type="submit"]');
   await m.waitForTimeout(300);
-  ok('book: the confirmation carries the list', /Your list/.test(await txt(m, '#bk-facts')) && /B7 Back Office bundle \(M10, M11\): \$200–\$450 a month/.test(await txt(m, '#bk-facts')), (await txt(m, '#bk-facts')).slice(-150));
+  ok('book: the confirmation carries the list', /Your cart/.test(await txt(m, '#bk-facts')) && /B7 Back Office bundle \(M10, M11\): \$200–\$450 a month/.test(await txt(m, '#bk-facts')), (await txt(m, '#bk-facts')).slice(-150));
   await tap(m, '#bk-cancel');
   await go(m, '#bundles');
   await tap(m, '#b3 [data-bundle]');
-  ok('bundle button: adds every part', /^7 services on my list/.test(await txt(m, '#bar-n')) && (await m.getAttribute('#b3 [data-bundle]', 'aria-pressed')) === 'true', await txt(m, '#bar'));
+  ok('bundle button: adds every part', /^7 services in your cart/.test(await txt(m, '#bar-n')) && (await m.getAttribute('#b3 [data-bundle]', 'aria-pressed')) === 'true', await txt(m, '#bar'));
   await m.evaluate(() => document.getElementById('b3').scrollIntoView({ block: 'center' }));
   await m.waitForTimeout(250);
   await shot(m, 'm-bundle-added');
   ok('bundles: savings bars have drawn', await m.evaluate(() => document.querySelector('#b3 .save').classList.contains('is-in')));
   await tap(m, '#b3 [data-bundle]');
-  ok('bundle button: a second tap takes them off', /^4 services on my list/.test(await txt(m, '#bar-n')));
+  ok('bundle button: a second tap takes them off', /^4 services in your cart/.test(await txt(m, '#bar-n')));
   await go(m, '#my-list');
   await tap(m, '#ml-clear');
   ok('list: clearing empties it', (await shown(m, '#ml-empty')) && !(await shown(m, '#ml')) && (await m.evaluate(() => localStorage.getItem('ibs-list'))) === '[]'
@@ -375,7 +427,7 @@ const fs = require('fs');
   for (const w of [320, 344, 360, 768, 1024]) {
     const p = await open({ width: w, height: 800 }, w < 700, 'reduce');
     const res = [];
-    for (const h of ['#home', '#services', '#bundles', '#how-it-works', '#my-list', '#book']) {
+    for (const h of ['#home', '#services', '#ai', '#bundles', '#how-it-works', '#my-list', '#book']) {
       await go(p, h);
       res.push(await overflow(p));
     }
@@ -394,6 +446,18 @@ const fs = require('fs');
       ok('1024px hero: headline on two lines with the search beside it', g.lines === 2 && g.beside, JSON.stringify(g));
     }
     await p.context().close();
+  }
+
+  // The header: below the width where every link fits on one line, the menu button stands in for the nav
+  for (const w of [880, 1000, 1024, 1100]) {
+    const hw = await open({ width: w, height: 700 }, false, 'reduce');
+    const fit = await hw.evaluate(() => ({ over: document.documentElement.scrollWidth - window.innerWidth,
+      nav: getComputedStyle(document.querySelector('.nav')).display !== 'none', menuBtn: getComputedStyle(document.getElementById('menu-btn')).display !== 'none',
+      navH: Math.round(document.querySelector('.nav').getBoundingClientRect().height), headH: Math.round(document.querySelector('.head-in').getBoundingClientRect().height) }));
+    const good = fit.over <= 0 && fit.headH <= 64 && (w >= 1024 ? fit.nav && !fit.menuBtn && fit.navH <= 40 : !fit.nav && fit.menuBtn);
+    ok(`${w}px: header on one line, ${w >= 1024 ? 'every nav link fits' : 'menu button instead of the nav'}`, good, JSON.stringify(fit));
+    await shot(hw, `w${w}-head`);
+    await hw.context().close();
   }
 
   // ---------------- Desktop, reduced motion ----------------
@@ -422,6 +486,14 @@ const fs = require('fs');
   await go(d, '#local-visibility');
   await shot(d, 'd-services-2');
   ok('desktop services: no sideways overflow', (await overflow(d)) <= 0, await overflow(d));
+  await d.click('.nav a[href="#ai"]');
+  await d.waitForTimeout(300); await settle(d);
+  ok('desktop nav: opens AI systems and marks it', (await viewOn(d)) === 'ai' && (await d.getAttribute('.nav a[href="#ai"]', 'aria-current')) === 'page', await viewOn(d));
+  ok('desktop AI page: no sideways overflow', (await overflow(d)) <= 0, await overflow(d));
+  await shot(d, 'd-ai-1');
+  await d.evaluate(() => window.scrollTo(0, 640));
+  await d.waitForTimeout(120);
+  await shot(d, 'd-ai-2');
   await go(d, '#bundles');
   await shot(d, 'd-bundles-1');
   await d.evaluate(() => window.scrollTo(0, 620));
