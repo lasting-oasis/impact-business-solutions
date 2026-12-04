@@ -1274,6 +1274,9 @@ a.nm:hover{text-decoration:underline}
   /* ---------- My list: a running starter price, with bundles applied ---------- */
   var LIST_KEY='ibs-list',list=[],bar=$('bar');
   function onList(k){return list.indexOf(k)!==-1;}
+  /* Services in development can't be ordered: they never enter the cart, and a cart saved before they were
+     marked loses them when it is read back. The relay must refuse them too; this is only the page's half. */
+  function orderable(k){return !!svc[k]&&!svc[k].dev;}
   /* A bundle applies when every part is on the list. A service counts toward one bundle only, the bigger saving first. */
   function plan(){
     var used={},applied=[],tips=[];
@@ -1298,7 +1301,7 @@ a.nm:hover{text-decoration:underline}
       if(applied.indexOf(b)!==-1){return;}
       var missing=b.parts.filter(function(p){return !onList(p);});
       var free=b.parts.filter(function(p){return onList(p)&&!used[p];});
-      if(missing.length===1&&free.length===b.parts.length-1){tips.push({b:b,add:missing[0]});}
+      if(missing.length===1&&free.length===b.parts.length-1&&orderable(missing[0])){tips.push({b:b,add:missing[0]});}
     });
     return {applied:applied,rest:rest,t:t,tips:tips};
   }
@@ -1622,7 +1625,7 @@ a.nm:hover{text-decoration:underline}
   });});
   $('od-copy').addEventListener('click',function(){copyOut($('od-copy-text').value,this,$('od-copy-text'),$('od-copy-text'));});
   function setList(keys,bump){
-    list=keys.filter(function(k,i){return svc[k]&&keys.indexOf(k)===i;}).sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
+    list=keys.filter(function(k,i){return orderable(k)&&keys.indexOf(k)===i;}).sort(function(a,b){return order.indexOf(a)-order.indexOf(b);});
     try{localStorage.setItem(LIST_KEY,JSON.stringify(list));}catch(e){}
     drawList(bump);
   }
@@ -1640,12 +1643,13 @@ a.nm:hover{text-decoration:underline}
     var b=e.target.closest('[data-pick]'),k;
     if(b){
       k=b.getAttribute('data-pick');
+      if(!orderable(k)){return;}
       setList(onList(k)?list.filter(function(x){return x!==k;}):list.concat(k),true);
       return;
     }
     b=e.target.closest('[data-bundle]');
     if(b){
-      var parts=bundleById(b.getAttribute('data-bundle')).parts;
+      var parts=bundleById(b.getAttribute('data-bundle')).parts.filter(orderable);
       setList(parts.every(onList)?list.filter(function(x){return parts.indexOf(x)===-1;}):list.concat(parts),true);
       return;
     }
@@ -1941,7 +1945,8 @@ a.nm:hover{text-decoration:underline}
     if(typeof kept.find==='string'){findQ.value=kept.find;}
     var keys=kept.list;
     if(!keys){try{keys=JSON.parse(localStorage.getItem(LIST_KEY)||'[]');}catch(e){keys=[];}}
-    list=(keys&&keys.filter?keys:[]).filter(function(k){return svc[k];});
+    list=(keys&&keys.filter?keys:[]).filter(orderable);
+    if(keys&&keys.length!==list.length){try{localStorage.setItem(LIST_KEY,JSON.stringify(list));}catch(e){}}
     apply();
     drawList();
     answer();

@@ -155,9 +155,8 @@ if getattr(D, "BRING_BY_KEY", None):      # a catalog published from the operati
     BRING = D.BRING_BY_KEY
 
 
-DEV_OFF, DEV_ON = typo("Tell us you're interested"), "On your interest list"
-DEV_NOTE = typo("This service is in development, so there is no agreed price or delivery date yet. "
-                "Tell us you're interested and we'll contact you when a pilot opens. The price shown is our planned range.")
+DEV_NOTE = typo("This service is in development and can't be ordered yet. There is no agreed price or delivery date; "
+                "the price shown is our planned range.")
 
 
 def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, haystack):
@@ -170,16 +169,15 @@ def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, h
     status = ' data-status="in_development"' if dev else ""
     if dev:
         price_html += '<span class="st-dev">In development</span>'
-    labels = f' data-off="{attr(DEV_OFF)}" data-on="{attr(DEV_ON)}"' if dev else ""
     dev_note = f'\n          <p class="dev-note">{esc(DEV_NOTE)}</p>' if dev else ""
+    pick = "" if dev else f'<button class="pick" type="button" data-pick="{key}" aria-pressed="false"><span>Add to cart</span>{vh}</button>'
     return (
         f'      <li class="listing" id="{el_id}" data-hay="{attr(haystack)}" data-key="{key}" data-lo="{lo}" data-hi="{hi}"{status}>\n'
         f"        {id_html}\n"
         f"        <h3>{esc(name)}</h3>\n"
         f'        <p class="price">{price_html}</p>\n'
         f'        <p class="blurb">{blurb}</p>\n'
-        f'        <p class="acts"><button class="pick" type="button" data-pick="{key}"{labels} aria-pressed="false">'
-        f"<span>{esc(DEV_OFF) if dev else 'Add to cart'}</span>{vh}</button>"
+        f'        <p class="acts">{pick}'
         f'<button class="tog" type="button" aria-expanded="false" aria-controls="d-{el_id}">Details{vh}</button></p>\n'
         f'        <div class="det" id="d-{el_id}" hidden>{dev_note}\n'
         f"          <p><b>You bring</b></p>\n"
@@ -325,8 +323,8 @@ def turnkey_li():
     note = ""
     if D.STATUS.get(f"B{t['id']}") == "in_development":
         note = ('        <p class="dev-note"><span class="st-dev">In development</span>'
-                + esc(typo("Turnkey includes the AI systems services, which are in development, so the full package "
-                "has no delivery date yet. Book a call and we'll tell you what can start today.")) + "</p>\n")
+                + esc(typo("Turnkey includes the AI systems services, which are in development, so it can't be ordered yet "
+                "and has no delivery date.")) + "</p>\n")
     return ad(t["id"], t["name"], t["pitch"], parts_html, "", price, save, sep, h, wide=True, btn=note)
 
 
