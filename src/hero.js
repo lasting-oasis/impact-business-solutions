@@ -16,7 +16,9 @@
   var FOV=38,CAM_Y=4.2,CAM_Z=9,PITCH=24*Math.PI/180;
   var SIN=Math.sin(PITCH),COS=Math.cos(PITCH),TAN=Math.tan(FOV*Math.PI/360);
   var Z_NEAR=5.6,Z_FAR=-17,WAVE=5.2,BALL=0.62;
-  var TOP_Y=13.65,TOP_Z=-3.6;   /* the overhead view, centred on the picture */
+  /* The overhead view, centred on the picture. DETAIL pulls the camera back and spreads the picture over more dots:
+     at 1.7 an icon spans about 28 dots across instead of 16, so it reads as a sharper image. */
+  var DETAIL=1.7,TOP_Y=13.65*DETAIL,TOP_Z=-3.6,topFade=-9.5;
   var picS=8.2,camTopZ=TOP_Z;    /* picture size on the ground and where the overhead camera sits; set per screen shape */
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(FOV,2,0.1,120);
@@ -92,8 +94,9 @@
     var sp=0.5,pts=[];
     /* On a wide screen the field often runs below the fold, so the picture is smaller and sits higher. */
     var wide=aspect>2.4;
-    picS=wide?6.9:8.2;camTopZ=TOP_Z+(wide?0.9:0);
+    picS=(wide?6.9:8.2)*DETAIL;camTopZ=TOP_Z+(wide?0.9*DETAIL:0);
     var topHalf=TOP_Y*TAN*aspect*1.12+0.6,topFar=TOP_Z-TOP_Y*TAN*1.2,topNear=TOP_Z+TOP_Y*TAN*1.2+3;
+    topFade=topFar;
     for(var tries=0;tries<7;tries++){
       pts=[];
       var row=0;
@@ -166,7 +169,7 @@
       if(e>0){
         cov=picA[i]+(picB[i]-picA[i])*picK;
         mult=1+e*(1.39*cov-0.64);
-        if(z>-9.5){fade+=(1-fade)*e;}
+        if(z>topFade){fade+=(1-fade)*e;}
       }
       var s=r0*fade*Math.max(0.12,(1+1.25*h)*mult);
       if(s>top){s=top;}
