@@ -508,6 +508,11 @@ button.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .det{grid-column:2/-1;margin-top:.2rem;padding:.65rem .8rem .75rem;border:2px solid var(--ink);background:var(--sheet);font-size:.875rem;line-height:1.4}
 .det ul{display:grid;gap:.2rem;margin-top:.25rem;padding-left:1.1rem;list-style:disc}
 .det .also{margin-top:.55rem}
+.st-dev{display:block;margin-top:.3rem;padding:.15rem .5rem;border:2px solid var(--ink);font-family:var(--body,inherit);font-size:.75rem;font-weight:700;font-stretch:100%;line-height:1.3;white-space:nowrap;text-align:center}
+.cost .st-dev{display:inline-block;margin:0 0 0 .5rem;vertical-align:middle}
+.dev-note{margin-bottom:.6rem;font-weight:700}
+.ad .dev-note{margin:.6rem 0 0;font-size:.875rem;line-height:1.4}
+.ml-row .pr.dev{font-size:.8125rem;font-weight:700;white-space:normal}
 
 /* The hero's answers */
 .answers{margin-top:1rem}
@@ -938,8 +943,9 @@ a.nm:hover{text-decoration:underline}
       </div>
       <form class="panel bk-form od-form" id="od-form" data-relay="{{RELAY_URL}}" data-site="{{SITE_URL}}" novalidate hidden>
         <div class="od-head">
-          <h2 class="d step-h">Place this order</h2>
-          <p>No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
+          <h2 class="d step-h" id="od-h">Place this order</h2>
+          <p id="od-p">No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
+          <p id="od-dev" hidden>Services in development are sent as interest only. They are not part of the order, and they have no agreed price or delivery date yet.</p>
         </div>
         <div class="od-fields">
           <div class="od-f"><label for="od-name">Your name</label>
@@ -961,15 +967,16 @@ a.nm:hover{text-decoration:underline}
       </form>
     </div>
     <div class="panel done od-done" id="od-done" hidden>
-      <span class="saved">Order placed</span>
-      <h2 class="d" id="od-done-h" tabindex="-1">Order <span id="od-id"></span> is in</h2>
-      <p class="when">We’ll be in touch at <span id="od-mail"></span> to set up a quick call, then send a written quote.</p>
-      <p>Follow every step on your tracker: when the quote goes out, when work starts, versions to approve, and your finished files to download.</p>
-      <div class="done-actions">
+      <span class="saved" id="od-tag">Order placed</span>
+      <h2 class="d" id="od-done-h" tabindex="-1"><span id="od-done-order">Order <span id="od-id"></span> is in</span><span id="od-done-int" hidden>We’ve noted your interest</span></h2>
+      <p class="when" id="od-int-p" hidden>No order was placed and nothing is due. We’ll write to <span id="od-int-mail"></span> when a pilot opens. There is no agreed price or delivery date yet.</p>
+      <p class="when" data-od-order>We’ll be in touch at <span id="od-mail"></span> to set up a quick call, then send a written quote.</p>
+      <p data-od-order>Follow every step on your tracker: when the quote goes out, when work starts, versions to approve, and your finished files to download.</p>
+      <div class="done-actions" data-od-order>
         <a class="btn" id="od-track" href="#">Open my order tracker</a>
         <button class="btn alt" id="od-copy" type="button">Copy the tracker link</button>
       </div>
-      <p class="small">Bookmark the tracker. Anyone with the link can see this order’s progress, so share it only with people you trust.</p>
+      <p class="small" data-od-order>Bookmark the tracker. Anyone with the link can see this order’s progress, so share it only with people you trust.</p>
       <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
     </div>
     <p class="od-last" id="od-last" hidden></p>
@@ -1244,7 +1251,7 @@ a.nm:hover{text-decoration:underline}
   items.forEach(function(el){
     var k=el.getAttribute('data-key');
     svc[k]={key:k,el:el,name:el.querySelector('h3').textContent,lo:+el.getAttribute('data-lo'),hi:+el.getAttribute('data-hi'),
-      monthly:k.charAt(0)==='M',area:el.closest('[data-group]').id};
+      monthly:k.charAt(0)==='M',area:el.closest('[data-group]').id,dev:el.getAttribute('data-status')==='in_development'};
     order.push(k);
   });
   var bundles=ads.filter(function(a){return a.hasAttribute('data-parts');}).map(function(a){
@@ -1286,6 +1293,7 @@ a.nm:hover{text-decoration:underline}
     });
     rest.forEach(function(k){
       var s=svc[k],a=s.monthly?t.mon:t.one;
+      if(s.dev){return;}                 /* in development: interest only, so no price is counted */
       a[0]+=s.lo;a[1]+=s.hi;
     });
     bundles.forEach(function(b){
@@ -1310,14 +1318,14 @@ a.nm:hover{text-decoration:underline}
     });
     p.rest.forEach(function(k){
       var s=svc[k];
-      lines.push(k+' '+s.name+': '+range(s.lo,s.hi)+(s.monthly?' a month':''));
+      lines.push(k+' '+s.name+': '+(s.dev?'interested (in development, not an order)':range(s.lo,s.hi)+(s.monthly?' a month':'')));
     });
     return lines;
   }
   function row(k,inBundle){
     var s=svc[k];
     return '<li class="ml-row'+(inBundle?' in':'')+'">'+idHtml(k)+'<a class="nm" href="#'+s.el.id+'">'+esc(s.name)+'</a>'+
-      '<span class="pr">'+(inBundle?'':range(s.lo,s.hi)+per(s))+'</span>'+
+      (s.dev?'<span class="pr dev">In development: interest only</span>':'<span class="pr">'+(inBundle?'':range(s.lo,s.hi)+per(s))+'</span>')+
       '<button class="rm" type="button" data-drop="'+k+'" aria-label="Remove '+esc(s.name)+'"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></li>';
   }
   function drawBar(){
@@ -1347,7 +1355,8 @@ a.nm:hover{text-decoration:underline}
     });
     all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
     drawCart();
-    $('bar-n').textContent=count+' in your cart';
+    var nDev=list.filter(function(k){return svc[k]&&svc[k].dev;}).length;
+    $('bar-n').textContent=count+(n&&nDev===n?' on your interest list':' in your cart');
     $('bar-p').textContent=priceLine(t);
     drawBar();
     if(bump&&n){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
@@ -1557,8 +1566,16 @@ a.nm:hover{text-decoration:underline}
   var odForm=$('od-form'),RELAY=(odForm.getAttribute('data-relay')||'').replace(/\/$/,''),LAST_KEY='ibs-last-order';
   function lastOrder(){try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null');}catch(e){return null;}}
   function trackLink(o){return new URL('track.html?o='+encodeURIComponent(o.id)+'&t='+encodeURIComponent(o.token),odForm.getAttribute('data-site')||location.href).href;}
+  function devKeys(){return list.filter(function(k){return svc[k]&&svc[k].dev;});}
   function drawOrder(){
     odForm.hidden=!RELAY||!list.length;
+    var dv=devKeys(),only=dv.length>0&&dv.length===list.length;
+    $('od-h').textContent=only?'Tell us you\u2019re interested':'Place this order';
+    $('od-p').hidden=only;
+    $('od-dev').hidden=!dv.length;
+    $('od-dev').textContent=only?'These services are in development. No order is placed and nothing is due. There is no agreed price or delivery date yet; we\u2019ll contact you when a pilot opens.'
+      :'Services in development are sent as interest only. They are not part of the order, and they have no agreed price or delivery date yet.';
+    if(!$('od-go').disabled){$('od-go').textContent=only?'Send my interest':'Place the order';}
     var last=lastOrder(),el=$('od-last');
     el.hidden=!(last&&last.id);
     if(last&&last.id){el.innerHTML='Your last order, '+esc(last.id)+': <a href="'+esc(trackLink(last))+'">open its tracker</a>';}
@@ -1571,15 +1588,20 @@ a.nm:hover{text-decoration:underline}
     if(!okName||!okMail){(okName?mail:name).focus();return;}
     var go=$('od-go'),err=$('od-err');
     go.disabled=true;go.textContent='Sending…';err.hidden=true;
+    var dv=devKeys(),only=dv.length>0&&dv.length===list.length,to=mail.value.trim();
+    var note=((dv.length?'[Interest only, in development, not an order: '+dv.join(', ')+'] ':'')+$('od-note').value.trim()).slice(0,1500);
     var sh={'Content-Type':'application/json'},ss=sess();if(ss&&ss.token){sh.Authorization='Bearer '+ss.token;}
     fetch(RELAY+'/order',{method:'POST',headers:sh,body:JSON.stringify({
       name:name.value.trim(),business:$('od-biz').value.trim(),email:mail.value.trim(),phone:$('od-phone').value.trim(),
-      note:$('od-note').value.trim(),website:$('od-web').value,items:list.slice()})})
+      note:note,website:$('od-web').value,items:list.slice()})})
     .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
     .then(function(res){
       if(!res.ok||!res.b.ok){throw new Error(res.b&&res.b.error||'');}
       var o={id:res.b.id,token:res.b.token};
-      try{localStorage.setItem(LAST_KEY,JSON.stringify(o));}catch(x){}
+      if(!only){try{localStorage.setItem(LAST_KEY,JSON.stringify(o));}catch(x){}}
+      $('od-tag').textContent=only?'Interest noted':'Order placed';
+      $('od-done-order').hidden=only;$('od-done-int').hidden=!only;$('od-int-p').hidden=!only;$('od-int-mail').textContent=to;
+      all('[data-od-order]').forEach(function(el){el.hidden=only;});
       $('od-id').textContent=o.id;$('od-mail').textContent=mail.value.trim();
       $('od-track').href=trackLink(o);$('od-copy-text').value=trackLink(o);
       odForm.reset();
@@ -1592,7 +1614,7 @@ a.nm:hover{text-decoration:underline}
       err.textContent=(x&&x.message)||'We couldn’t send the order. Check your connection and try again, or book a call.';
       err.hidden=false;
     })
-    .then(function(){go.disabled=false;go.textContent='Place the order';});
+    .then(function(){go.disabled=false;go.textContent='Place the order';drawOrder();});
   });
   ['od-name','od-email'].forEach(function(i){$(i).addEventListener('input',function(){
     if($(i).getAttribute('aria-invalid')==='true'){

@@ -30,4 +30,7 @@ def apply(g):
                     "sep_low": whole[1]["slo"], "sep_high": whole[1]["shi"], "pitch": whole[1]["pitch"]}
     g["AS_OF"] = cat.get("as_of") or g["AS_OF"]
     g["BRING_BY_KEY"] = {k: list(s.get("bring", [])) for k, s in svc.items()}
+    public = {k: e["status"] for k, e in {**svc, **bun}.items() if e.get("status") in ("in_development", "pilot")}
+    if any("status" in e for e in {**svc, **bun}.values()):      # a catalog published before statuses keeps data.py's
+        g["STATUS"] = public
     return True

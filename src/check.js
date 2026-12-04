@@ -281,7 +281,7 @@ const fs = require('fs');
   // the cart takes AI services like any other
   await go(m, '#s72');
   await tap(m, '#s72 [data-pick]');
-  ok('AI cart: adding 72 shows it in the bar', /^1 service in your cart/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '$150–$300', await txt(m, '#bar'));
+  ok('AI cart: 72 is in development, so the bar shows interest and no price', /^1 service on your interest list/.test(await txt(m, '#bar-n')) && (await txt(m, '#bar-p')) === '', await txt(m, '#bar'));
   await tap(m, '#s72 [data-pick]');
   ok('AI cart: a second tap takes it off', (await m.evaluate(() => document.querySelectorAll('[data-pick][aria-pressed="true"]').length)) === 0);
 
@@ -543,6 +543,49 @@ const fs = require('fs');
   await dm.waitForTimeout(1300);
   await shot(dm, 'd-picture-live');
   await dm.context().close();
+
+  // Services in development take interest, not orders, and promise no price or date
+  const dv = await open({ width: 1280, height: 800 }, false, 'reduce');
+  let sent = null;                                     // the relay is never called from a check
+  await dv.route('**/order', (r) => {
+    sent = JSON.parse(r.request().postData());
+    r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, id: 'TEST-1', token: 't' }) });
+  });
+  await go(dv, '#ai');
+  const dev = await dv.evaluate(() => [...document.querySelectorAll('#ai .listing')].map((l) => ({
+    st: l.getAttribute('data-status'), label: (l.querySelector('.st-dev') || {}).textContent || '',
+    btn: l.querySelector('[data-pick] span').textContent, det: l.querySelector('.det').textContent })));
+  ok('in development: 72 to 78 each say so and ask for interest, not an order', dev.length === 7 && dev.every((x) => x.st === 'in_development' && x.label === 'In development' && x.btn === 'Tell us you’re interested'), JSON.stringify(dev.map((x) => x.btn)).slice(0, 80));
+  ok('in development: each says there is no price or delivery date yet', dev.every((x) => /no agreed price or delivery date yet/.test(x.det)));
+  ok('in development: no other service is marked', (await dv.evaluate(() => document.querySelectorAll('.listing[data-status]').length)) === 7);
+  await shot(dv, 'd-ai-in-development');
+  await go(dv, '#bundles');
+  ok('in development: Turnkey says so and has no order button', /In development/.test(await txt(dv, '#b1')) && (await dv.evaluate(() => document.querySelectorAll('#b1 button').length)) === 0);
+  await dv.evaluate(() => document.querySelector('#b1').scrollIntoView());
+  await shot(dv, 'd-turnkey-in-development');
+  await go(dv, '#ai');
+  await tap(dv, '#s72 [data-pick]');
+  ok('interest: the button shows it is on the list', (await txt(dv, '#s72 [data-pick] span')) === 'On your interest list');
+  await go(dv, '#services');
+  await tap(dv, '#s1 [data-pick]');
+  await go(dv, '#my-list');
+  ok('interest: the cart total counts only the real order', /One-time\s*\$250–\$500/.test(await txt(dv, '#ml-tot')), await txt(dv, '#ml-tot'));
+  ok('interest: its row says in development, with no price', /In development/.test(await txt(dv, '#ml-rows')) && !/\$150/.test(await txt(dv, '#ml-rows')), await txt(dv, '#ml-rows'));
+  ok('interest with an order: the form says which part is interest only', (await txt(dv, '#od-go')) === 'Place the order' && (await shown(dv, '#od-dev')) && /interest only/.test(await txt(dv, '#od-dev')));
+  await shot(dv, 'd-cart-order-and-interest');
+  await tap(dv, '[data-drop="1"]');
+  ok('interest alone: the form asks for interest, not an order', (await txt(dv, '#od-form h2')) === 'Tell us you’re interested' && (await txt(dv, '#od-go')) === 'Send my interest' && !(await shown(dv, '#od-p')) && /No order is placed/.test(await txt(dv, '#od-dev')), await txt(dv, '#od-dev'));
+  ok('interest alone: nothing is totalled', (await txt(dv, '#ml-tot')).trim() === '' && !(await shown(dv, '#ml-min')));
+  await shot(dv, 'd-cart-interest-only');
+  await dv.fill('#od-name', 'Maria Lopez');
+  await dv.fill('#od-email', 'maria@example.com');
+  await dv.fill('#od-note', 'We use Discord already.');
+  await dv.click('#od-go');
+  await dv.waitForTimeout(400);
+  ok('interest alone: what is sent is marked as interest, not an order', sent && sent.items.join() === '72' && /^\[Interest only, in development, not an order: 72\] We use Discord already\.$/.test(sent.note), JSON.stringify(sent));
+  ok('interest alone: the confirmation promises no quote, tracker or date', /interest/i.test(await txt(dv, '#od-done')) && !(await shown(dv, '#od-track')) && !/quote|tracker/i.test(await dv.evaluate(() => [...document.querySelectorAll('#od-done > *')].filter((e) => !e.hidden && e.offsetParent).map((e) => e.textContent).join(' '))));
+  await shot(dv, 'd-interest-sent');
+  await dv.context().close();
 
   ok('no errors in the console', errors.length === 0, errors.slice(0, 5).join(' | '));
   console.log(fails ? `\n${fails} CHECK(S) FAILED` : '\nALL CHECKS PASSED');

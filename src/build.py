@@ -157,22 +157,33 @@ if getattr(D, "BRING_BY_KEY", None):      # a catalog published from the operati
     BRING = D.BRING_BY_KEY
 
 
+DEV_OFF, DEV_ON = typo("Tell us you're interested"), "On your interest list"
+DEV_NOTE = typo("This service is in development, so there is no agreed price or delivery date yet. "
+                "Tell us you're interested and we'll contact you when a pilot opens. The price shown is our planned range.")
+
+
 def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, haystack):
     HAYS.append(haystack)
     blurb = (f"<b>{esc(problem)}</b> " if problem else "") + esc(get)
     vh = f'<span class="vh">: {esc(short(name))}</span>'
     bring = "".join(f"<li>{esc(p)}</li>" for p in BRING[key])
     also_html = f'\n          <p class="also">{" ".join(also)}</p>' if also else ""
+    dev = D.STATUS.get(key) == "in_development"
+    status = ' data-status="in_development"' if dev else ""
+    if dev:
+        price_html += '<span class="st-dev">In development</span>'
+    labels = f' data-off="{attr(DEV_OFF)}" data-on="{attr(DEV_ON)}"' if dev else ""
+    dev_note = f'\n          <p class="dev-note">{esc(DEV_NOTE)}</p>' if dev else ""
     return (
-        f'      <li class="listing" id="{el_id}" data-hay="{attr(haystack)}" data-key="{key}" data-lo="{lo}" data-hi="{hi}">\n'
+        f'      <li class="listing" id="{el_id}" data-hay="{attr(haystack)}" data-key="{key}" data-lo="{lo}" data-hi="{hi}"{status}>\n'
         f"        {id_html}\n"
         f"        <h3>{esc(name)}</h3>\n"
         f'        <p class="price">{price_html}</p>\n'
         f'        <p class="blurb">{blurb}</p>\n'
-        f'        <p class="acts"><button class="pick" type="button" data-pick="{key}" aria-pressed="false">'
-        f"<span>Add to cart</span>{vh}</button>"
+        f'        <p class="acts"><button class="pick" type="button" data-pick="{key}"{labels} aria-pressed="false">'
+        f"<span>{esc(DEV_OFF) if dev else 'Add to cart'}</span>{vh}</button>"
         f'<button class="tog" type="button" aria-expanded="false" aria-controls="d-{el_id}">Details{vh}</button></p>\n'
-        f'        <div class="det" id="d-{el_id}" hidden>\n'
+        f'        <div class="det" id="d-{el_id}" hidden>{dev_note}\n'
         f"          <p><b>You bring</b></p>\n"
         f"          <ul>{bring}</ul>{also_html}\n"
         f"        </div>\n"
@@ -311,11 +322,17 @@ def turnkey_li():
     t = D.TURNKEY
     n_one = len(D.ONE_TIME)
     price = f"<small>About</small> {span(t['low'], t['high'])}"
+    if D.STATUS.get(f"B{t['id']}") == "in_development":
+        price += ' <span class="st-dev">In development</span>'
     sep = f"Bought separately: {span(t['sep_low'], t['sep_high'])} if all {n_one} apply"
     parts_html = f'          <li><a href="#services"><b>1–{n_one}</b> Every one-time service that fits</a></li>'
     h = hay("b1", t["name"], t["pitch"], "bundle one-time everything")
     bars = save_bars("b1", t["low"], t["high"], t["sep_low"], t["sep_high"])
-    return ad(t["id"], t["name"], t["pitch"], parts_html, bars, price, "Save 10–20%", sep, h, wide=True)
+    note = ""
+    if D.STATUS.get(f"B{t['id']}") == "in_development":
+        note = ('        <p class="dev-note">' + esc(typo("Turnkey includes the AI systems services, which are in development, so the full package "
+                "has no delivery date yet. Book a call and we'll tell you what can start today.")) + "</p>\n")
+    return ad(t["id"], t["name"], t["pitch"], parts_html, bars, price, "Save 10–20%", sep, h, wide=True, btn=note)
 
 
 def mini_li(b):

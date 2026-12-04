@@ -190,4 +190,8 @@ STARTERS = [
 # A catalog published from the operations sheet replaces the lists above (same IDs; names, prices and wording).
 import catalog_in  # noqa: E402
 
+# Where each entry stands, for the ones customers must be told about. "in_development": we take interest, not orders,
+# and promise no price or date. Entries not listed here are sold as usual. Internal statuses never reach this page.
+STATUS = {**{str(n): "in_development" for n in range(72, 79)}, "B1": "in_development"}
+
 FROM_SHEET = catalog_in.apply(globals())
