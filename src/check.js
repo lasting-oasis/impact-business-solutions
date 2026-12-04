@@ -276,6 +276,7 @@ const fs = require('fs');
   await go(m, '#home');
   await m.fill('#find-q', 'agents');
   await m.waitForTimeout(500);
+  ok('typing: an AI answer marks its price indicative', /Indicative \$250–\$500 · in development/.test(await txt(m, '#ans')), await txt(m, '#ans'));
   ok('typing: an AI answer draws the AI picture', (await m.evaluate(() => window.__ibsPicture)) === 'ai-systems' && /AI agent development/.test(await txt(m, '#ans')), await txt(m, '#ans'));
   await m.click('#ans-clear');
   // AI services are in development, so they can't be added to the cart
@@ -552,11 +553,13 @@ const fs = require('fs');
     st: l.getAttribute('data-status'), label: (l.querySelector('.st-dev') || {}).textContent || '',
     picks: l.querySelectorAll('[data-pick]').length, det: l.querySelector('.det').textContent })));
   ok('in development: 72 to 78 each say so and have no order or interest button', dev.length === 7 && dev.every((x) => x.st === 'in_development' && x.label === 'In development' && x.picks === 0), JSON.stringify(dev.map((x) => x.picks)));
-  ok('in development: each says it can’t be ordered yet and has no price or date', dev.every((x) => /can’t be ordered yet/.test(x.det) && /no agreed price or delivery date/.test(x.det)));
+  ok('in development: each says it can’t be ordered yet, its price is indicative and it has no date', dev.every((x) => /can’t be ordered yet/.test(x.det) && /indicative range, not an offer or a quote/.test(x.det) && /no delivery date/.test(x.det)));
+  ok('in development: each listed price is marked indicative', await dv.evaluate(() => [...document.querySelectorAll('#ai .listing .price')].every((p) => /^Indicative/.test(p.textContent.trim()))));
   ok('in development: no other service is marked', (await dv.evaluate(() => document.querySelectorAll('.listing[data-status]').length)) === 7);
   ok('in development: nothing on the page offers interest', !/interested|interest list/i.test(await dv.evaluate(() => document.querySelector('main').innerText)));
   await shot(dv, 'd-ai-in-development');
   await go(dv, '#bundles');
+  ok('in development: Turnkey prices are indicative', /Indicative\s*\$8,280/.test(await txt(dv, '#b1')) && /indicative ranges, not an offer/.test(await txt(dv, '#b1')), (await txt(dv, '#b1')).slice(0, 300));
   ok('in development: Turnkey says so, can’t be ordered and points nowhere else', /In development/.test(await txt(dv, '#b1')) && /can’t be ordered yet/.test(await txt(dv, '#b1')) && (await dv.evaluate(() => document.querySelectorAll('#b1 button, #b1 .dev-note a').length)) === 0);
   await dv.evaluate(() => document.querySelector('#b1').scrollIntoView());
   await shot(dv, 'd-turnkey-in-development');

@@ -155,8 +155,8 @@ if getattr(D, "BRING_BY_KEY", None):      # a catalog published from the operati
     BRING = D.BRING_BY_KEY
 
 
-DEV_NOTE = typo("This service is in development and can't be ordered yet. There is no agreed price or delivery date; "
-                "the price shown is our planned range.")
+DEV_NOTE = typo("This service is in development and can't be ordered yet. The price shown is an indicative range, "
+                "not an offer or a quote, and there is no delivery date.")
 
 
 def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, haystack):
@@ -168,7 +168,7 @@ def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, h
     dev = D.STATUS.get(key) == "in_development"
     status = ' data-status="in_development"' if dev else ""
     if dev:
-        price_html += '<span class="st-dev">In development</span>'
+        price_html = '<small class="ind">Indicative</small> ' + price_html + '<span class="st-dev">In development</span>'
     dev_note = f'\n          <p class="dev-note">{esc(DEV_NOTE)}</p>' if dev else ""
     pick = "" if dev else f'<button class="pick" type="button" data-pick="{key}" aria-pressed="false"><span>Add to cart</span>{vh}</button>'
     return (
@@ -322,9 +322,11 @@ def turnkey_li():
     save = f"About {saved(t['low'], t['high'], t['sep_low'], t['sep_high'], False)}"
     note = ""
     if D.STATUS.get(f"B{t['id']}") == "in_development":
+        price = price.replace("<small>About</small>", "<small>Indicative</small>")
+        save = save.replace("About", "Indicative")
         note = ('        <p class="dev-note"><span class="st-dev">In development</span>'
-                + esc(typo("Turnkey includes the AI systems services, which are in development, so it can't be ordered yet "
-                "and has no delivery date.")) + "</p>\n")
+                + esc(typo("Turnkey includes the AI systems services, which are in development, so it can't be ordered yet. "
+                "Its prices are indicative ranges, not an offer or a quote, and it has no delivery date.")) + "</p>\n")
     return ad(t["id"], t["name"], t["pitch"], parts_html, "", price, save, sep, h, wide=True, btn=note)
 
 
