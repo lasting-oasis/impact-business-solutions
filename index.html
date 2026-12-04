@@ -304,22 +304,23 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .mini:hover{border-color:var(--pen)}
 .mini .id{align-self:center}
 .mini h3{align-self:center;font-size:1.625rem;line-height:.95}
-.mini>p,.mini>.save,.mini>.cost{grid-column:1/-1}
+.mini>p,.mini>.cmp{grid-column:1/-1}
 .mini>p{font-size:.875rem;line-height:1.35}
 
-/* Savings bars and price */
-.save{display:grid;gap:.3rem;font-size:.75rem;font-weight:600}
-.save>span{display:grid;grid-template-columns:4.75rem minmax(0,1fr);align-items:center;column-gap:.5rem}
-.sv{position:relative;height:.75rem}
-.sv::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dotted var(--ink);opacity:.4}
-.sv::after{content:"";position:absolute;inset-block:0;border-radius:99rem}
-.sv-sep::after{border:2px solid var(--ink);background:var(--sheet)}
-.sv-bun::after{background:var(--ink)}
-.cost{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;padding-top:.7rem;border-top:2px dotted var(--ink)}
-.cost strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
-.cost strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
+/* A bundle's price: separately, as a bundle, and the saving, each on its own labelled line */
+.cmp{display:grid;margin:0;padding-top:.7rem;border-top:2px dotted var(--ink);font-variant-numeric:tabular-nums}
+.cmp>*{display:grid;grid-template-columns:5.75rem minmax(0,1fr);align-items:baseline;column-gap:.75rem;padding:.3rem 0}
+.cmp>*+*{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.cmp dt,.cmp>*>span:first-child{font-size:.8125rem;font-weight:600}
+.cmp dd,.cmp>*>span:last-child{margin:0;font-size:.9375rem;font-weight:600}
+.cmp small{font-size:.8125rem;font-weight:600}
+.cmp-bun strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1}
+.cmp-bun strong{white-space:nowrap}
+@media(max-width:30rem){.ad .cmp-bun strong{font-size:1.75rem}}
+.cmp-bun strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;letter-spacing:0}
+.cmp-save>*:last-child{color:var(--pen);font-weight:700}
+.mini .cmp-bun strong{font-size:1.5rem}
 .saved{padding:.2rem .6rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
-.cost .sep{flex-basis:100%;font-size:.8125rem;font-weight:600}
 
 /* Steps */
 .flow{position:relative;display:grid;gap:1.5rem;counter-reset:step}
@@ -418,7 +419,7 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .ad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-items:start;gap:.7rem .625rem;padding:1rem 1rem 1.05rem;border:3px solid var(--ink);background:var(--sheet);scroll-margin-top:var(--stick)}
 .ad .id{align-self:center}
 .ad h3{align-self:center;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:.95;letter-spacing:-.01em}
-.ad>p,.ad>ul,.ad>.save,.ad>.cost{grid-column:1/-1}
+.ad>p,.ad>ul,.ad>.cmp{grid-column:1/-1}
 .ad .pitch{font-size:.9375rem;line-height:1.4}
 .parts{display:flex;flex-wrap:wrap;align-content:start;gap:.35rem}
 .parts a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.25rem .6rem;border:2px solid var(--ink);border-radius:99rem;font-size:.8125rem;font-weight:600;line-height:1.25;text-decoration:none}
@@ -570,9 +571,6 @@ a.nm:hover{text-decoration:underline}
   .bar.bump .bar-t{animation:bump .35s}
   .histo.anim .stack i{transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
   .histo.anim:not(.is-in) .stack i{transform:scale(0)}
-  .save.anim .sv::after{transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-  .save.anim .sv-bun::after{transition-delay:.18s}
-  .save.anim:not(.is-in) .sv::after{transform:scaleX(0)}
 }
 
 /* Footer */
@@ -648,20 +646,6 @@ a.nm:hover{text-decoration:underline}
 .pm-300-600::after{left:50%;width:50%}
 .pm-50-150::after{left:8.33%;width:16.67%}
 .pm-75-150::after{left:12.5%;width:12.5%}
-.sv-b1b::after{left:37.13%;right:10%}
-.sv-b1s::after{left:46.41%;right:0%}
-.sv-b2b::after{left:44.44%;right:16.67%}
-.sv-b2s::after{left:50%;right:0%}
-.sv-b3b::after{left:41.67%;right:16.67%}
-.sv-b3s::after{left:50%;right:0%}
-.sv-b4b::after{left:36.67%;right:20%}
-.sv-b4s::after{left:43.33%;right:0%}
-.sv-b5b::after{left:37.93%;right:17.24%}
-.sv-b5s::after{left:44.83%;right:0%}
-.sv-b6b::after{left:38.46%;right:15.38%}
-.sv-b6s::after{left:46.15%;right:0%}
-.sv-b7b::after{left:36.36%;right:18.18%}
-.sv-b7s::after{left:40.91%;right:0%}
 </style>
 </head>
 <body>
@@ -879,29 +863,25 @@ a.nm:hover{text-decoration:underline}
           <span class="id b"><span class="vh">Bundle </span>B2</span>
           <h3 class="d">Get Found</h3>
           <p>Website development, Google Business Profile optimization and Review system.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b2s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b2b"></i></span></span>
-          <span class="cost"><strong>$400–$750</strong><span class="saved">Save $50–$150</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$450–$900</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$400–$750</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$150</span></span></span>
         </a></li>
         <li><a class="mini" href="#b3">
           <span class="id b"><span class="vh">Bundle </span>B3</span>
           <h3 class="d">Get Booked</h3>
           <p>Booking integration, Missed-call text-back and Reminder automation.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b3s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b3b"></i></span></span>
-          <span class="cost"><strong>$250–$500</strong><span class="saved">Save $50–$100</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$300–$600</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$250–$500</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$100</span></span></span>
         </a></li>
         <li><a class="mini" href="#b4">
           <span class="id b"><span class="vh">Bundle </span>B4</span>
           <h3 class="d">Get Organized</h3>
           <p>Bookkeeping cleanup, Invoice and estimate system and Cloud file organization.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b4s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b4b"></i></span></span>
-          <span class="cost"><strong>$275–$600</strong><span class="saved">Save $50–$150</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$325–$750</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$275–$600</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$150</span></span></span>
         </a></li>
         <li><a class="mini" href="#b5">
           <span class="id b"><span class="vh">Bundle </span>B5</span>
           <h3 class="d">Launch Kit</h3>
           <p>Domain and email setup, Website development, Logo and brand kit, Google Business Profile optimization and Social profile setup.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b5s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b5b"></i></span></span>
-          <span class="cost"><strong>$550–$1,200</strong><span class="saved">Save $100–$250</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$650–$1,450</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$550–$1,200</strong></span></span><span class="cmp-save"><span>You save</span><span>$100–$250</span></span></span>
         </a></li>
       </ul>
       <p class="more"><a class="btn y" href="#bundles">See all 7 bundles</a></p>
@@ -2134,8 +2114,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s23"><b>23</b> Google Business Profile optimization</a></li>
           <li><a href="#s25"><b>25</b> Review system</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b2s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b2b"></i></span></span>
-        <p class="cost"><strong>$400–$750</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $450–$900</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$450–$900</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$400–$750</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$150</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b2" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Found</span></button></p>
       </li>
       <li class="ad" id="b3" data-hay="b3 get booked online booking, missed-call text-back and reminders together, so fewer requests get lost between first contact and the appointment. booking integration missed-call text-back reminder automation bundle one-time" data-label="B3 Get Booked" data-parts="3 36 64" data-lo="250" data-hi="500" data-slo="300" data-shi="600">
@@ -2147,8 +2126,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s36"><b>36</b> Missed-call text-back</a></li>
           <li><a href="#s64"><b>64</b> Reminder automation</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b3s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b3b"></i></span></span>
-        <p class="cost"><strong>$250–$500</strong><span class="saved">Save $50–$100</span><span class="sep">Bought separately: $300–$600</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$300–$600</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$500</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b3" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Booked</span></button></p>
       </li>
       <li class="ad" id="b4" data-hay="b4 get organized clean books, a proper invoice system and organized files: the back-office base everything else builds on. bookkeeping cleanup (1 to 3 months) invoice and estimate system cloud file organization bundle one-time" data-label="B4 Get Organized" data-parts="53 46 47" data-lo="275" data-hi="600" data-slo="325" data-shi="750">
@@ -2160,8 +2138,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s46"><b>46</b> Invoice and estimate system</a></li>
           <li><a href="#s47"><b>47</b> Cloud file organization</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b4s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b4b"></i></span></span>
-        <p class="cost"><strong>$275–$600</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $325–$750</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$325–$750</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$275–$600</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$150</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b4" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Organized</span></button></p>
       </li>
       <li class="ad" id="b5" data-hay="b5 launch kit (new business) for a new business: your domain and email, website, logo and brand kit, google profile and social profiles in one package. domain and email setup website development (3 to 5 pages) logo and brand kit google business profile optimization social profile setup (2 to 3 platforms) bundle one-time" data-label="B5 Launch Kit" data-parts="5 1 17 23 27" data-lo="550" data-hi="1200" data-slo="650" data-shi="1450">
@@ -2175,8 +2152,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s23"><b>23</b> Google Business Profile optimization</a></li>
           <li><a href="#s27"><b>27</b> Social profile setup</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b5s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b5b"></i></span></span>
-        <p class="cost"><strong>$550–$1,200</strong><span class="saved">Save $100–$250</span><span class="sep">Bought separately: $650–$1,450</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$650–$1,450</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$550–$1,200</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$100–$250</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b5" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Launch Kit</span></button></p>
       </li>
       <li class="ad" id="b6" data-hay="b6 monthly growth website care, google visibility and social media lite for one monthly price, to keep you visible all year. website care google visibility social media lite bundle monthly" data-label="B6 Monthly Growth" data-parts="M1 M3 M4" data-lo="250" data-hi="550" data-slo="300" data-shi="650" data-monthly>
@@ -2188,8 +2164,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#m3"><b>M3</b> Google visibility</a></li>
           <li><a href="#m4"><b>M4</b> Social media lite</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b6s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b6b"></i></span></span>
-        <p class="cost"><strong>$250–$550 <small>a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Bought separately: $300–$650 a month</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$300–$650 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$550 <small>a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100 a month</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b6" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Monthly Growth</span></button></p>
       </li>
       <li class="ad" id="b7" data-hay="b7 back office bookkeeping plus the financial review call, so each month the numbers are done and someone explains what to do with them. bookkeeping financial review call bundle monthly" data-label="B7 Back Office" data-parts="M10 M11" data-lo="200" data-hi="450" data-slo="225" data-shi="550" data-monthly>
@@ -2200,8 +2175,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#m10"><b>M10</b> Bookkeeping</a></li>
           <li><a href="#m11"><b>M11</b> Financial review call</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b7s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b7b"></i></span></span>
-        <p class="cost"><strong>$200–$450 <small>a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Bought separately: $225–$550 a month</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$225–$550 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$200–$450 <small>a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$25–$100 a month</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b7" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Back Office</span></button></p>
       </li>
       <li class="ad wide" id="b1" data-hay="b1 turnkey everything at once: every one-time service that fits your business, as one package priced 10–20% below the parts. services that don&#x27;t fit are left out and taken off the price. bundle one-time everything" data-label="B1 Turnkey">
@@ -2211,8 +2185,7 @@ a.nm:hover{text-decoration:underline}
         <ul class="parts" aria-label="Included services">
           <li><a href="#services"><b>1–78</b> Every one-time service that fits</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b1s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b1b"></i></span></span>
-        <p class="cost"><strong><small>About</small> $8,280–$20,070</strong><span class="saved">Save 10–20%</span><span class="sep">Bought separately: $10,350–$22,300 if all 78 apply</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$10,350–$22,300 <small>if all 78 apply</small></dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong><small>About</small> $8,280–$20,070</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>About $2,070–$2,230</dd></div></dl>
       </li>
     </ul>
   </div>
@@ -2387,7 +2360,7 @@ a.nm:hover{text-decoration:underline}
           <h3 class="d">Monthly Growth</h3>
           <p class="pitch">Website care, Google visibility and Social media lite for one monthly price, to keep you visible all year.</p>
           <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M1</span> Website care</li><li><span class="id m">M3</span> Google visibility</li><li><span class="id m">M4</span> Social media lite</li></ul>
-          <p class="cost"><strong>$250–$550<small> a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Separately: $300–$650 a month</span></p>
+          <dl class="cmp"><div><dt>Separately</dt><dd>$300–$650 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$550<small> a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100 a month</dd></div></dl>
           <p class="plan-act"><button class="pick" type="button" data-bundle="b6" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Monthly Growth</span></button></p>
         </li>
         <li class="set">
@@ -2395,7 +2368,7 @@ a.nm:hover{text-decoration:underline}
           <h3 class="d">Back Office</h3>
           <p class="pitch">Bookkeeping plus the Financial review call, so each month the numbers are done and someone explains what to do with them.</p>
           <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M10</span> Bookkeeping</li><li><span class="id m">M11</span> Financial review call</li></ul>
-          <p class="cost"><strong>$200–$450<small> a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Separately: $225–$550 a month</span></p>
+          <dl class="cmp"><div><dt>Separately</dt><dd>$225–$550 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$200–$450<small> a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$25–$100 a month</dd></div></dl>
           <p class="plan-act"><button class="pick" type="button" data-bundle="b7" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Back Office</span></button></p>
         </li>
       </ul>
@@ -3296,7 +3269,7 @@ a.nm:hover{text-decoration:underline}
         if(e.isIntersecting){e.target.classList.add('is-in');once.unobserve(e.target);}
       });
     },{threshold:0.35});
-    all('.histo,.save').forEach(function(el){el.classList.add('anim');once.observe(el);});
+    all('.histo').forEach(function(el){el.classList.add('anim');once.observe(el);});
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(e){if(e.isIntersecting){mark(e.target.id);}});
     },{rootMargin:'-32% 0px -63% 0px'});
@@ -3507,7 +3480,9 @@ a.nm:hover{text-decoration:underline}
   var FOV=38,CAM_Y=4.2,CAM_Z=9,PITCH=24*Math.PI/180;
   var SIN=Math.sin(PITCH),COS=Math.cos(PITCH),TAN=Math.tan(FOV*Math.PI/360);
   var Z_NEAR=5.6,Z_FAR=-17,WAVE=5.2,BALL=0.62;
-  var TOP_Y=13.65,TOP_Z=-3.6;   /* the overhead view, centred on the picture */
+  /* The overhead view, centred on the picture. DETAIL pulls the camera back and spreads the picture over more dots:
+     at 1.7 an icon spans about 28 dots across instead of 16, so it reads as a sharper image. */
+  var DETAIL=1.7,TOP_Y=13.65*DETAIL,TOP_Z=-3.6,topFade=-9.5;
   var picS=8.2,camTopZ=TOP_Z;    /* picture size on the ground and where the overhead camera sits; set per screen shape */
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(FOV,2,0.1,120);
@@ -3583,8 +3558,9 @@ a.nm:hover{text-decoration:underline}
     var sp=0.5,pts=[];
     /* On a wide screen the field often runs below the fold, so the picture is smaller and sits higher. */
     var wide=aspect>2.4;
-    picS=wide?6.9:8.2;camTopZ=TOP_Z+(wide?0.9:0);
+    picS=(wide?6.9:8.2)*DETAIL;camTopZ=TOP_Z+(wide?0.9*DETAIL:0);
     var topHalf=TOP_Y*TAN*aspect*1.12+0.6,topFar=TOP_Z-TOP_Y*TAN*1.2,topNear=TOP_Z+TOP_Y*TAN*1.2+3;
+    topFade=topFar;
     for(var tries=0;tries<7;tries++){
       pts=[];
       var row=0;
@@ -3657,7 +3633,7 @@ a.nm:hover{text-decoration:underline}
       if(e>0){
         cov=picA[i]+(picB[i]-picA[i])*picK;
         mult=1+e*(1.39*cov-0.64);
-        if(z>-9.5){fade+=(1-fade)*e;}
+        if(z>topFade){fade+=(1-fade)*e;}
       }
       var s=r0*fade*Math.max(0.12,(1+1.25*h)*mult);
       if(s>top){s=top;}

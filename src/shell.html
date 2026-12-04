@@ -302,22 +302,23 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .mini:hover{border-color:var(--pen)}
 .mini .id{align-self:center}
 .mini h3{align-self:center;font-size:1.625rem;line-height:.95}
-.mini>p,.mini>.save,.mini>.cost{grid-column:1/-1}
+.mini>p,.mini>.cmp{grid-column:1/-1}
 .mini>p{font-size:.875rem;line-height:1.35}
 
-/* Savings bars and price */
-.save{display:grid;gap:.3rem;font-size:.75rem;font-weight:600}
-.save>span{display:grid;grid-template-columns:4.75rem minmax(0,1fr);align-items:center;column-gap:.5rem}
-.sv{position:relative;height:.75rem}
-.sv::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dotted var(--ink);opacity:.4}
-.sv::after{content:"";position:absolute;inset-block:0;border-radius:99rem}
-.sv-sep::after{border:2px solid var(--ink);background:var(--sheet)}
-.sv-bun::after{background:var(--ink)}
-.cost{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;padding-top:.7rem;border-top:2px dotted var(--ink)}
-.cost strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
-.cost strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
+/* A bundle's price: separately, as a bundle, and the saving, each on its own labelled line */
+.cmp{display:grid;margin:0;padding-top:.7rem;border-top:2px dotted var(--ink);font-variant-numeric:tabular-nums}
+.cmp>*{display:grid;grid-template-columns:5.75rem minmax(0,1fr);align-items:baseline;column-gap:.75rem;padding:.3rem 0}
+.cmp>*+*{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.cmp dt,.cmp>*>span:first-child{font-size:.8125rem;font-weight:600}
+.cmp dd,.cmp>*>span:last-child{margin:0;font-size:.9375rem;font-weight:600}
+.cmp small{font-size:.8125rem;font-weight:600}
+.cmp-bun strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1}
+.cmp-bun strong{white-space:nowrap}
+@media(max-width:30rem){.ad .cmp-bun strong{font-size:1.75rem}}
+.cmp-bun strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;letter-spacing:0}
+.cmp-save>*:last-child{color:var(--pen);font-weight:700}
+.mini .cmp-bun strong{font-size:1.5rem}
 .saved{padding:.2rem .6rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
-.cost .sep{flex-basis:100%;font-size:.8125rem;font-weight:600}
 
 /* Steps */
 .flow{position:relative;display:grid;gap:1.5rem;counter-reset:step}
@@ -416,7 +417,7 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .ad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-items:start;gap:.7rem .625rem;padding:1rem 1rem 1.05rem;border:3px solid var(--ink);background:var(--sheet);scroll-margin-top:var(--stick)}
 .ad .id{align-self:center}
 .ad h3{align-self:center;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:.95;letter-spacing:-.01em}
-.ad>p,.ad>ul,.ad>.save,.ad>.cost{grid-column:1/-1}
+.ad>p,.ad>ul,.ad>.cmp{grid-column:1/-1}
 .ad .pitch{font-size:.9375rem;line-height:1.4}
 .parts{display:flex;flex-wrap:wrap;align-content:start;gap:.35rem}
 .parts a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.25rem .6rem;border:2px solid var(--ink);border-radius:99rem;font-size:.8125rem;font-weight:600;line-height:1.25;text-decoration:none}
@@ -568,9 +569,6 @@ a.nm:hover{text-decoration:underline}
   .bar.bump .bar-t{animation:bump .35s}
   .histo.anim .stack i{transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
   .histo.anim:not(.is-in) .stack i{transform:scale(0)}
-  .save.anim .sv::after{transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-  .save.anim .sv-bun::after{transition-delay:.18s}
-  .save.anim:not(.is-in) .sv::after{transform:scaleX(0)}
 }
 
 /* Footer */
@@ -1747,7 +1745,7 @@ a.nm:hover{text-decoration:underline}
         if(e.isIntersecting){e.target.classList.add('is-in');once.unobserve(e.target);}
       });
     },{threshold:0.35});
-    all('.histo,.save').forEach(function(el){el.classList.add('anim');once.observe(el);});
+    all('.histo').forEach(function(el){el.classList.add('anim');once.observe(el);});
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(e){if(e.isIntersecting){mark(e.target.id);}});
     },{rootMargin:'-32% 0px -63% 0px'});
