@@ -456,8 +456,7 @@ def histogram():
         f"{bins}\n"
         "        </div>\n"
         f'        <div class="vals" aria-hidden="true">{vals}</div>\n'
-        "        <figcaption>Each dot is a one-time service, stacked at the price it starts from. "
-        "The smallest one-time order is $100.</figcaption>\n"
+        "        <figcaption>Each dot is a one-time service, stacked at the price it starts from.</figcaption>\n"
         "      </figure>"
     )
     return fact, fig

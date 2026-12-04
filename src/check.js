@@ -279,6 +279,7 @@ const fs = require('fs');
   ok('typing: an AI answer marks its price indicative', /Indicative \$250–\$500 · in development/.test(await txt(m, '#ans')), await txt(m, '#ans'));
   ok('typing: an AI answer draws the AI picture', (await m.evaluate(() => window.__ibsPicture)) === 'ai-systems' && /AI agent development/.test(await txt(m, '#ans')), await txt(m, '#ans'));
   await m.click('#ans-clear');
+  ok('no minimum order is stated anywhere on the page', !/smallest one-time order|minimum order/i.test(await m.evaluate(() => document.documentElement.outerHTML)));
   // AI services are in development, so they can't be added to the cart
   await go(m, '#s72');
   ok('AI cart: 72 has no add button', (await m.evaluate(() => document.querySelectorAll('#s72 [data-pick]').length)) === 0);

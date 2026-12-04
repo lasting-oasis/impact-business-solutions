@@ -890,7 +890,6 @@ a.nm:hover{text-decoration:underline}
       <div class="band-head"><h2 class="d">Good to know</h2></div>
       <ul class="terms">
         <li>Prices are starter ranges in US dollars. Your written quote gives the exact price.</li>
-        <li>The smallest one-time order is $100.</li>
         <li>Monthly services include a set number of hours. Work beyond that is quoted as a one-time service.</li>
         <li>Domain, hosting, software, printing and ad spend are billed separately, at cost or with a 10–20% markup shown on your quote.</li>
         <li>Tax filing and legal review stay with your CPA or attorney.</li>
@@ -929,7 +928,6 @@ a.nm:hover{text-decoration:underline}
       <div class="panel ml-sum">
         <h2 class="d step-h">Starter price</h2>
         <dl class="tot" id="ml-tot"></dl>
-        <p class="small" id="ml-min" hidden>The smallest one-time order is $100.</p>
         <p class="small">Starter ranges in US dollars. Your written quote gives the exact price.</p>
         <ul class="tips" id="ml-tips"></ul>
         <div class="done-actions">
@@ -1380,7 +1378,6 @@ a.nm:hover{text-decoration:underline}
     if(t.cutMon[1]){cut.push(range(t.cutMon[0],t.cutMon[1])+' a month');}
     if(cut.length){tot+='<div class="cut"><dt>Bundle savings, already taken off</dt><dd>'+cut.join(' and ')+'</dd></div>';}
     $('ml-tot').innerHTML=tot;
-    $('ml-min').hidden=!(t.one[0]>0&&t.one[0]<100);
     $('ml-tips').innerHTML=p.tips.map(function(tip){
       var s=svc[tip.add],b=tip.b;
       return '<li class="tip"><span>Add <b>'+tip.add+' '+esc(s.name)+'</b> ('+range(s.lo,s.hi)+(s.monthly?' a month':'')+') to complete the <b>'+esc(b.name)+
