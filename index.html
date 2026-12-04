@@ -304,22 +304,23 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .mini:hover{border-color:var(--pen)}
 .mini .id{align-self:center}
 .mini h3{align-self:center;font-size:1.625rem;line-height:.95}
-.mini>p,.mini>.save,.mini>.cost{grid-column:1/-1}
+.mini>p,.mini>.cmp{grid-column:1/-1}
 .mini>p{font-size:.875rem;line-height:1.35}
 
-/* Savings bars and price */
-.save{display:grid;gap:.3rem;font-size:.75rem;font-weight:600}
-.save>span{display:grid;grid-template-columns:4.75rem minmax(0,1fr);align-items:center;column-gap:.5rem}
-.sv{position:relative;height:.75rem}
-.sv::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dotted var(--ink);opacity:.4}
-.sv::after{content:"";position:absolute;inset-block:0;border-radius:99rem}
-.sv-sep::after{border:2px solid var(--ink);background:var(--sheet)}
-.sv-bun::after{background:var(--ink)}
-.cost{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;padding-top:.7rem;border-top:2px dotted var(--ink)}
-.cost strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
-.cost strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;font-weight:600;letter-spacing:0}
+/* A bundle's price: separately, as a bundle, and the saving, each on its own labelled line */
+.cmp{display:grid;margin:0;padding-top:.7rem;border-top:2px dotted var(--ink);font-variant-numeric:tabular-nums}
+.cmp>*{display:grid;grid-template-columns:5.75rem minmax(0,1fr);align-items:baseline;column-gap:.75rem;padding:.3rem 0}
+.cmp>*+*{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.cmp dt,.cmp>*>span:first-child{font-size:.8125rem;font-weight:600}
+.cmp dd,.cmp>*>span:last-child{margin:0;font-size:.9375rem;font-weight:600}
+.cmp small{font-size:.8125rem;font-weight:600}
+.cmp-bun strong{font-family:var(--display);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1}
+.cmp-bun strong{white-space:nowrap}
+@media(max-width:30rem){.ad .cmp-bun strong{font-size:1.75rem}}
+.cmp-bun strong small{font-family:var(--text);font-stretch:100%;font-size:.875rem;letter-spacing:0}
+.cmp-save>*:last-child{color:var(--pen);font-weight:700}
+.mini .cmp-bun strong{font-size:1.5rem}
 .saved{padding:.2rem .6rem;border-radius:99rem;background:var(--pen);color:var(--sheet);font-size:.8125rem;font-weight:700;white-space:nowrap}
-.cost .sep{flex-basis:100%;font-size:.8125rem;font-weight:600}
 
 /* Steps */
 .flow{position:relative;display:grid;gap:1.5rem;counter-reset:step}
@@ -418,7 +419,7 @@ textarea.inp{min-height:5.5rem;line-height:1.4;resize:vertical}
 .ad{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;align-items:start;gap:.7rem .625rem;padding:1rem 1rem 1.05rem;border:3px solid var(--ink);background:var(--sheet);scroll-margin-top:var(--stick)}
 .ad .id{align-self:center}
 .ad h3{align-self:center;font-family:var(--display);font-weight:800;font-stretch:75%;font-size:1.875rem;line-height:.95;letter-spacing:-.01em}
-.ad>p,.ad>ul,.ad>.save,.ad>.cost{grid-column:1/-1}
+.ad>p,.ad>ul,.ad>.cmp{grid-column:1/-1}
 .ad .pitch{font-size:.9375rem;line-height:1.4}
 .parts{display:flex;flex-wrap:wrap;align-content:start;gap:.35rem}
 .parts a{display:inline-flex;align-items:baseline;gap:.35rem;padding:.25rem .6rem;border:2px solid var(--ink);border-radius:99rem;font-size:.8125rem;font-weight:600;line-height:1.25;text-decoration:none}
@@ -510,6 +511,11 @@ button.day[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .det{grid-column:2/-1;margin-top:.2rem;padding:.65rem .8rem .75rem;border:2px solid var(--ink);background:var(--sheet);font-size:.875rem;line-height:1.4}
 .det ul{display:grid;gap:.2rem;margin-top:.25rem;padding-left:1.1rem;list-style:disc}
 .det .also{margin-top:.55rem}
+.st-dev{display:block;margin-top:.3rem;padding:.15rem .5rem;border:2px solid var(--ink);font-family:var(--body,inherit);font-size:.75rem;font-weight:700;font-stretch:100%;line-height:1.3;white-space:nowrap;text-align:center}
+.dev-note .st-dev{display:inline-block;margin:0 .5rem .4rem 0;vertical-align:middle}
+.dev-note{margin-bottom:.6rem;font-weight:700}
+.ad .dev-note{margin:.6rem 0 0;font-size:.875rem;line-height:1.4}
+.ml-row .pr.dev{font-size:.8125rem;font-weight:700;white-space:normal}
 
 /* The hero's answers */
 .answers{margin-top:1rem}
@@ -570,9 +576,6 @@ a.nm:hover{text-decoration:underline}
   .bar.bump .bar-t{animation:bump .35s}
   .histo.anim .stack i{transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
   .histo.anim:not(.is-in) .stack i{transform:scale(0)}
-  .save.anim .sv::after{transform-origin:0 50%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-  .save.anim .sv-bun::after{transition-delay:.18s}
-  .save.anim:not(.is-in) .sv::after{transform:scaleX(0)}
 }
 
 /* Footer */
@@ -648,20 +651,6 @@ a.nm:hover{text-decoration:underline}
 .pm-300-600::after{left:50%;width:50%}
 .pm-50-150::after{left:8.33%;width:16.67%}
 .pm-75-150::after{left:12.5%;width:12.5%}
-.sv-b1b::after{left:37.13%;right:10%}
-.sv-b1s::after{left:46.41%;right:0%}
-.sv-b2b::after{left:44.44%;right:16.67%}
-.sv-b2s::after{left:50%;right:0%}
-.sv-b3b::after{left:41.67%;right:16.67%}
-.sv-b3s::after{left:50%;right:0%}
-.sv-b4b::after{left:36.67%;right:20%}
-.sv-b4s::after{left:43.33%;right:0%}
-.sv-b5b::after{left:37.93%;right:17.24%}
-.sv-b5s::after{left:44.83%;right:0%}
-.sv-b6b::after{left:38.46%;right:15.38%}
-.sv-b6s::after{left:46.15%;right:0%}
-.sv-b7b::after{left:36.36%;right:18.18%}
-.sv-b7s::after{left:40.91%;right:0%}
 </style>
 </head>
 <body>
@@ -879,29 +868,25 @@ a.nm:hover{text-decoration:underline}
           <span class="id b"><span class="vh">Bundle </span>B2</span>
           <h3 class="d">Get Found</h3>
           <p>Website development, Google Business Profile optimization and Review system.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b2s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b2b"></i></span></span>
-          <span class="cost"><strong>$400–$750</strong><span class="saved">Save $50–$150</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$450–$900</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$400–$750</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$150</span></span></span>
         </a></li>
         <li><a class="mini" href="#b3">
           <span class="id b"><span class="vh">Bundle </span>B3</span>
           <h3 class="d">Get Booked</h3>
           <p>Booking integration, Missed-call text-back and Reminder automation.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b3s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b3b"></i></span></span>
-          <span class="cost"><strong>$250–$500</strong><span class="saved">Save $50–$100</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$300–$600</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$250–$500</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$100</span></span></span>
         </a></li>
         <li><a class="mini" href="#b4">
           <span class="id b"><span class="vh">Bundle </span>B4</span>
           <h3 class="d">Get Organized</h3>
           <p>Bookkeeping cleanup, Invoice and estimate system and Cloud file organization.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b4s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b4b"></i></span></span>
-          <span class="cost"><strong>$275–$600</strong><span class="saved">Save $50–$150</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$325–$750</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$275–$600</strong></span></span><span class="cmp-save"><span>You save</span><span>$50–$150</span></span></span>
         </a></li>
         <li><a class="mini" href="#b5">
           <span class="id b"><span class="vh">Bundle </span>B5</span>
           <h3 class="d">Launch Kit</h3>
           <p>Domain and email setup, Website development, Logo and brand kit, Google Business Profile optimization and Social profile setup.</p>
-          <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b5s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b5b"></i></span></span>
-          <span class="cost"><strong>$550–$1,200</strong><span class="saved">Save $100–$250</span></span>
+          <span class="cmp"><span><span>Separately</span><span>$650–$1,450</span></span><span class="cmp-bun"><span>As a bundle</span><span><strong>$550–$1,200</strong></span></span><span class="cmp-save"><span>You save</span><span>$100–$250</span></span></span>
         </a></li>
       </ul>
       <p class="more"><a class="btn y" href="#bundles">See all 7 bundles</a></p>
@@ -2027,83 +2012,90 @@ a.nm:hover{text-decoration:underline}
         <p>AI that knows your business and works alongside your team. Services 72 to 78, each after the ones it builds on.</p>
       </header>
       <ul class="list">
-      <li class="listing" id="s72" data-hay="72 ai assistant configuration paying for ai but barely using it? your chosen ai assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. the tool&#x27;s subscription is separate. ai systems one-time service" data-key="72" data-lo="150" data-hi="300">
+      <li class="listing" id="s72" data-hay="72 ai assistant configuration paying for ai but barely using it? your chosen ai assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. the tool&#x27;s subscription is separate. ai systems one-time service" data-key="72" data-lo="150" data-hi="300" data-status="in_development">
         <span class="id"><span class="vh">Service </span>72</span>
         <h3>AI assistant configuration</h3>
-        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
+        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Paying for AI but barely using it?</b> Your chosen AI assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. The tool’s subscription is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="72" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI assistant configuration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s72">Details<span class="vh">: AI assistant configuration</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="72" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: AI assistant configuration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s72">Details<span class="vh">: AI assistant configuration</span></button></p>
         <div class="det" id="d-s72" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>Your choice of AI assistant, with an account in your name</li><li>A 30-minute interview about the tasks you want help with</li></ul>
         </div>
       </li>
-      <li class="listing" id="s73" data-hay="73 business knowledge engineering ai gives generic answers about your business? your procedures, prices, policies and faqs organized into one knowledge base your ai tools can use, with a guide to keeping it current. ai systems one-time service" data-key="73" data-lo="200" data-hi="500">
+      <li class="listing" id="s73" data-hay="73 business knowledge engineering ai gives generic answers about your business? your procedures, prices, policies and faqs organized into one knowledge base your ai tools can use, with a guide to keeping it current. ai systems one-time service" data-key="73" data-lo="200" data-hi="500" data-status="in_development">
         <span class="id"><span class="vh">Service </span>73</span>
         <h3>Business knowledge engineering</h3>
-        <p class="price">$200–$500<span class="pbar pb-200-500" aria-hidden="true"></span></p>
+        <p class="price">$200–$500<span class="pbar pb-200-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>AI gives generic answers about your business?</b> Your procedures, prices, policies and FAQs organized into one knowledge base your AI tools can use, with a guide to keeping it current.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="73" aria-pressed="false"><span>Add to cart</span><span class="vh">: Business knowledge engineering</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s73">Details<span class="vh">: Business knowledge engineering</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="73" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: Business knowledge engineering</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s73">Details<span class="vh">: Business knowledge engineering</span></button></p>
         <div class="det" id="d-s73" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>A Google account in your name for the sheets and automations</li><li>Your current procedures, price lists, policies and FAQs, in any form</li></ul>
           <p class="also">Builds on <a href="#s72">72 AI assistant configuration</a>.</p>
         </div>
       </li>
-      <li class="listing" id="s74" data-hay="74 automated discord development no single place to run the business from? a private discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. hosting is separate. ai systems one-time service" data-key="74" data-lo="250" data-hi="500">
+      <li class="listing" id="s74" data-hay="74 automated discord development no single place to run the business from? a private discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. hosting is separate. ai systems one-time service" data-key="74" data-lo="250" data-hi="500" data-status="in_development">
         <span class="id"><span class="vh">Service </span>74</span>
         <h3>Automated Discord development</h3>
-        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
+        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>No single place to run the business from?</b> A private Discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. Hosting is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="74" aria-pressed="false"><span>Add to cart</span><span class="vh">: Automated Discord development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s74">Details<span class="vh">: Automated Discord development</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="74" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: Automated Discord development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s74">Details<span class="vh">: Automated Discord development</span></button></p>
         <div class="det" id="d-s74" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>Your office’s recurring tasks and who does each one</li><li>A Discord account in your name to own the server</li></ul>
         </div>
       </li>
-      <li class="listing" id="s75" data-hay="75 multichannel integration messages scattered across calls, email, texts and dms? calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel. ai systems one-time service" data-key="75" data-lo="200" data-hi="400">
+      <li class="listing" id="s75" data-hay="75 multichannel integration messages scattered across calls, email, texts and dms? calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel. ai systems one-time service" data-key="75" data-lo="200" data-hi="400" data-status="in_development">
         <span class="id"><span class="vh">Service </span>75</span>
         <h3>Multichannel integration</h3>
-        <p class="price">$200–$400<span class="pbar pb-200-400" aria-hidden="true"></span></p>
+        <p class="price">$200–$400<span class="pbar pb-200-400" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Messages scattered across calls, email, texts and DMs?</b> Calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="75" aria-pressed="false"><span>Add to cart</span><span class="vh">: Multichannel integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s75">Details<span class="vh">: Multichannel integration</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="75" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: Multichannel integration</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s75">Details<span class="vh">: Multichannel integration</span></button></p>
         <div class="det" id="d-s75" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>Your business phone number</li><li>Your business email address</li><li>Admin access to your social media pages, or an OK to create them in your name</li><li>A business texting provider in your name</li></ul>
           <p class="also">Builds on <a href="#s74">74 Automated Discord development</a>.</p>
         </div>
       </li>
-      <li class="listing" id="s76" data-hay="76 ai agent development need help but not ready to hire? up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples. ai systems one-time service" data-key="76" data-lo="250" data-hi="500">
+      <li class="listing" id="s76" data-hay="76 ai agent development need help but not ready to hire? up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples. ai systems one-time service" data-key="76" data-lo="250" data-hi="500" data-status="in_development">
         <span class="id"><span class="vh">Service </span>76</span>
         <h3>AI agent development</h3>
-        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span></p>
+        <p class="price">$250–$500<span class="pbar pb-250-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Need help but not ready to hire?</b> Up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="76" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI agent development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s76">Details<span class="vh">: AI agent development</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="76" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: AI agent development</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s76">Details<span class="vh">: AI agent development</span></button></p>
         <div class="det" id="d-s76" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>The tasks you want each agent to do, with 3 real examples of each</li><li>Your approval of each agent’s test answers before it goes live</li></ul>
           <p class="also">Builds on <a href="#s72">72 AI assistant configuration</a> and <a href="#s73">73 Business knowledge engineering</a>.</p>
         </div>
       </li>
-      <li class="listing" id="s77" data-hay="77 ai environment deployment ai tools that don&#x27;t work together? your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. hardware or hosting is separate. ai systems one-time service" data-key="77" data-lo="400" data-hi="800">
+      <li class="listing" id="s77" data-hay="77 ai environment deployment ai tools that don&#x27;t work together? your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. hardware or hosting is separate. ai systems one-time service" data-key="77" data-lo="400" data-hi="800" data-status="in_development">
         <span class="id"><span class="vh">Service </span>77</span>
         <h3>AI environment deployment</h3>
-        <p class="price">$400–$800<span class="pbar pb-400-800" aria-hidden="true"></span></p>
+        <p class="price">$400–$800<span class="pbar pb-400-800" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>AI tools that don’t work together?</b> Your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. Hardware or hosting is separate.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="77" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI environment deployment</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s77">Details<span class="vh">: AI environment deployment</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="77" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: AI environment deployment</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s77">Details<span class="vh">: AI environment deployment</span></button></p>
         <div class="det" id="d-s77" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>A small computer or a cloud server in your name to run the system</li></ul>
           <p class="also">Builds on <a href="#s74">74 Automated Discord development</a>, <a href="#s75">75 Multichannel integration</a> and <a href="#s76">76 AI agent development</a>.</p>
         </div>
       </li>
-      <li class="listing" id="s78" data-hay="78 ai security and permissions not sure what your ai can see or do? each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map. ai systems one-time service" data-key="78" data-lo="150" data-hi="300">
+      <li class="listing" id="s78" data-hay="78 ai security and permissions not sure what your ai can see or do? each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map. ai systems one-time service" data-key="78" data-lo="150" data-hi="300" data-status="in_development">
         <span class="id"><span class="vh">Service </span>78</span>
         <h3>AI security and permissions</h3>
-        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span></p>
+        <p class="price">$150–$300<span class="pbar pb-150-300" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Not sure what your AI can see or do?</b> Each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map.</p>
-        <p class="acts"><button class="pick" type="button" data-pick="78" aria-pressed="false"><span>Add to cart</span><span class="vh">: AI security and permissions</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s78">Details<span class="vh">: AI security and permissions</span></button></p>
+        <p class="acts"><button class="pick" type="button" data-pick="78" data-off="Tell us you’re interested" data-on="On your interest list" aria-pressed="false"><span>Tell us you’re interested</span><span class="vh">: AI security and permissions</span></button><button class="tog" type="button" aria-expanded="false" aria-controls="d-s78">Details<span class="vh">: AI security and permissions</span></button></p>
         <div class="det" id="d-s78" hidden>
+          <p class="dev-note">This service is in development, so there is no agreed price or delivery date yet. Tell us you’re interested and we’ll contact you when a pilot opens. The price shown is our planned range.</p>
           <p><b>You bring</b></p>
           <ul><li>Who on your team may approve what the agents do</li><li>Admin access to the accounts the agents use</li></ul>
           <p class="also">Builds on <a href="#s76">76 AI agent development</a> and <a href="#s77">77 AI environment deployment</a>.</p>
@@ -2134,8 +2126,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s23"><b>23</b> Google Business Profile optimization</a></li>
           <li><a href="#s25"><b>25</b> Review system</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b2s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b2b"></i></span></span>
-        <p class="cost"><strong>$400–$750</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $450–$900</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$450–$900</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$400–$750</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$150</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b2" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Found</span></button></p>
       </li>
       <li class="ad" id="b3" data-hay="b3 get booked online booking, missed-call text-back and reminders together, so fewer requests get lost between first contact and the appointment. booking integration missed-call text-back reminder automation bundle one-time" data-label="B3 Get Booked" data-parts="3 36 64" data-lo="250" data-hi="500" data-slo="300" data-shi="600">
@@ -2147,8 +2138,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s36"><b>36</b> Missed-call text-back</a></li>
           <li><a href="#s64"><b>64</b> Reminder automation</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b3s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b3b"></i></span></span>
-        <p class="cost"><strong>$250–$500</strong><span class="saved">Save $50–$100</span><span class="sep">Bought separately: $300–$600</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$300–$600</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$500</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b3" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Booked</span></button></p>
       </li>
       <li class="ad" id="b4" data-hay="b4 get organized clean books, a proper invoice system and organized files: the back-office base everything else builds on. bookkeeping cleanup (1 to 3 months) invoice and estimate system cloud file organization bundle one-time" data-label="B4 Get Organized" data-parts="53 46 47" data-lo="275" data-hi="600" data-slo="325" data-shi="750">
@@ -2160,8 +2150,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s46"><b>46</b> Invoice and estimate system</a></li>
           <li><a href="#s47"><b>47</b> Cloud file organization</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b4s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b4b"></i></span></span>
-        <p class="cost"><strong>$275–$600</strong><span class="saved">Save $50–$150</span><span class="sep">Bought separately: $325–$750</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$325–$750</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$275–$600</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$150</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b4" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Get Organized</span></button></p>
       </li>
       <li class="ad" id="b5" data-hay="b5 launch kit (new business) for a new business: your domain and email, website, logo and brand kit, google profile and social profiles in one package. domain and email setup website development (3 to 5 pages) logo and brand kit google business profile optimization social profile setup (2 to 3 platforms) bundle one-time" data-label="B5 Launch Kit" data-parts="5 1 17 23 27" data-lo="550" data-hi="1200" data-slo="650" data-shi="1450">
@@ -2175,8 +2164,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#s23"><b>23</b> Google Business Profile optimization</a></li>
           <li><a href="#s27"><b>27</b> Social profile setup</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b5s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b5b"></i></span></span>
-        <p class="cost"><strong>$550–$1,200</strong><span class="saved">Save $100–$250</span><span class="sep">Bought separately: $650–$1,450</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$650–$1,450</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$550–$1,200</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$100–$250</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b5" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Launch Kit</span></button></p>
       </li>
       <li class="ad" id="b6" data-hay="b6 monthly growth website care, google visibility and social media lite for one monthly price, to keep you visible all year. website care google visibility social media lite bundle monthly" data-label="B6 Monthly Growth" data-parts="M1 M3 M4" data-lo="250" data-hi="550" data-slo="300" data-shi="650" data-monthly>
@@ -2188,8 +2176,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#m3"><b>M3</b> Google visibility</a></li>
           <li><a href="#m4"><b>M4</b> Social media lite</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b6s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b6b"></i></span></span>
-        <p class="cost"><strong>$250–$550 <small>a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Bought separately: $300–$650 a month</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$300–$650 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$550 <small>a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100 a month</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b6" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Monthly Growth</span></button></p>
       </li>
       <li class="ad" id="b7" data-hay="b7 back office bookkeeping plus the financial review call, so each month the numbers are done and someone explains what to do with them. bookkeeping financial review call bundle monthly" data-label="B7 Back Office" data-parts="M10 M11" data-lo="200" data-hi="450" data-slo="225" data-shi="550" data-monthly>
@@ -2200,8 +2187,7 @@ a.nm:hover{text-decoration:underline}
           <li><a href="#m10"><b>M10</b> Bookkeeping</a></li>
           <li><a href="#m11"><b>M11</b> Financial review call</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b7s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b7b"></i></span></span>
-        <p class="cost"><strong>$200–$450 <small>a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Bought separately: $225–$550 a month</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$225–$550 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$200–$450 <small>a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$25–$100 a month</dd></div></dl>
         <p class="acts"><button class="pick" type="button" data-bundle="b7" aria-pressed="false"><span>Add all to cart</span><span class="vh">: Back Office</span></button></p>
       </li>
       <li class="ad wide" id="b1" data-hay="b1 turnkey everything at once: every one-time service that fits your business, as one package priced 10–20% below the parts. services that don&#x27;t fit are left out and taken off the price. bundle one-time everything" data-label="B1 Turnkey">
@@ -2211,8 +2197,8 @@ a.nm:hover{text-decoration:underline}
         <ul class="parts" aria-label="Included services">
           <li><a href="#services"><b>1–78</b> Every one-time service that fits</a></li>
         </ul>
-        <span class="save" aria-hidden="true"><span><span>Separately</span><i class="sv sv-sep sv-b1s"></i></span><span><span>As a bundle</span><i class="sv sv-bun sv-b1b"></i></span></span>
-        <p class="cost"><strong><small>About</small> $8,280–$20,070</strong><span class="saved">Save 10–20%</span><span class="sep">Bought separately: $10,350–$22,300 if all 78 apply</span></p>
+        <dl class="cmp"><div><dt>Separately</dt><dd>$10,350–$22,300 <small>if all 78 apply</small></dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong><small>About</small> $8,280–$20,070</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>About $2,070–$2,230</dd></div></dl>
+        <p class="dev-note"><span class="st-dev">In development</span>Turnkey includes the AI systems services, which are in development, so the full package has no delivery date yet. Book a call and we’ll tell you what can start today.</p>
       </li>
     </ul>
   </div>
@@ -2387,7 +2373,7 @@ a.nm:hover{text-decoration:underline}
           <h3 class="d">Monthly Growth</h3>
           <p class="pitch">Website care, Google visibility and Social media lite for one monthly price, to keep you visible all year.</p>
           <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M1</span> Website care</li><li><span class="id m">M3</span> Google visibility</li><li><span class="id m">M4</span> Social media lite</li></ul>
-          <p class="cost"><strong>$250–$550<small> a month</small></strong><span class="saved">Save $50–$100 a month</span><span class="sep">Separately: $300–$650 a month</span></p>
+          <dl class="cmp"><div><dt>Separately</dt><dd>$300–$650 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$250–$550<small> a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$50–$100 a month</dd></div></dl>
           <p class="plan-act"><button class="pick" type="button" data-bundle="b6" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Monthly Growth</span></button></p>
         </li>
         <li class="set">
@@ -2395,7 +2381,7 @@ a.nm:hover{text-decoration:underline}
           <h3 class="d">Back Office</h3>
           <p class="pitch">Bookkeeping plus the Financial review call, so each month the numbers are done and someone explains what to do with them.</p>
           <ul class="set-parts" aria-label="Included plans"><li><span class="id m">M10</span> Bookkeeping</li><li><span class="id m">M11</span> Financial review call</li></ul>
-          <p class="cost"><strong>$200–$450<small> a month</small></strong><span class="saved">Save $25–$100 a month</span><span class="sep">Separately: $225–$550 a month</span></p>
+          <dl class="cmp"><div><dt>Separately</dt><dd>$225–$550 a month</dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong>$200–$450<small> a month</small></strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>$25–$100 a month</dd></div></dl>
           <p class="plan-act"><button class="pick" type="button" data-bundle="b7" data-on="In my month" data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span><span class="vh">: Back Office</span></button></p>
         </li>
       </ul>
@@ -2486,8 +2472,9 @@ a.nm:hover{text-decoration:underline}
       </div>
       <form class="panel bk-form od-form" id="od-form" data-relay="https://ibs-relay.blueoceanlegacies.workers.dev" data-site="https://lasting-oasis.github.io/impact-business-solutions/" novalidate hidden>
         <div class="od-head">
-          <h2 class="d step-h">Place this order</h2>
-          <p>No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
+          <h2 class="d step-h" id="od-h">Place this order</h2>
+          <p id="od-p">No payment now. We confirm the details with you, send a written quote, and start after a 50% deposit. You get a tracker link to follow every step, like a delivery tracker.</p>
+          <p id="od-dev" hidden>Services in development are sent as interest only. They are not part of the order, and they have no agreed price or delivery date yet.</p>
         </div>
         <div class="od-fields">
           <div class="od-f"><label for="od-name">Your name</label>
@@ -2509,15 +2496,16 @@ a.nm:hover{text-decoration:underline}
       </form>
     </div>
     <div class="panel done od-done" id="od-done" hidden>
-      <span class="saved">Order placed</span>
-      <h2 class="d" id="od-done-h" tabindex="-1">Order <span id="od-id"></span> is in</h2>
-      <p class="when">We’ll be in touch at <span id="od-mail"></span> to set up a quick call, then send a written quote.</p>
-      <p>Follow every step on your tracker: when the quote goes out, when work starts, versions to approve, and your finished files to download.</p>
-      <div class="done-actions">
+      <span class="saved" id="od-tag">Order placed</span>
+      <h2 class="d" id="od-done-h" tabindex="-1"><span id="od-done-order">Order <span id="od-id"></span> is in</span><span id="od-done-int" hidden>We’ve noted your interest</span></h2>
+      <p class="when" id="od-int-p" hidden>No order was placed and nothing is due. We’ll write to <span id="od-int-mail"></span> when a pilot opens. There is no agreed price or delivery date yet.</p>
+      <p class="when" data-od-order>We’ll be in touch at <span id="od-mail"></span> to set up a quick call, then send a written quote.</p>
+      <p data-od-order>Follow every step on your tracker: when the quote goes out, when work starts, versions to approve, and your finished files to download.</p>
+      <div class="done-actions" data-od-order>
         <a class="btn" id="od-track" href="#">Open my order tracker</a>
         <button class="btn alt" id="od-copy" type="button">Copy the tracker link</button>
       </div>
-      <p class="small">Bookmark the tracker. Anyone with the link can see this order’s progress, so share it only with people you trust.</p>
+      <p class="small" data-od-order>Bookmark the tracker. Anyone with the link can see this order’s progress, so share it only with people you trust.</p>
       <textarea class="inp" id="od-copy-text" rows="2" readonly hidden aria-label="Tracker link"></textarea>
     </div>
     <p class="od-last" id="od-last" hidden></p>
@@ -2793,7 +2781,7 @@ a.nm:hover{text-decoration:underline}
   items.forEach(function(el){
     var k=el.getAttribute('data-key');
     svc[k]={key:k,el:el,name:el.querySelector('h3').textContent,lo:+el.getAttribute('data-lo'),hi:+el.getAttribute('data-hi'),
-      monthly:k.charAt(0)==='M',area:el.closest('[data-group]').id};
+      monthly:k.charAt(0)==='M',area:el.closest('[data-group]').id,dev:el.getAttribute('data-status')==='in_development'};
     order.push(k);
   });
   var bundles=ads.filter(function(a){return a.hasAttribute('data-parts');}).map(function(a){
@@ -2835,6 +2823,7 @@ a.nm:hover{text-decoration:underline}
     });
     rest.forEach(function(k){
       var s=svc[k],a=s.monthly?t.mon:t.one;
+      if(s.dev){return;}                 /* in development: interest only, so no price is counted */
       a[0]+=s.lo;a[1]+=s.hi;
     });
     bundles.forEach(function(b){
@@ -2859,14 +2848,14 @@ a.nm:hover{text-decoration:underline}
     });
     p.rest.forEach(function(k){
       var s=svc[k];
-      lines.push(k+' '+s.name+': '+range(s.lo,s.hi)+(s.monthly?' a month':''));
+      lines.push(k+' '+s.name+': '+(s.dev?'interested (in development, not an order)':range(s.lo,s.hi)+(s.monthly?' a month':'')));
     });
     return lines;
   }
   function row(k,inBundle){
     var s=svc[k];
     return '<li class="ml-row'+(inBundle?' in':'')+'">'+idHtml(k)+'<a class="nm" href="#'+s.el.id+'">'+esc(s.name)+'</a>'+
-      '<span class="pr">'+(inBundle?'':range(s.lo,s.hi)+per(s))+'</span>'+
+      (s.dev?'<span class="pr dev">In development: interest only</span>':'<span class="pr">'+(inBundle?'':range(s.lo,s.hi)+per(s))+'</span>')+
       '<button class="rm" type="button" data-drop="'+k+'" aria-label="Remove '+esc(s.name)+'"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></li>';
   }
   function drawBar(){
@@ -2896,7 +2885,8 @@ a.nm:hover{text-decoration:underline}
     });
     all('[data-count]').forEach(function(c){c.textContent=n;c.hidden=!n;});
     drawCart();
-    $('bar-n').textContent=count+' in your cart';
+    var nDev=list.filter(function(k){return svc[k]&&svc[k].dev;}).length;
+    $('bar-n').textContent=count+(n&&nDev===n?' on your interest list':' in your cart');
     $('bar-p').textContent=priceLine(t);
     drawBar();
     if(bump&&n){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump');}
@@ -3106,8 +3096,16 @@ a.nm:hover{text-decoration:underline}
   var odForm=$('od-form'),RELAY=(odForm.getAttribute('data-relay')||'').replace(/\/$/,''),LAST_KEY='ibs-last-order';
   function lastOrder(){try{return JSON.parse(localStorage.getItem(LAST_KEY)||'null');}catch(e){return null;}}
   function trackLink(o){return new URL('track.html?o='+encodeURIComponent(o.id)+'&t='+encodeURIComponent(o.token),odForm.getAttribute('data-site')||location.href).href;}
+  function devKeys(){return list.filter(function(k){return svc[k]&&svc[k].dev;});}
   function drawOrder(){
     odForm.hidden=!RELAY||!list.length;
+    var dv=devKeys(),only=dv.length>0&&dv.length===list.length;
+    $('od-h').textContent=only?'Tell us you\u2019re interested':'Place this order';
+    $('od-p').hidden=only;
+    $('od-dev').hidden=!dv.length;
+    $('od-dev').textContent=only?'These services are in development. No order is placed and nothing is due. There is no agreed price or delivery date yet; we\u2019ll contact you when a pilot opens.'
+      :'Services in development are sent as interest only. They are not part of the order, and they have no agreed price or delivery date yet.';
+    if(!$('od-go').disabled){$('od-go').textContent=only?'Send my interest':'Place the order';}
     var last=lastOrder(),el=$('od-last');
     el.hidden=!(last&&last.id);
     if(last&&last.id){el.innerHTML='Your last order, '+esc(last.id)+': <a href="'+esc(trackLink(last))+'">open its tracker</a>';}
@@ -3120,15 +3118,20 @@ a.nm:hover{text-decoration:underline}
     if(!okName||!okMail){(okName?mail:name).focus();return;}
     var go=$('od-go'),err=$('od-err');
     go.disabled=true;go.textContent='Sending…';err.hidden=true;
+    var dv=devKeys(),only=dv.length>0&&dv.length===list.length,to=mail.value.trim();
+    var note=((dv.length?'[Interest only, in development, not an order: '+dv.join(', ')+'] ':'')+$('od-note').value.trim()).slice(0,1500);
     var sh={'Content-Type':'application/json'},ss=sess();if(ss&&ss.token){sh.Authorization='Bearer '+ss.token;}
     fetch(RELAY+'/order',{method:'POST',headers:sh,body:JSON.stringify({
       name:name.value.trim(),business:$('od-biz').value.trim(),email:mail.value.trim(),phone:$('od-phone').value.trim(),
-      note:$('od-note').value.trim(),website:$('od-web').value,items:list.slice()})})
+      note:note,website:$('od-web').value,items:list.slice()})})
     .then(function(r){return r.json().then(function(b){return {ok:r.ok,b:b};});})
     .then(function(res){
       if(!res.ok||!res.b.ok){throw new Error(res.b&&res.b.error||'');}
       var o={id:res.b.id,token:res.b.token};
-      try{localStorage.setItem(LAST_KEY,JSON.stringify(o));}catch(x){}
+      if(!only){try{localStorage.setItem(LAST_KEY,JSON.stringify(o));}catch(x){}}
+      $('od-tag').textContent=only?'Interest noted':'Order placed';
+      $('od-done-order').hidden=only;$('od-done-int').hidden=!only;$('od-int-p').hidden=!only;$('od-int-mail').textContent=to;
+      all('[data-od-order]').forEach(function(el){el.hidden=only;});
       $('od-id').textContent=o.id;$('od-mail').textContent=mail.value.trim();
       $('od-track').href=trackLink(o);$('od-copy-text').value=trackLink(o);
       odForm.reset();
@@ -3141,7 +3144,7 @@ a.nm:hover{text-decoration:underline}
       err.textContent=(x&&x.message)||'We couldn’t send the order. Check your connection and try again, or book a call.';
       err.hidden=false;
     })
-    .then(function(){go.disabled=false;go.textContent='Place the order';});
+    .then(function(){go.disabled=false;go.textContent='Place the order';drawOrder();});
   });
   ['od-name','od-email'].forEach(function(i){$(i).addEventListener('input',function(){
     if($(i).getAttribute('aria-invalid')==='true'){
@@ -3296,7 +3299,7 @@ a.nm:hover{text-decoration:underline}
         if(e.isIntersecting){e.target.classList.add('is-in');once.unobserve(e.target);}
       });
     },{threshold:0.35});
-    all('.histo,.save').forEach(function(el){el.classList.add('anim');once.observe(el);});
+    all('.histo').forEach(function(el){el.classList.add('anim');once.observe(el);});
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(e){if(e.isIntersecting){mark(e.target.id);}});
     },{rootMargin:'-32% 0px -63% 0px'});
@@ -3507,7 +3510,9 @@ a.nm:hover{text-decoration:underline}
   var FOV=38,CAM_Y=4.2,CAM_Z=9,PITCH=24*Math.PI/180;
   var SIN=Math.sin(PITCH),COS=Math.cos(PITCH),TAN=Math.tan(FOV*Math.PI/360);
   var Z_NEAR=5.6,Z_FAR=-17,WAVE=5.2,BALL=0.62;
-  var TOP_Y=13.65,TOP_Z=-3.6;   /* the overhead view, centred on the picture */
+  /* The overhead view, centred on the picture. DETAIL pulls the camera back and spreads the picture over more dots:
+     at 1.7 an icon spans about 28 dots across instead of 16, so it reads as a sharper image. */
+  var DETAIL=1.7,TOP_Y=13.65*DETAIL,TOP_Z=-3.6,topFade=-9.5;
   var picS=8.2,camTopZ=TOP_Z;    /* picture size on the ground and where the overhead camera sits; set per screen shape */
   var scene=new THREE.Scene();
   var camera=new THREE.PerspectiveCamera(FOV,2,0.1,120);
@@ -3583,8 +3588,9 @@ a.nm:hover{text-decoration:underline}
     var sp=0.5,pts=[];
     /* On a wide screen the field often runs below the fold, so the picture is smaller and sits higher. */
     var wide=aspect>2.4;
-    picS=wide?6.9:8.2;camTopZ=TOP_Z+(wide?0.9:0);
+    picS=(wide?6.9:8.2)*DETAIL;camTopZ=TOP_Z+(wide?0.9*DETAIL:0);
     var topHalf=TOP_Y*TAN*aspect*1.12+0.6,topFar=TOP_Z-TOP_Y*TAN*1.2,topNear=TOP_Z+TOP_Y*TAN*1.2+3;
+    topFade=topFar;
     for(var tries=0;tries<7;tries++){
       pts=[];
       var row=0;
@@ -3657,7 +3663,7 @@ a.nm:hover{text-decoration:underline}
       if(e>0){
         cov=picA[i]+(picB[i]-picA[i])*picK;
         mult=1+e*(1.39*cov-0.64);
-        if(z>-9.5){fade+=(1-fade)*e;}
+        if(z>topFade){fade+=(1-fade)*e;}
       }
       var s=r0*fade*Math.max(0.12,(1+1.25*h)*mult);
       if(s>top){s=top;}

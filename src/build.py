@@ -104,7 +104,6 @@ def bref(n):
 ONE_SCALE = max(s[4] for s in D.ONE_TIME)   # the dearest one-time service tops out here
 MON_SCALE = max(m[4] for m in D.MONTHLY)    # the dearest monthly service tops out here
 BARS = {}         # class -> (left %, width %)
-SAVES = {}        # class -> (left %, right %)
 
 
 def pbar(lo, hi, monthly=False):
@@ -116,21 +115,22 @@ def pbar(lo, hi, monthly=False):
     return f'<span class="pbar {name}" aria-hidden="true"></span>'
 
 
-def save_bars(key, lo, hi, slo, shi):
-    """Two range bars on one scale: the parts bought separately, and the bundle."""
-    SAVES[f"sv-{key}s"] = (100 * slo / shi, 0)
-    SAVES[f"sv-{key}b"] = (100 * lo / shi, 100 * (1 - hi / shi))
-    return (
-        '<span class="save" aria-hidden="true">'
-        f'<span><span>Separately</span><i class="sv sv-sep sv-{key}s"></i></span>'
-        f'<span><span>As a bundle</span><i class="sv sv-bun sv-{key}b"></i></span>'
-        "</span>"
-    )
-
-
 def saved(lo, hi, slo, shi, monthly):
     assert 0 < slo - lo <= shi - hi
-    return f"Save {span(slo - lo, shi - hi)}" + (" a month" if monthly else "")
+    return span(slo - lo, shi - hi) + (" a month" if monthly else "")
+
+
+def compare(sep, bundle, save, tag="dl"):
+    """A bundle's price in three labelled lines: the parts bought separately, the bundle, and the saving."""
+    row = "span" if tag == "span" else "div"
+    dt, dd = ("span", "span") if tag == "span" else ("dt", "dd")
+    return (
+        f'<{tag} class="cmp">'
+        f'<{row}><{dt}>Separately</{dt}><{dd}>{sep}</{dd}></{row}>'
+        f'<{row} class="cmp-bun"><{dt}>As a bundle</{dt}><{dd}><strong>{bundle}</strong></{dd}></{row}>'
+        f'<{row} class="cmp-save"><{dt}>You save</{dt}><{dd}>{save}</{dd}></{row}>'
+        f"</{tag}>"
+    )
 
 
 def gen_css():
@@ -139,8 +139,6 @@ def gen_css():
     out += [f".stack i:nth-child({n}){{transition-delay:{n * 14}ms}}" for n in range(1, tallest + 1)]
     for name, (left, width) in sorted(BARS.items()):
         out.append(f".{name}::after{{left:{pct(left)}%;width:{pct(width)}%}}")
-    for name, (left, right) in sorted(SAVES.items()):
-        out.append(f".{name}::after{{left:{pct(left)}%;right:{pct(right)}%}}")
     return "\n".join(out)
 
 
@@ -295,9 +293,7 @@ def ad(n, name, pitch, parts_html, bars, price_html, saved_text, sep_text, hayst
         f"        <h3>{esc(name)}</h3>\n"
         f'        <p class="pitch">{esc(pitch)}</p>\n'
         f'        <ul class="parts" aria-label="Included services">\n{parts_html}\n        </ul>\n'
-        f"        {bars}\n"
-        f'        <p class="cost"><strong>{price_html}</strong><span class="saved">{saved_text}</span>'
-        f'<span class="sep">{sep_text}</span></p>\n{btn}'
+        f"        {compare(sep_text, price_html, saved_text)}\n{btn}"
         f"      </li>"
     )
 
@@ -306,7 +302,7 @@ def bundle_li(b):
     n, name, lo, hi, slo, shi, monthly, parts, pitch = b
     per = " a month" if monthly else ""
     price = span(lo, hi) + (" <small>a month</small>" if monthly else "")
-    sep = f"Bought separately: {span(slo, shi)}{per}"
+    sep = f"{span(slo, shi)}{per}"
     parts_html = "\n".join(part_chip(k) for k in parts)
     names = " ".join(part_name(k) for k in parts)
     h = hay(f"b{n}", name, pitch, names, "bundle", "monthly" if monthly else "one-time")
@@ -314,7 +310,7 @@ def bundle_li(b):
             + (" data-monthly" if monthly else ""))
     btn = (f'        <p class="acts"><button class="pick" type="button" data-bundle="b{n}" aria-pressed="false">'
            f'<span>Add all to cart</span><span class="vh">: {esc(short(name))}</span></button></p>\n')
-    return ad(n, name, pitch, parts_html, save_bars(f"b{n}", lo, hi, slo, shi), price,
+    return ad(n, name, pitch, parts_html, "", price,
               saved(lo, hi, slo, shi, monthly), sep, h, data=data, btn=btn)
 
 
@@ -322,17 +318,16 @@ def turnkey_li():
     t = D.TURNKEY
     n_one = len(D.ONE_TIME)
     price = f"<small>About</small> {span(t['low'], t['high'])}"
-    if D.STATUS.get(f"B{t['id']}") == "in_development":
-        price += ' <span class="st-dev">In development</span>'
-    sep = f"Bought separately: {span(t['sep_low'], t['sep_high'])} if all {n_one} apply"
+    sep = f"{span(t['sep_low'], t['sep_high'])} <small>if all {n_one} apply</small>"
     parts_html = f'          <li><a href="#services"><b>1–{n_one}</b> Every one-time service that fits</a></li>'
     h = hay("b1", t["name"], t["pitch"], "bundle one-time everything")
-    bars = save_bars("b1", t["low"], t["high"], t["sep_low"], t["sep_high"])
+    save = f"About {saved(t['low'], t['high'], t['sep_low'], t['sep_high'], False)}"
     note = ""
     if D.STATUS.get(f"B{t['id']}") == "in_development":
-        note = ('        <p class="dev-note">' + esc(typo("Turnkey includes the AI systems services, which are in development, so the full package "
+        note = ('        <p class="dev-note"><span class="st-dev">In development</span>'
+                + esc(typo("Turnkey includes the AI systems services, which are in development, so the full package "
                 "has no delivery date yet. Book a call and we'll tell you what can start today.")) + "</p>\n")
-    return ad(t["id"], t["name"], t["pitch"], parts_html, bars, price, "Save 10–20%", sep, h, wide=True, btn=note)
+    return ad(t["id"], t["name"], t["pitch"], parts_html, "", price, save, sep, h, wide=True, btn=note)
 
 
 def mini_li(b):
@@ -344,9 +339,7 @@ def mini_li(b):
         f'          <span class="id b"><span class="vh">Bundle </span>B{n}</span>\n'
         f'          <h3 class="d">{esc(short(name))}</h3>\n'
         f"          <p>{names}.</p>\n"
-        f'          {save_bars(f"b{n}", lo, hi, slo, shi)}\n'
-        f'          <span class="cost"><strong>{span(lo, hi)}</strong>'
-        f'<span class="saved">{saved(lo, hi, slo, shi, monthly)}</span></span>\n'
+        f'          {compare(span(slo, shi), span(lo, hi), saved(lo, hi, slo, shi, monthly), tag="span")}\n'
         f"        </a></li>"
     )
 
@@ -399,9 +392,7 @@ def plan_sets():
             f'          <h3 class="d">{esc(name)}</h3>\n'
             f'          <p class="pitch">{esc(pitch)}</p>\n'
             f'          <ul class="set-parts" aria-label="Included plans">{chips}</ul>\n'
-            f'          <p class="cost"><strong>{span(lo, hi)}<small> a month</small></strong>'
-            f'<span class="saved">{saved(lo, hi, slo, shi, True)}</span>'
-            f'<span class="sep">Separately: {span(slo, shi)} a month</span></p>\n'
+            f'          {compare(span(slo, shi) + " a month", span(lo, hi) + "<small> a month</small>", saved(lo, hi, slo, shi, True))}\n'
             f'          <p class="plan-act"><button class="pick" type="button" data-bundle="b{n}" data-on="In my month" '
             f'data-off="Add the set to my month" aria-pressed="false"><span>Add the set to my month</span>'
             f'<span class="vh">: {esc(short(name))}</span></button></p>\n'
@@ -696,7 +687,7 @@ def build(out_dir, local_font=None, local_three=None):
     print(
         f"{out / 'index.html'}: {len(page):,} bytes; {len(D.ONE_TIME)} one-time, {len(D.MONTHLY)} monthly, "
         f"{n_bundles} bundles, {len(HAYS)} listings; one-time total {span(lo, hi)}; "
-        f"{len(BARS)} price meters, {len(SAVES)} savings bars; {fact}"
+        f"{len(BARS)} price meters; {fact}"
     )
 
 
