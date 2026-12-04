@@ -559,6 +559,11 @@ a.nm:hover{text-decoration:underline}
 .ml-sum .small{margin-top:.7rem}
 .ml-sum .done-actions{margin-top:1rem}
 .ml-sum textarea{margin-top:.6rem;font-size:.875rem}
+.bk-kind{border:0;margin:.4rem 0 0;padding:0;display:grid;gap:.3rem}
+.bk-kind legend{font-size:.875rem;font-weight:700;margin-bottom:.2rem}
+.bk-kind label{margin:0;font-weight:500;display:flex;gap:.5rem;align-items:center}
+.bk-about{margin-top:.6rem;padding:.6rem .8rem;border:2px dashed var(--pen);border-radius:.5rem;font-size:.9375rem}
+.ask-svc{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem 0;font-size:1rem;line-height:1.3;font-weight:700;color:var(--pen);text-decoration:underline;text-underline-offset:.2em}
 .bk-list{margin-top:.9rem;padding:.6rem .8rem;border:2px dashed var(--pen);border-radius:.5rem;font-size:.9375rem}
 .bk-list a{color:var(--pen);font-weight:700}
 
@@ -700,7 +705,7 @@ a.nm:hover{text-decoration:underline}
       <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
       <span class="cart-badge" id="cart-badge" hidden></span>
     </a>
-    <a class="btn y" href="#book">Book a call</a>
+    <a class="btn y" href="#book">Contact us</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
       <svg class="ico i-open" aria-hidden="true"><use href="#i-menu"/></svg>
       <svg class="ico i-shut" aria-hidden="true"><use href="#i-close"/></svg>
@@ -716,7 +721,7 @@ a.nm:hover{text-decoration:underline}
     <a href="#how-it-works" data-nav="how-it-works">How it works</a>
     <a href="#my-list" data-nav="my-list">Cart<span class="n" data-count hidden></span></a>
     <a href="#sign-in" data-acct>Sign in</a>
-    <a href="#book" data-nav="book">Book a call</a>
+    <a href="#book" data-nav="book">Request a call</a>
   </nav>
 </header>
 
@@ -729,7 +734,7 @@ a.nm:hover{text-decoration:underline}
       <h1 class="d"><span>Name the problem.</span> <span>See the price.</span></h1>
       <div class="hero-sub">
         <p class="lede">Impact Business Solutions fixes what slows a small business down. All 90 services and 7 bundles are listed with what you get and a starter price.</p>
-        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#book">Book a call</a></p>
+        <p class="cta"><a class="btn" href="#services">Browse services</a><a class="btn alt" href="#book">Request a call</a></p>
       </div>
       <div class="finder">
         <label class="d ask" for="find-q">What’s getting in your way?</label>
@@ -916,7 +921,7 @@ a.nm:hover{text-decoration:underline}
         <h2 class="d">Start with a 15 to 20 minute call</h2>
         <p>Tell us what’s getting in your way. We follow up with a written quote.</p>
       </div>
-      <a class="btn" href="#book">Book a call</a>
+      <a class="btn" href="#book">Request a call</a>
     </div>
   </div>
 </section>
@@ -2018,7 +2023,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI assistant configuration</h3>
         <p class="price"><small class="ind">Indicative</small> $150–$300<span class="pbar pb-150-300" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Paying for AI but barely using it?</b> Your chosen AI assistant set up with your business details, custom instructions and 10 saved prompts, plus a 30-minute training. The tool’s subscription is separate.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s72">Details<span class="vh">: AI assistant configuration</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="72">Ask about this service<span class="vh">: AI assistant configuration</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s72">Details<span class="vh">: AI assistant configuration</span></button></p>
         <div class="det" id="d-s72" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2030,7 +2035,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Business knowledge engineering</h3>
         <p class="price"><small class="ind">Indicative</small> $200–$500<span class="pbar pb-200-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>AI gives generic answers about your business?</b> Your procedures, prices, policies and FAQs organized into one knowledge base your AI tools can use, with a guide to keeping it current.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s73">Details<span class="vh">: Business knowledge engineering</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="73">Ask about this service<span class="vh">: Business knowledge engineering</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s73">Details<span class="vh">: Business knowledge engineering</span></button></p>
         <div class="det" id="d-s73" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2043,7 +2048,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Automated Discord development</h3>
         <p class="price"><small class="ind">Indicative</small> $250–$500<span class="pbar pb-250-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>No single place to run the business from?</b> A private Discord command center: a channel for each kind of job, a job board, a bot with your commands and a guide for your team. Hosting is separate.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s74">Details<span class="vh">: Automated Discord development</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="74">Ask about this service<span class="vh">: Automated Discord development</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s74">Details<span class="vh">: Automated Discord development</span></button></p>
         <div class="det" id="d-s74" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2055,7 +2060,7 @@ a.nm:hover{text-decoration:underline}
         <h3>Multichannel integration</h3>
         <p class="price"><small class="ind">Indicative</small> $200–$400<span class="pbar pb-200-400" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Messages scattered across calls, email, texts and DMs?</b> Calls, emails, texts and messages from supported social platforms routed into one inbox or your command center, tested on each channel.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s75">Details<span class="vh">: Multichannel integration</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="75">Ask about this service<span class="vh">: Multichannel integration</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s75">Details<span class="vh">: Multichannel integration</span></button></p>
         <div class="det" id="d-s75" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2068,7 +2073,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI agent development</h3>
         <p class="price"><small class="ind">Indicative</small> $250–$500<span class="pbar pb-250-500" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Need help but not ready to hire?</b> Up to 2 specialized agents, such as a quote writer or a follow-up agent, built on your knowledge base and tested on real examples.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s76">Details<span class="vh">: AI agent development</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="76">Ask about this service<span class="vh">: AI agent development</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s76">Details<span class="vh">: AI agent development</span></button></p>
         <div class="det" id="d-s76" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2081,7 +2086,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI environment deployment</h3>
         <p class="price"><small class="ind">Indicative</small> $400–$800<span class="pbar pb-400-800" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>AI tools that don’t work together?</b> Your agents installed on one always-on system that shares your knowledge base, passes work between agents and reports to your command center. Hardware or hosting is separate.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s77">Details<span class="vh">: AI environment deployment</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="77">Ask about this service<span class="vh">: AI environment deployment</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s77">Details<span class="vh">: AI environment deployment</span></button></p>
         <div class="det" id="d-s77" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2094,7 +2099,7 @@ a.nm:hover{text-decoration:underline}
         <h3>AI security and permissions</h3>
         <p class="price"><small class="ind">Indicative</small> $150–$300<span class="pbar pb-150-300" aria-hidden="true"></span><span class="st-dev">In development</span></p>
         <p class="blurb"><b>Not sure what your AI can see or do?</b> Each agent limited to the accounts and actions it needs, approval steps for anything sensitive, an activity log and a one-page permission map.</p>
-        <p class="acts"><button class="tog" type="button" aria-expanded="false" aria-controls="d-s78">Details<span class="vh">: AI security and permissions</span></button></p>
+        <p class="acts"><a class="ask-svc" href="#book" data-ask="78">Ask about this service<span class="vh">: AI security and permissions</span></a><button class="tog" type="button" aria-expanded="false" aria-controls="d-s78">Details<span class="vh">: AI security and permissions</span></button></p>
         <div class="det" id="d-s78" hidden>
           <p class="dev-note">This service is in development and can’t be ordered yet. The price shown is an indicative range, not an offer or a quote, and there is no delivery date.</p>
           <p><b>You bring</b></p>
@@ -2200,6 +2205,7 @@ a.nm:hover{text-decoration:underline}
         </ul>
         <dl class="cmp"><div><dt>Separately</dt><dd>$10,350–$22,300 <small>if all 78 apply</small></dd></div><div class="cmp-bun"><dt>As a bundle</dt><dd><strong><small>Indicative</small> $8,280–$20,070</strong></dd></div><div class="cmp-save"><dt>You save</dt><dd>Indicative $2,070–$2,230</dd></div></dl>
         <p class="dev-note"><span class="st-dev">In development</span>Turnkey includes the AI systems services, which are in development, so it can’t be ordered yet. Its prices are indicative ranges, not an offer or a quote, and it has no delivery date.</p>
+        <p><a class="ask-svc" href="#book" data-ask="B1">Ask about Turnkey</a></p>
       </li>
     </ul>
   </div>
@@ -2357,7 +2363,7 @@ a.nm:hover{text-decoration:underline}
         <dl class="slip-tot" id="slip-tot" hidden></dl>
         <p class="small" id="slip-one" hidden></p>
         <div class="slip-acts" id="slip-acts" hidden>
-          <a class="btn" href="#book">Book a call about my month</a>
+          <a class="btn" href="#book">Request a call about my month</a>
           <a class="btn alt" href="#my-list">See my cart</a>
         </div>
         <p class="small slip-fine">Starter ranges in US dollars, billed on the 1st.</p>
@@ -2433,7 +2439,7 @@ a.nm:hover{text-decoration:underline}
         <h2 class="d">Ready to talk it through?</h2>
         <p>Pick a time for a 15 to 20 minute call.</p>
       </div>
-      <a class="btn" href="#book">Book a call</a>
+      <a class="btn" href="#book">Request a call</a>
     </div>
   </div>
 </section>
@@ -2462,7 +2468,7 @@ a.nm:hover{text-decoration:underline}
         <p class="small">Starter ranges in US dollars. Your written quote gives the exact price.</p>
         <ul class="tips" id="ml-tips"></ul>
         <div class="done-actions">
-          <a class="btn" href="#book">Book a call about this cart</a>
+          <a class="btn" href="#book">Request a call about this cart</a>
           <button class="btn alt" id="ml-copy" type="button">Copy the cart</button>
           <button class="btn alt" id="ml-clear" type="button">Empty the cart</button>
         </div>
@@ -2544,16 +2550,16 @@ a.nm:hover{text-decoration:underline}
 <section class="view" id="book" data-view>
   <div class="page-head">
     <div class="wrap">
-      <h1 class="d" tabindex="-1">Book a call</h1>
-      <p>Pick a time for a 15 to 20 minute call. Tell us what’s getting in your way, and we follow up with a written quote.</p>
+      <h1 class="d" tabindex="-1">Request a call or ask a question</h1>
+      <p>Suggest a time for a 15 to 20 minute call, or just ask. This isn’t an order or an appointment, and nothing is due. We reply to confirm.</p>
     </div>
   </div>
   <div class="wrap pad">
-    <p class="demo"><b>This calendar is a demo.</b> The times are examples, and nothing is sent when you book.</p>
+    <p class="demo" id="bk-demo" hidden><b>Preview only.</b> Nothing is sent from this copy of the page.</p>
     <div class="booker">
       <div class="panel bk-pick" id="bk-pick">
         <div>
-          <h2 class="d step-h"><i>1.</i> Pick a day</h2>
+          <h2 class="d step-h"><i>1.</i> Suggest a day</h2>
           <div class="cal-head">
             <button class="cal-nav" id="cal-prev" type="button" aria-label="Previous month"><svg class="ico" aria-hidden="true"><use href="#i-prev"/></svg></button>
             <p class="d cal-title" id="cal-title" aria-live="polite"></p>
@@ -2563,15 +2569,22 @@ a.nm:hover{text-decoration:underline}
           <div class="cal-grid" id="cal-grid" role="group" aria-labelledby="cal-title"></div>
         </div>
         <div>
-          <h2 class="d step-h"><i>2.</i> Pick a time</h2>
+          <h2 class="d step-h"><i>2.</i> Suggest a time</h2>
           <p class="slot-day" id="slot-day"></p>
           <div class="slots" id="slots" role="group" aria-labelledby="slot-day"></div>
           <p class="tz" id="tz"></p>
         </div>
       </div>
 
-      <form class="panel bk-form" id="bk-form" novalidate>
-        <h2 class="d step-h"><i>3.</i> Your details</h2>
+      <form class="panel bk-form" id="bk-form" data-relay="https://ibs-relay.blueoceanlegacies.workers.dev" novalidate>
+        <h2 class="d step-h"><i class="bk-n">3.</i> Your details</h2>
+        <fieldset class="bk-kind">
+          <legend>What would you like?</legend>
+          <label><input type="radio" name="bk-kind" value="call" checked> A call</label>
+          <label><input type="radio" name="bk-kind" value="question"> To ask a question</label>
+          <label><input type="radio" name="bk-kind" value="interest"> To hear when a service opens</label>
+        </fieldset>
+        <p class="bk-about" id="bk-about" hidden></p>
         <label for="bk-name">Your name</label>
         <input class="inp" id="bk-name" type="text" autocomplete="name" aria-describedby="bk-name-err">
         <p class="err" id="bk-name-err" hidden>Enter your name.</p>
@@ -2580,24 +2593,28 @@ a.nm:hover{text-decoration:underline}
         <label for="bk-email">Email</label>
         <input class="inp" id="bk-email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="bk-email-err">
         <p class="err" id="bk-email-err" hidden>Enter an email address, such as name@example.com.</p>
-        <label for="bk-note">What’s getting in your way? <span>(optional)</span></label>
-        <textarea class="inp" id="bk-note" rows="3"></textarea>
+        <label for="bk-phone">Phone <span>(optional if you gave an email)</span></label>
+        <input class="inp" id="bk-phone" type="tel" autocomplete="tel" maxlength="40">
+        <label for="bk-note">What’s getting in your way, or your question <span>(optional)</span></label>
+        <textarea class="inp" id="bk-note" rows="3" maxlength="1500"></textarea>
+        <div class="hp" aria-hidden="true"><label for="bk-web">Leave this empty</label><input id="bk-web" type="text" tabindex="-1" autocomplete="off"></div>
         <p class="bk-list" id="bk-list" hidden></p>
         <p class="picked" id="bk-picked" aria-live="polite"></p>
         <p class="err" id="bk-time-err" hidden>Pick a time first.</p>
-        <button class="btn" type="submit">Book this time</button>
-        <p class="small">Demo only. Nothing is sent.</p>
+        <p class="err" id="bk-err" role="alert" hidden></p>
+        <button class="btn" type="submit" id="bk-go">Send the request</button>
+        <p class="small">We use these details only to reply, and delete them 90 days after we’re done.</p>
       </form>
 
       <div class="panel done" id="bk-done" hidden>
-        <span class="saved">Demo booking</span>
-        <h2 class="d" id="bk-done-h" tabindex="-1">Booked in demo mode</h2>
+        <span class="saved" id="bk-tag">Request sent</span>
+        <h2 class="d" id="bk-done-h" tabindex="-1">We’ve got your request</h2>
         <p class="when" id="bk-when"></p>
         <dl id="bk-facts"></dl>
-        <p>This calendar is a demo, so nothing was sent and no call is scheduled. The details are saved in this browser only.</p>
+        <p id="bk-done-p">This isn’t an order or a confirmed appointment, and nothing is due. We’ll reply to confirm a time or answer your question. Reference: <b id="bk-ref"></b>.</p>
         <div class="done-actions">
           <button class="btn" id="bk-copy" type="button">Copy the details</button>
-          <button class="btn alt" id="bk-cancel" type="button">Cancel and pick again</button>
+          <button class="btn alt" id="bk-cancel" type="button">Send another request</button>
         </div>
         <p class="small" id="bk-copy-note" hidden>Copying is blocked here. Select the text below instead.</p>
         <textarea class="inp" id="bk-copy-text" rows="6" readonly hidden aria-label="Booking details"></textarea>
@@ -2624,7 +2641,7 @@ a.nm:hover{text-decoration:underline}
         <li><a href="#plans">Monthly plans</a></li>
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#my-list">Cart</a></li>
-        <li><a href="#book">Book a call</a></li>
+        <li><a href="#book">Request a call</a></li>
       </ul>
     </div>
     <div>
@@ -3313,11 +3330,33 @@ a.nm:hover{text-decoration:underline}
   var calGrid=$('cal-grid'),calTitle=$('cal-title'),calPrev=$('cal-prev'),calNext=$('cal-next');
   var slotsEl=$('slots'),slotDay=$('slot-day'),picked=$('bk-picked');
   var form=$('bk-form'),pick=$('bk-pick'),done=$('bk-done');
-  var fName=$('bk-name'),fBiz=$('bk-biz'),fEmail=$('bk-email'),fNote=$('bk-note');
+  var fName=$('bk-name'),fBiz=$('bk-biz'),fEmail=$('bk-email'),fNote=$('bk-note'),fPhone=$('bk-phone');
+  /* Requests go to the relay's /inquiry: never an order, never a booking. Without a relay this copy only previews. */
+  var ASK=(form.getAttribute('data-relay')||'').replace(/\/$/,''),askFor=[];
+  $('bk-demo').hidden=!!ASK;
+  function kind(){var r=document.querySelector('input[name="bk-kind"]:checked');return r?r.value:'call';}
+  function drawKind(){
+    var call=kind()==='call';
+    pick.hidden=!call||!done.hidden;
+    form.querySelector('.bk-n').textContent=call?'3.':'1.';
+    $('bk-time-err').hidden=true;
+    picked.hidden=!call;
+    var about=$('bk-about');
+    about.hidden=!askFor.length;
+    about.textContent=askFor.length?'About: '+askFor.map(function(k){return k+' '+(svc[k]?svc[k].name:'');}).join(', '):'';
+  }
+  all('input[name="bk-kind"]').forEach(function(r){r.addEventListener('change',drawKind);});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('[data-ask]');
+    if(!a){return;}
+    askFor=[a.getAttribute('data-ask')];
+    var r=document.querySelector('input[name="bk-kind"][value="interest"]');if(r){r.checked=true;}
+    drawKind();
+  });
   var today=new Date();today.setHours(0,0,0,0);
   var firstDay=plus(today,1),lastDay=plus(today,56);
   var bk={month:null,date:null,min:null};
-  var booking=null;
+  var booking=null,zoneName='';
 
   function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
   function two(n){return n<10?'0'+n:''+n;}
@@ -3393,32 +3432,53 @@ a.nm:hover{text-decoration:underline}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var okName=check(fName,'bk-name-err',fName.value.trim().length>0);
-    var okEmail=check(fEmail,'bk-email-err',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fEmail.value.trim()));
-    var okTime=bk.min!=null;
+    var em=fEmail.value.trim(),ph=fPhone.value.trim();
+    var okEmail=check(fEmail,'bk-email-err',em?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em):ph.length>=7);
+    var okTime=kind()!=='call'||bk.min!=null;
     $('bk-time-err').hidden=okTime;
     if(!okName){fName.focus();return;}
     if(!okEmail){fEmail.focus();return;}
     if(!okTime){slotsEl.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});return;}
-    booking={date:bk.date,min:bk.min,name:fName.value.trim(),biz:fBiz.value.trim(),email:fEmail.value.trim(),note:fNote.value.trim(),list:listLines()};
-    try{localStorage.setItem(KEY,JSON.stringify(booking));}catch(err){}
-    showDone(true);
+    var call=kind()==='call';
+    booking={kind:kind(),date:call?bk.date:null,min:call?bk.min:null,name:fName.value.trim(),biz:fBiz.value.trim(),email:em,phone:ph,
+             note:fNote.value.trim(),list:listLines(),services:askFor.concat(list).filter(function(k,i,a){return a.indexOf(k)===i;}).slice(0,10)};
+    if(!ASK){booking.ref='preview, not sent';showDone(true);return;}
+    var go=$('bk-go'),err=$('bk-err');
+    go.disabled=true;err.hidden=true;
+    fetch(ASK+'/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      kind:booking.kind,name:booking.name,email:booking.email,phone:booking.phone,services:booking.services,
+      message:(booking.biz?'Business: '+booking.biz+'\n':'')+booking.note,
+      times:call?sayDate(fromKey(booking.date))+' at '+sayTime(booking.min)+(zoneName?' ('+zoneName+')':''):'',
+      website:$('bk-web').value})})
+      .then(function(r){return r.json().then(function(b){return {ok:r.ok&&b.ok,b:b};});})
+      .then(function(x){
+        go.disabled=false;
+        if(!x.ok){err.textContent=(x.b&&x.b.error)||'That didn’t send. Try again in a moment.';err.hidden=false;return;}
+        booking.ref=x.b.id;showDone(true);
+      })
+      .catch(function(){go.disabled=false;err.textContent='That didn’t send. Check your connection and try again.';err.hidden=false;});
   });
 
   function bookingText(){
-    var lines=['Call with Impact Business Solutions (demo booking, not sent)',
-      sayDate(fromKey(booking.date))+' at '+sayTime(booking.min),
-      'Name: '+booking.name];
+    var lines=['Request to Impact Business Solutions, reference '+booking.ref+' (not an order or an appointment)'];
+    if(booking.date){lines.push('Suggested time: '+sayDate(fromKey(booking.date))+' at '+sayTime(booking.min));}
+    lines.push('Name: '+booking.name);
     if(booking.biz){lines.push('Business: '+booking.biz);}
-    lines.push('Email: '+booking.email);
+    if(booking.email){lines.push('Email: '+booking.email);}
+    if(booking.phone){lines.push('Phone: '+booking.phone);}
     if(booking.note){lines.push('Notes: '+booking.note);}
     if(booking.list&&booking.list.length){lines.push('List: '+booking.list.join('; '));}
     return lines.join('\n');
   }
   function showDone(move){
-    $('bk-when').textContent=sayDate(fromKey(booking.date))+' at '+sayTime(booking.min);
+    $('bk-when').textContent=booking.date?'Suggested: '+sayDate(fromKey(booking.date))+' at '+sayTime(booking.min):'';
+    $('bk-ref').textContent=booking.ref;
+    $('bk-tag').textContent=ASK?'Request sent':'Preview, not sent';
     var rows=[['Name',booking.name]];
     if(booking.biz){rows.push(['Business',booking.biz]);}
-    rows.push(['Email',booking.email]);
+    if(booking.email){rows.push(['Email',booking.email]);}
+    if(booking.phone){rows.push(['Phone',booking.phone]);}
+    if(booking.services&&booking.services.length){rows.push(['About',booking.services.join(', ')]);}
     if(booking.note){rows.push(['What’s getting in your way',booking.note]);}
     if(booking.list&&booking.list.length){rows.push(['Your cart',booking.list.join('; ')]);}
     $('bk-facts').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>';}).join('');
@@ -3436,10 +3496,10 @@ a.nm:hover{text-decoration:underline}
     copyOut(bookingText(),this,$('bk-copy-note'),$('bk-copy-text'));
   });
   $('bk-cancel').addEventListener('click',function(){
-    try{localStorage.removeItem(KEY);}catch(err){}
-    booking=null;
-    done.hidden=true;pick.hidden=false;form.hidden=false;
-    bk.min=null;drawCal();drawSlots();
+    try{localStorage.removeItem(KEY);}catch(err){}      // older demo bookings kept personal details here: cleared
+    booking=null;askFor=[];
+    done.hidden=true;form.hidden=false;
+    bk.min=null;drawCal();drawSlots();drawKind();
   });
 
   function startBooking(saved){
@@ -3456,11 +3516,10 @@ a.nm:hover{text-decoration:underline}
     drawCal();drawSlots();
     var zone='';
     try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(err){}
-    $('tz').textContent='Times are shown in your time zone'+(zone?' ('+zone.replace(/_/g,' ')+')':'')+'.';
-    try{
-      var kept=JSON.parse(localStorage.getItem(KEY)||'null');
-      if(kept&&kept.date&&typeof kept.min==='number'&&fromKey(kept.date)>=today){booking=kept;showDone(false);}
-    }catch(err){}
+    zoneName=zone.replace(/_/g,' ');
+    $('tz').textContent='Times are shown in your time zone'+(zone?' ('+zoneName+')':'')+'. We confirm by reply.';
+    try{localStorage.removeItem(KEY);}catch(err){}      // nothing personal is kept in the browser any more
+    drawKind();
   }
 
   /* ---------- Start, keeping a viewer's place across a republish ---------- */

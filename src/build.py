@@ -170,7 +170,8 @@ def listing(el_id, key, lo, hi, id_html, name, price_html, problem, get, also, h
     if dev:
         price_html = '<small class="ind">Indicative</small> ' + price_html + '<span class="st-dev">In development</span>'
     dev_note = f'\n          <p class="dev-note">{esc(DEV_NOTE)}</p>' if dev else ""
-    pick = "" if dev else f'<button class="pick" type="button" data-pick="{key}" aria-pressed="false"><span>Add to cart</span>{vh}</button>'
+    pick = (f'<a class="ask-svc" href="#book" data-ask="{key}">Ask about this service{vh}</a>' if dev else
+            f'<button class="pick" type="button" data-pick="{key}" aria-pressed="false"><span>Add to cart</span>{vh}</button>')
     return (
         f'      <li class="listing" id="{el_id}" data-hay="{attr(haystack)}" data-key="{key}" data-lo="{lo}" data-hi="{hi}"{status}>\n'
         f"        {id_html}\n"
@@ -326,7 +327,8 @@ def turnkey_li():
         save = save.replace("About", "Indicative")
         note = ('        <p class="dev-note"><span class="st-dev">In development</span>'
                 + esc(typo("Turnkey includes the AI systems services, which are in development, so it can't be ordered yet. "
-                "Its prices are indicative ranges, not an offer or a quote, and it has no delivery date.")) + "</p>\n")
+                "Its prices are indicative ranges, not an offer or a quote, and it has no delivery date.")) + "</p>\n"
+                + f'        <p><a class="ask-svc" href="#book" data-ask="B{t["id"]}">Ask about Turnkey</a></p>\n')
     return ad(t["id"], t["name"], t["pitch"], parts_html, "", price, save, sep, h, wide=True, btn=note)
 
 

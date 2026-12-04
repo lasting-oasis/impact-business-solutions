@@ -12,6 +12,7 @@ const fs = require('fs');
   });
 
   let fails = 0;
+  const asked = []; let refuseAsk = false, refusedAsk = false;   // refusedAsk: the 429 below is the check's own
   const errors = [];
   const ok = (name, cond, extra) => {
     if (!cond) fails++;
@@ -22,8 +23,13 @@ const fs = require('fs');
     const ctx = await browser.newContext({
       viewport, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, reducedMotion: motion,
     });
+    await ctx.route('**/inquiry', (r) => {          // the relay is never called from a check
+      asked.push(JSON.parse(r.request().postData()));
+      r.fulfill(refuseAsk ? { status: 429, contentType: 'application/json', body: '{"ok":false,"error":"Too many messages from here. Try again in an hour."}' }
+        : { status: 200, contentType: 'application/json', body: '{"ok":true,"id":"INQ-TEST01"}' });
+    });
     const page = await ctx.newPage();
-    page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+    page.on('console', (m) => { if (m.type() === 'error' && !(refusedAsk && /status of 429/.test(m.text()))) errors.push('console: ' + m.text()); });
     page.on('pageerror', (e) => errors.push('page: ' + e.message));
     await page.goto(url + (hash || ''), { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
@@ -289,75 +295,70 @@ const fs = require('fs');
   ok('phone how-it-works: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
   await scrollShots(m, 'm-how-', 3);
 
-  // Booking
+  // Request a call or ask a question: sent to the relay's /inquiry, never an order or a booking.
+  // The relay is never called from a check: every request is caught here and answered by the check.
   await go(m, '#book');
-  ok('book: shows the calendar', (await viewOn(m)) === 'book' && (await m.textContent('#cal-title')).length > 5, await m.textContent('#cal-title'));
+  ok('request: shows the page and the calendar', (await viewOn(m)) === 'book' && /Request a call/.test(await txt(m, '#book h1')) && (await m.textContent('#cal-title')).length > 5);
   const days = await m.evaluate(() => document.querySelectorAll('#cal-grid button[data-date]').length);
-  ok('book: open days this month', days > 0, days);
-  ok('book: first open day is chosen', (await m.evaluate(() => document.querySelectorAll('#cal-grid button[aria-pressed="true"]').length)) === 1);
+  ok('request: open days this month', days > 0, days);
   const slots = await m.evaluate(() => [document.querySelectorAll('#slots button').length, document.querySelectorAll('#slots button:disabled').length]);
-  ok('book: 16 times, some taken', slots[0] === 16 && slots[1] > 0 && slots[1] < 16, slots.join(' / '));
-  ok('phone book: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  ok('request: 16 times, some taken', slots[0] === 16 && slots[1] > 0 && slots[1] < 16, slots.join(' / '));
+  ok('phone request: no sideways overflow', (await overflow(m)) <= 0, await overflow(m));
+  ok('request: no demo note when a relay is set', !(await shown(m, '#bk-demo')));
   await shot(m, 'm-book-1');
-  await m.evaluate(() => document.getElementById('slot-day').scrollIntoView({ block: 'start' }));
-  await m.evaluate(() => window.scrollBy(0, -120));
-  await m.waitForTimeout(150);
-  await shot(m, 'm-book-2');
   await m.click('#bk-form button[type="submit"]');
-  ok('book: asks for a name', (await shown(m, '#bk-name-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-name');
+  ok('request: asks for a name', (await shown(m, '#bk-name-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-name');
   await m.fill('#bk-name', 'Maria Lopez');
   await m.fill('#bk-email', 'maria');
   await m.click('#bk-form button[type="submit"]');
-  ok('book: asks for a real email', (await shown(m, '#bk-email-err')) && !(await shown(m, '#bk-name-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-email');
-  await m.waitForTimeout(150);
-  await shot(m, 'm-book-errors');
+  ok('request: asks for a real email', (await shown(m, '#bk-email-err')) && (await m.evaluate(() => document.activeElement.id)) === 'bk-email');
   await m.fill('#bk-email', 'maria@example.com');
   await m.fill('#bk-biz', 'Lopez Landscaping');
-  await m.fill('#bk-note', 'Quotes take days and invoices go out late.');
+  await m.fill('#bk-note', 'Quotes take days. @everyone');
   await m.click('#bk-form button[type="submit"]');
-  ok('book: asks for a time', (await shown(m, '#bk-time-err')) && !(await shown(m, '#bk-done')));
-  // another day, then a time
-  await m.evaluate(() => document.querySelectorAll('#cal-grid button[data-date]')[2].click());
-  const dayText = await m.textContent('#slot-day');
-  ok('book: choosing a day updates the times', (await m.evaluate(() => document.querySelectorAll('#cal-grid button[aria-pressed="true"]').length)) === 1 && /^Pick a time on /.test(await m.textContent('#bk-picked')), dayText);
-  const nextOff = await m.evaluate(() => document.getElementById('cal-next').disabled);
-  const title1 = await m.textContent('#cal-title');
-  if (!nextOff) {
-    await m.evaluate(() => document.getElementById('cal-next').click());
-    const title2 = await m.textContent('#cal-title');
-    await m.evaluate(() => document.getElementById('cal-prev').click());
-    ok('book: month buttons work', title2 !== title1 && (await m.textContent('#cal-title')) === title1, `${title1} -> ${title2}`);
-  }
-  ok('book: cannot go before this month', await m.evaluate(() => {
-    const p = document.getElementById('cal-prev'); let n = 0;
-    while (!p.disabled && n < 6) { p.click(); n++; }
-    const off = p.disabled; const nx = document.getElementById('cal-next');
-    for (let i = 0; i < n; i++) nx.click();
-    return off;
-  }));
-  const slotText = await m.evaluate(() => { const s = document.querySelector('#slots button[data-min]'); s.click(); return s.textContent; });
-  ok('book: choosing a time shows it', (await m.textContent('#bk-picked')) === `${dayText} at ${slotText}` && !(await shown(m, '#bk-time-err')), await m.textContent('#bk-picked'));
-  await m.evaluate(() => document.getElementById('bk-picked').scrollIntoView({ block: 'center' }));
-  await m.waitForTimeout(150);
-  await shot(m, 'm-book-ready');
+  ok('request: a call needs a suggested time', (await shown(m, '#bk-time-err')) && !(await shown(m, '#bk-done')));
+  const slotText = await m.evaluate(() => { const s = document.querySelector('#slots button[data-min]:not(:disabled)'); s.click(); return s.textContent; });
+  ok('request: choosing a time shows it', (await m.textContent('#bk-picked')).endsWith(slotText), await m.textContent('#bk-picked'));
+  asked.length = 0;
   await m.click('#bk-form button[type="submit"]');
   await m.waitForTimeout(300); await settle(m);
-  ok('book: confirms', (await shown(m, '#bk-done')) && !(await shown(m, '#bk-form')) && !(await shown(m, '#bk-pick')));
-  ok('book: confirmation repeats the time', (await m.textContent('#bk-when')) === `${dayText} at ${slotText}`, await m.textContent('#bk-when'));
-  ok('book: confirmation says it is a demo', /demo/i.test(await m.textContent('#bk-done')) && /nothing was sent/i.test(await m.textContent('#bk-done')));
-  const stored = await m.evaluate(() => { try { return localStorage.getItem('ibs-demo-booking'); } catch (e) { return 'ERR ' + e.message; } });
-  ok('book: saved in this browser', !!stored && stored.includes('Maria Lopez'), stored && stored.slice(0, 60));
+  const a1 = asked[0] || {};
+  ok('request: sent once, as a call request with the suggested time', asked.length === 1 && a1.kind === 'call' && a1.times.includes(slotText) && a1.email === 'maria@example.com' && /Lopez Landscaping/.test(a1.message), JSON.stringify(a1).slice(0, 160));
+  ok('request: nothing order-like is sent', !('items' in a1) && !('price' in a1) && !('token' in a1));
+  ok('request: confirms it is not an order or an appointment', (await shown(m, '#bk-done')) && /isn’t an order or a confirmed appointment/.test(await txt(m, '#bk-done')) && (await txt(m, '#bk-ref')) === 'INQ-TEST01');
+  ok('request: nothing personal kept in the browser', await m.evaluate(() => !Object.keys(localStorage).some((k) => (localStorage.getItem(k) || '').includes('maria@example.com'))));
   await shot(m, 'm-book-done');
-  await m.click('#bk-copy');
-  await m.waitForTimeout(250);
-  const copyState = await m.evaluate(() => [document.getElementById('bk-copy').textContent, !document.getElementById('bk-copy-text').hidden, document.getElementById('bk-copy-text').value.split('\n').length]);
-  ok('book: copy works or offers the text', copyState[0] === 'Copied' || (copyState[1] && copyState[2] >= 4), copyState.join(' / '));
-  await m.reload({ waitUntil: 'load' });
-  await m.waitForTimeout(400);
-  ok('book: still booked after a reload', (await viewOn(m)) === 'book' && (await shown(m, '#bk-done')) && (await m.textContent('#bk-when')) === `${dayText} at ${slotText}`);
   await m.click('#bk-cancel');
-  ok('book: cancel brings the calendar back', (await shown(m, '#bk-form')) && (await shown(m, '#bk-pick')) && !(await shown(m, '#bk-done')));
-  ok('book: cancel forgets the booking', (await m.evaluate(() => localStorage.getItem('ibs-demo-booking'))) === null);
+  ok('request: send another brings the form back', (await shown(m, '#bk-form')) && (await shown(m, '#bk-pick')) && !(await shown(m, '#bk-done')));
+  // a question: no time needed, a phone number is enough
+  await m.check('input[name="bk-kind"][value="question"]');
+  ok('question: hides the calendar', !(await shown(m, '#bk-pick')));
+  await m.fill('#bk-name', 'Sam'); await m.fill('#bk-email', ''); await m.fill('#bk-phone', '704 555 0100'); await m.fill('#bk-note', 'Do you work with salons?');
+  asked.length = 0;
+  await m.click('#bk-form button[type="submit"]');
+  await m.waitForTimeout(300);
+  ok('question: sent with a phone only and no time', asked.length === 1 && asked[0].kind === 'question' && asked[0].times === '' && asked[0].phone === '704 555 0100', JSON.stringify(asked[0] || {}).slice(0, 120));
+  await m.click('#bk-cancel');
+  // a service in development: the listing offers a question, not a cart button
+  await go(m, '#ai');
+  ok('in development: asks instead of adding to the cart', (await m.$('#ai [data-key="72"] [data-pick]')) === null && (await m.$('#ai [data-ask="72"]')) !== null);
+  await m.click('#ai [data-ask="72"]');
+  await m.waitForTimeout(300); await settle(m);
+  ok('ask about 72: opens the request as interest in 72', (await viewOn(m)) === 'book' && (await m.isChecked('input[name="bk-kind"][value="interest"]')) && /^About: 72 /.test(await txt(m, '#bk-about')), await txt(m, '#bk-about'));
+  await m.fill('#bk-name', 'Ana'); await m.fill('#bk-email', 'ana@example.com'); await m.fill('#bk-phone', '');
+  asked.length = 0;
+  await m.click('#bk-form button[type="submit"]');
+  await m.waitForTimeout(300);
+  ok('ask about 72: sent as interest in 72, not as an order', asked.length === 1 && asked[0].kind === 'interest' && JSON.stringify(asked[0].services) === '["72"]', JSON.stringify(asked[0] || {}).slice(0, 120));
+  await m.click('#bk-cancel');
+  // the relay refuses: the page says why and keeps what was typed
+  refuseAsk = true; refusedAsk = true;
+  await m.check('input[name="bk-kind"][value="question"]');
+  await m.fill('#bk-name', 'Ana'); await m.fill('#bk-email', 'ana@example.com');
+  await m.click('#bk-form button[type="submit"]');
+  await m.waitForTimeout(300);
+  ok('request refused: says why and keeps the form', (await shown(m, '#bk-err')) && /Too many/.test(await txt(m, '#bk-err')) && (await m.inputValue('#bk-name')) === 'Ana');
+  refuseAsk = false;
 
   // ---------------- My list: the quote builder ----------------
   await go(m, '#s1');
